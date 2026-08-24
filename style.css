@@ -163,9 +163,13 @@ header{
     opacity: 1;
     transform: scale(1);
     color:#111827;
-    background: rgba(255, 255, 255, 0.7);
+    background: rgba(255, 255, 255, 0.25);
     box-shadow: 0 4px 15px rgba(0,0,0,0.06);
     pointer-events: auto;
+    /* 🔥 NEW: Blur the text behind the button */
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 /* ===== ACTIVE LINK - ALWAYS VISIBLE ===== */
@@ -175,6 +179,9 @@ header{
     background: rgba(37, 99, 235, 0.1);
     color: #2563eb;
     pointer-events: auto;
+    /* 🔥 NEW: Add blur to active link too */
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
 }
 
 /* ===== HOVER NAVBAR AREA - SHOW ALL LINKS PARTIALLY ===== */
@@ -187,7 +194,10 @@ header{
 .navbar:hover .nav-links a:hover{
     opacity: 1;
     transform: scale(1);
-    background: rgba(255, 255, 255, 0.8);
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 .navbar:hover .nav-links a.active{
@@ -195,8 +205,9 @@ header{
     transform: scale(1);
     background: rgba(37, 99, 235, 0.15);
     color: #2563eb;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
 }
-
 .name{position:absolute;top:405px;left:54px;color:black;}
 .name h1{margin:0;font-size:2rem;font-weight:500;}
 
