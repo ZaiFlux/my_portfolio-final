@@ -4,689 +4,151 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CloudHaux - Portfolio</title>
-    <link rel="stylesheet" href="../static/css/dashboard.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background: #f5f7fc;
-            min-height: 100vh;
-        }
-
-        /* Topbar */
-        .topbar {
-            background: white;
-            padding: 0 2rem;
-            height: 64px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            border-bottom: 1px solid #e5e7eb;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-        .topbar .logo {
-            font-size: 1.3rem;
-            font-weight: 700;
-            color: #1f2a44;
-            letter-spacing: -0.5px;
-        }
-        .topbar .logo span {
-            color: #7c3aed;
-        }
-        .topbar .nav-links {
-            display: flex;
-            gap: 2rem;
-            align-items: center;
-        }
-        .topbar .nav-links a {
-            color: #4a5a7a;
-            text-decoration: none;
-            font-size: 0.9rem;
-            font-weight: 500;
-            transition: color 0.2s;
-        }
-        .topbar .nav-links a:hover {
-            color: #7c3aed;
-        }
-        .topbar .nav-links a.active {
-            color: #7c3aed;
-        }
-        .topbar .profile-icon {
-            width: 36px;
-            height: 36px;
-            background: linear-gradient(135deg, #dce6f5 0%, #c5d4eb 100%);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: transform 0.2s;
-        }
-        .topbar .profile-icon:hover {
-            transform: scale(1.05);
-        }
-        .topbar .profile-icon svg {
-            width: 22px;
-            height: 22px;
-            fill: #1f2a44;
-        }
-
-        /* Main Layout */
-        .portfolio-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 2rem 1.5rem;
-        }
-
-        /* Hero Section */
-        .hero-section {
-            background: linear-gradient(135deg, #1f2a44 0%, #2d3b5e 100%);
-            border-radius: 20px;
-            padding: 4rem 3rem;
-            color: white;
-            margin-bottom: 2.5rem;
-            position: relative;
-            overflow: hidden;
-        }
-        .hero-section::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            right: -20%;
-            width: 500px;
-            height: 500px;
-            background: radial-gradient(circle, rgba(124, 58, 237, 0.15) 0%, transparent 70%);
-            border-radius: 50%;
-        }
-        .hero-section .hero-content {
-            position: relative;
-            z-index: 1;
-        }
-        .hero-section .badge {
-            display: inline-block;
-            background: rgba(124, 58, 237, 0.2);
-            padding: 0.3rem 1rem;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            color: #a78bfa;
-            border: 1px solid rgba(124, 58, 237, 0.3);
-            margin-bottom: 1rem;
-        }
-        .hero-section h1 {
-            font-size: 2.8rem;
-            font-weight: 800;
-            margin-bottom: 0.5rem;
-            line-height: 1.2;
-        }
-        .hero-section h1 span {
-            color: #a78bfa;
-        }
-        .hero-section p {
-            font-size: 1.1rem;
-            color: #c4d0e8;
-            max-width: 600px;
-            line-height: 1.6;
-            margin-bottom: 1.5rem;
-        }
-        .hero-section .stats {
-            display: flex;
-            gap: 3rem;
-            margin-top: 1.5rem;
-        }
-        .hero-section .stats .stat-item {
-            display: flex;
-            flex-direction: column;
-        }
-        .hero-section .stats .stat-number {
-            font-size: 1.8rem;
-            font-weight: 700;
-            color: white;
-        }
-        .hero-section .stats .stat-label {
-            font-size: 0.85rem;
-            color: #9aaec9;
-        }
-
-        /* Section Titles */
-        .section-title {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: #1f2a44;
-            margin-bottom: 1.5rem;
-        }
-        .section-title i {
-            color: #7c3aed;
-            background: #f0f4ff;
-            padding: 8px;
-            border-radius: 10px;
-            font-size: 1.1rem;
-        }
-
-        /* Skills Grid */
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-            gap: 1rem;
-            margin-bottom: 2.5rem;
-        }
-        .skill-card {
-            background: white;
-            padding: 1.2rem 1rem;
-            border-radius: 12px;
-            text-align: center;
-            border: 1px solid #e5e7eb;
-            transition: all 0.3s ease;
-            cursor: default;
-        }
-        .skill-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 25px rgba(124, 58, 237, 0.1);
-            border-color: #7c3aed;
-        }
-        .skill-card i {
-            font-size: 2rem;
-            color: #7c3aed;
-            margin-bottom: 0.5rem;
-            display: block;
-        }
-        .skill-card .skill-name {
-            font-size: 0.85rem;
-            font-weight: 600;
-            color: #1f2a44;
-        }
-        .skill-card .skill-level {
-            font-size: 0.7rem;
-            color: #9aa8b9;
-            margin-top: 4px;
-        }
-
-        /* Projects Grid */
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-            gap: 1.5rem;
-            margin-bottom: 2.5rem;
-        }
-        .project-card {
-            background: white;
-            border-radius: 14px;
-            overflow: hidden;
-            border: 1px solid #e5e7eb;
-            transition: all 0.3s ease;
-        }
-        .project-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 12px 40px rgba(0,0,0,0.08);
-            border-color: #7c3aed;
-        }
-        .project-card .project-image {
-            height: 180px;
-            background: linear-gradient(135deg, #f0f4ff 0%, #e8edf8 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 3rem;
-            color: #7c3aed;
-        }
-        .project-card .project-body {
-            padding: 1.2rem 1.5rem 1.5rem;
-        }
-        .project-card .project-body .project-tag {
-            display: inline-block;
-            background: #f0f4ff;
-            color: #7c3aed;
-            font-size: 0.7rem;
-            padding: 2px 10px;
-            border-radius: 12px;
-            font-weight: 600;
-            margin-bottom: 0.5rem;
-        }
-        .project-card .project-body h3 {
-            font-size: 1.1rem;
-            color: #1f2a44;
-            margin-bottom: 0.3rem;
-        }
-        .project-card .project-body p {
-            font-size: 0.9rem;
-            color: #6b7a8f;
-            line-height: 1.5;
-            margin-bottom: 0.8rem;
-        }
-        .project-card .project-body .project-tech {
-            display: flex;
-            gap: 0.5rem;
-            flex-wrap: wrap;
-        }
-        .project-card .project-body .project-tech span {
-            background: #f5f7fc;
-            padding: 2px 10px;
-            border-radius: 12px;
-            font-size: 0.7rem;
-            color: #4a5a7a;
-            font-weight: 500;
-        }
-        .project-card .project-body .project-links {
-            margin-top: 1rem;
-            display: flex;
-            gap: 1rem;
-        }
-        .project-card .project-body .project-links a {
-            color: #7c3aed;
-            text-decoration: none;
-            font-size: 0.85rem;
-            font-weight: 500;
-            display: flex;
-            align-items: center;
-            gap: 4px;
-            transition: color 0.2s;
-        }
-        .project-card .project-body .project-links a:hover {
-            color: #5b21b6;
-        }
-
-        /* Experience / Timeline */
-        .timeline {
-            margin-bottom: 2.5rem;
-        }
-        .timeline-item {
-            display: flex;
-            gap: 1.5rem;
-            padding: 1.2rem 1.5rem;
-            background: white;
-            border-radius: 12px;
-            border: 1px solid #e5e7eb;
-            margin-bottom: 1rem;
-            transition: all 0.2s;
-        }
-        .timeline-item:hover {
-            border-color: #7c3aed;
-        }
-        .timeline-item .timeline-icon {
-            width: 44px;
-            height: 44px;
-            background: #f0f4ff;
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #7c3aed;
-            font-size: 1.2rem;
-            flex-shrink: 0;
-        }
-        .timeline-item .timeline-content {
-            flex: 1;
-        }
-        .timeline-item .timeline-content h4 {
-            font-size: 1rem;
-            color: #1f2a44;
-            font-weight: 600;
-        }
-        .timeline-item .timeline-content .company {
-            color: #7c3aed;
-            font-weight: 500;
-            font-size: 0.9rem;
-        }
-        .timeline-item .timeline-content .period {
-            font-size: 0.8rem;
-            color: #9aa8b9;
-        }
-        .timeline-item .timeline-content p {
-            font-size: 0.9rem;
-            color: #6b7a8f;
-            margin-top: 0.3rem;
-            line-height: 1.5;
-        }
-
-        /* Contact / CTA */
-        .contact-section {
-            background: white;
-            border-radius: 16px;
-            padding: 2.5rem 2rem;
-            border: 1px solid #e5e7eb;
-            text-align: center;
-            margin-top: 1rem;
-        }
-        .contact-section h3 {
-            font-size: 1.3rem;
-            color: #1f2a44;
-            margin-bottom: 0.5rem;
-        }
-        .contact-section p {
-            color: #6b7a8f;
-            margin-bottom: 1.2rem;
-        }
-        .contact-section .contact-buttons {
-            display: flex;
-            justify-content: center;
-            gap: 1rem;
-            flex-wrap: wrap;
-        }
-        .contact-section .contact-buttons a {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 0.6rem 1.5rem;
-            border-radius: 30px;
-            text-decoration: none;
-            font-weight: 500;
-            font-size: 0.9rem;
-            transition: all 0.2s;
-        }
-        .contact-section .contact-buttons .btn-primary {
-            background: #7c3aed;
-            color: white;
-        }
-        .contact-section .contact-buttons .btn-primary:hover {
-            background: #5b21b6;
-            transform: translateY(-2px);
-            box-shadow: 0 4px 15px rgba(124, 58, 237, 0.3);
-        }
-        .contact-section .contact-buttons .btn-secondary {
-            background: #f0f4ff;
-            color: #1f2a44;
-        }
-        .contact-section .contact-buttons .btn-secondary:hover {
-            background: #e5edff;
-            transform: translateY(-2px);
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .hero-section {
-                padding: 2.5rem 1.5rem;
-            }
-            .hero-section h1 {
-                font-size: 2rem;
-            }
-            .hero-section .stats {
-                gap: 1.5rem;
-                flex-wrap: wrap;
-            }
-            .projects-grid {
-                grid-template-columns: 1fr;
-            }
-            .topbar .nav-links {
-                gap: 1rem;
-            }
-            .topbar .nav-links a {
-                font-size: 0.8rem;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .hero-section h1 {
-                font-size: 1.6rem;
-            }
-            .skills-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-            .contact-section .contact-buttons a {
-                width: 100%;
-                justify-content: center;
-            }
-        }
+        *{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
+        body{background:#f5f7fc;min-height:100vh}
+        .topbar{background:#fff;padding:0 2rem;height:64px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e5e7eb;position:sticky;top:0;z-index:100}
+        .logo{font-size:1.3rem;font-weight:700;color:#1f2a44;letter-spacing:-.5px}
+        .logo span{color:#7c3aed}
+        .nav-links{display:flex;gap:2rem;align-items:center}
+        .nav-links a{color:#4a5a7a;text-decoration:none;font-size:.9rem;font-weight:500;transition:color .2s}
+        .nav-links a:hover,.nav-links a.active{color:#7c3aed}
+        .profile-icon{width:36px;height:36px;background:linear-gradient(135deg,#dce6f5,#c5d4eb);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer}
+        .profile-icon svg{width:22px;height:22px;fill:#1f2a44}
+        .container{max-width:1200px;margin:0 auto;padding:2rem 1.5rem}
+        .hero{background:linear-gradient(135deg,#1f2a44,#2d3b5e);border-radius:20px;padding:3rem;color:#fff;margin-bottom:2rem;position:relative;overflow:hidden}
+        .hero::before{content:'';position:absolute;top:-50%;right:-20%;width:500px;height:500px;background:radial-gradient(circle,rgba(124,58,237,.15),transparent 70%);border-radius:50%}
+        .hero-content{position:relative;z-index:1}
+        .badge{display:inline-block;background:rgba(124,58,237,.2);padding:.3rem 1rem;border-radius:20px;font-size:.8rem;color:#a78bfa;border:1px solid rgba(124,58,237,.3);margin-bottom:1rem}
+        .hero h1{font-size:2.8rem;font-weight:800;margin-bottom:.5rem}
+        .hero h1 span{color:#a78bfa}
+        .hero p{font-size:1.1rem;color:#c4d0e8;max-width:600px;line-height:1.6;margin-bottom:1.5rem}
+        .stats{display:flex;gap:3rem}
+        .stat-number{font-size:1.8rem;font-weight:700;color:#fff}
+        .stat-label{font-size:.85rem;color:#9aaec9}
+        .section-title{display:flex;align-items:center;gap:12px;font-size:1.5rem;font-weight:700;color:#1f2a44;margin-bottom:1.5rem}
+        .section-title i{color:#7c3aed;background:#f0f4ff;padding:8px;border-radius:10px}
+        .skills{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:1rem;margin-bottom:2.5rem}
+        .skill{background:#fff;padding:1.2rem 1rem;border-radius:12px;text-align:center;border:1px solid #e5e7eb;transition:.3s;cursor:default}
+        .skill:hover{transform:translateY(-3px);box-shadow:0 8px 25px rgba(124,58,237,.1);border-color:#7c3aed}
+        .skill i{font-size:2rem;color:#7c3aed;margin-bottom:.5rem;display:block}
+        .skill-name{font-size:.85rem;font-weight:600;color:#1f2a44}
+        .projects{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.5rem;margin-bottom:2.5rem}
+        .project{background:#fff;border-radius:14px;overflow:hidden;border:1px solid #e5e7eb;transition:.3s}
+        .project:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,.08);border-color:#7c3aed}
+        .project-img{height:160px;background:linear-gradient(135deg,#f0f4ff,#e8edf8);display:flex;align-items:center;justify-content:center;font-size:3rem;color:#7c3aed}
+        .project-body{padding:1.2rem 1.5rem 1.5rem}
+        .project-tag{display:inline-block;background:#f0f4ff;color:#7c3aed;font-size:.7rem;padding:2px 10px;border-radius:12px;font-weight:600;margin-bottom:.5rem}
+        .project-body h3{font-size:1.1rem;color:#1f2a44;margin-bottom:.3rem}
+        .project-body p{font-size:.9rem;color:#6b7a8f;line-height:1.5;margin-bottom:.8rem}
+        .tech{display:flex;gap:.5rem;flex-wrap:wrap}
+        .tech span{background:#f5f7fc;padding:2px 10px;border-radius:12px;font-size:.7rem;color:#4a5a7a;font-weight:500}
+        .links{margin-top:1rem;display:flex;gap:1rem}
+        .links a{color:#7c3aed;text-decoration:none;font-size:.85rem;font-weight:500;display:flex;align-items:center;gap:4px}
+        .links a:hover{color:#5b21b6}
+        .contact{background:#fff;border-radius:16px;padding:2.5rem 2rem;border:1px solid #e5e7eb;text-align:center;margin-top:1rem}
+        .contact h3{font-size:1.3rem;color:#1f2a44;margin-bottom:.5rem}
+        .contact p{color:#6b7a8f;margin-bottom:1.2rem}
+        .btns{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap}
+        .btns a{display:inline-flex;align-items:center;gap:8px;padding:.6rem 1.5rem;border-radius:30px;text-decoration:none;font-weight:500;font-size:.9rem;transition:.2s}
+        .btn-primary{background:#7c3aed;color:#fff}
+        .btn-primary:hover{background:#5b21b6;transform:translateY(-2px);box-shadow:0 4px 15px rgba(124,58,237,.3)}
+        .btn-secondary{background:#f0f4ff;color:#1f2a44}
+        .btn-secondary:hover{background:#e5edff;transform:translateY(-2px)}
+        @media(max-width:768px){.hero{padding:2rem}.hero h1{font-size:2rem}.stats{gap:1.5rem;flex-wrap:wrap}.projects{grid-template-columns:1fr}.nav-links{gap:1rem}}
+        @media(max-width:480px){.hero h1{font-size:1.6rem}.skills{grid-template-columns:repeat(2,1fr)}.btns a{width:100%;justify-content:center}}
     </style>
 </head>
 <body>
-    <!-- Topbar -->
-    <header class="topbar">
-        <div class="logo">Cloud<span>Haux</span></div>
-        <div class="nav-links">
-            <a href="dashboard.html"><i class="fas fa-th-large"></i> Dashboard</a>
-            <a href="portfolio.html" class="active"><i class="fas fa-briefcase"></i> Portfolio</a>
-            <a href="profile_page.html"><i class="fas fa-user"></i> Profile</a>
-            <div class="profile-icon">
-                <svg viewBox="0 0 24 24">
-                    <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
-                </svg>
-            </div>
-        </div>
-    </header>
-
-    <!-- Portfolio Content -->
-    <div class="portfolio-container">
-        
-        <!-- Hero Section -->
-        <section class="hero-section">
-            <div class="hero-content">
-                <span class="badge"><i class="fas fa-rocket"></i> Available for Work</span>
-                <h1>Hi, I'm <span>Alex Rivera</span></h1>
-                <p>Full-stack developer specializing in building exceptional digital experiences. 5+ years of crafting beautiful, functional web applications.</p>
-                <div class="stats">
-                    <div class="stat-item">
-                        <span class="stat-number">5+</span>
-                        <span class="stat-label">Years Experience</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-number">24</span>
-                        <span class="stat-label">Projects Completed</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-number">12</span>
-                        <span class="stat-label">Happy Clients</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Skills -->
-        <div class="section-title">
-            <i class="fas fa-code"></i>
-            <span>Technical Skills</span>
-        </div>
-        <div class="skills-grid">
-            <div class="skill-card">
-                <i class="fab fa-html5"></i>
-                <div class="skill-name">HTML5</div>
-                <div class="skill-level">Expert</div>
-            </div>
-            <div class="skill-card">
-                <i class="fab fa-css3-alt"></i>
-                <div class="skill-name">CSS3</div>
-                <div class="skill-level">Expert</div>
-            </div>
-            <div class="skill-card">
-                <i class="fab fa-js"></i>
-                <div class="skill-name">JavaScript</div>
-                <div class="skill-level">Advanced</div>
-            </div>
-            <div class="skill-card">
-                <i class="fab fa-react"></i>
-                <div class="skill-name">React</div>
-                <div class="skill-level">Advanced</div>
-            </div>
-            <div class="skill-card">
-                <i class="fab fa-node"></i>
-                <div class="skill-name">Node.js</div>
-                <div class="skill-level">Intermediate</div>
-            </div>
-            <div class="skill-card">
-                <i class="fab fa-python"></i>
-                <div class="skill-name">Python</div>
-                <div class="skill-level">Intermediate</div>
-            </div>
-            <div class="skill-card">
-                <i class="fas fa-database"></i>
-                <div class="skill-name">SQL</div>
-                <div class="skill-level">Advanced</div>
-            </div>
-            <div class="skill-card">
-                <i class="fab fa-git-alt"></i>
-                <div class="skill-name">Git</div>
-                <div class="skill-level">Advanced</div>
-            </div>
-        </div>
-
-        <!-- Projects -->
-        <div class="section-title">
-            <i class="fas fa-folder-open"></i>
-            <span>Featured Projects</span>
-        </div>
-        <div class="projects-grid">
-            <div class="project-card">
-                <div class="project-image">
-                    <i class="fas fa-cloud-upload-alt"></i>
-                </div>
-                <div class="project-body">
-                    <span class="project-tag">Web App</span>
-                    <h3>CloudHaux Dashboard</h3>
-                    <p>A modern file management dashboard with drag-and-drop, search, and real-time file organization.</p>
-                    <div class="project-tech">
-                        <span>HTML5</span>
-                        <span>CSS3</span>
-                        <span>JavaScript</span>
-                        <span>FontAwesome</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="#"><i class="fas fa-external-link-alt"></i> Live Demo</a>
-                        <a href="#"><i class="fab fa-github"></i> Source Code</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="project-card">
-                <div class="project-image">
-                    <i class="fas fa-chart-line"></i>
-                </div>
-                <div class="project-body">
-                    <span class="project-tag">Analytics</span>
-                    <h3>Sales Dashboard</h3>
-                    <p>Interactive sales analytics dashboard with real-time data visualization and reporting tools.</p>
-                    <div class="project-tech">
-                        <span>React</span>
-                        <span>Chart.js</span>
-                        <span>Node.js</span>
-                        <span>MongoDB</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="#"><i class="fas fa-external-link-alt"></i> Live Demo</a>
-                        <a href="#"><i class="fab fa-github"></i> Source Code</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="project-card">
-                <div class="project-image">
-                    <i class="fas fa-store"></i>
-                </div>
-                <div class="project-body">
-                    <span class="project-tag">E-commerce</span>
-                    <h3>UrbanStore</h3>
-                    <p>Full-featured e-commerce platform with payment integration, user authentication, and admin panel.</p>
-                    <div class="project-tech">
-                        <span>React</span>
-                        <span>Stripe</span>
-                        <span>Firebase</span>
-                        <span>Tailwind</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="#"><i class="fas fa-external-link-alt"></i> Live Demo</a>
-                        <a href="#"><i class="fab fa-github"></i> Source Code</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Experience -->
-        <div class="section-title">
-            <i class="fas fa-briefcase"></i>
-            <span>Work Experience</span>
-        </div>
-        <div class="timeline">
-            <div class="timeline-item">
-                <div class="timeline-icon">
-                    <i class="fas fa-building"></i>
-                </div>
-                <div class="timeline-content">
-                    <h4>Senior Frontend Developer</h4>
-                    <span class="company">TechVault Inc.</span>
-                    <span class="period">2022 - Present</span>
-                    <p>Leading the frontend team, building scalable React applications and mentoring junior developers.</p>
-                </div>
-            </div>
-            <div class="timeline-item">
-                <div class="timeline-icon">
-                    <i class="fas fa-code"></i>
-                </div>
-                <div class="timeline-content">
-                    <h4>Full-Stack Developer</h4>
-                    <span class="company">CloudHaux</span>
-                    <span class="period">2020 - 2022</span>
-                    <p>Developed and maintained web applications using modern JavaScript frameworks and cloud services.</p>
-                </div>
-            </div>
-            <div class="timeline-item">
-                <div class="timeline-icon">
-                    <i class="fas fa-laptop"></i>
-                </div>
-                <div class="timeline-content">
-                    <h4>Junior Developer</h4>
-                    <span class="company">StartupHub</span>
-                    <span class="period">2018 - 2020</span>
-                    <p>Built responsive websites and web applications for various clients across different industries.</p>
-                </div>
-            </div>
-        </div>
-
-        <!-- Contact -->
-        <div class="contact-section">
-            <h3><i class="fas fa-envelope" style="color: #7c3aed;"></i> Let's Work Together</h3>
-            <p>I'm always open to new opportunities and collaborations. Feel free to reach out!</p>
-            <div class="contact-buttons">
-                <a href="#" class="btn-primary"><i class="fas fa-envelope"></i> Email Me</a>
-                <a href="#" class="btn-secondary"><i class="fab fa-linkedin"></i> LinkedIn</a>
-                <a href="#" class="btn-secondary"><i class="fab fa-github"></i> GitHub</a>
-                <a href="#" class="btn-secondary"><i class="fab fa-twitter"></i> Twitter</a>
-            </div>
-        </div>
-
+<header class="topbar">
+    <div class="logo">Cloud<span>Haux</span></div>
+    <div class="nav-links">
+        <a href="dashboard.html"><i class="fas fa-th-large"></i> Dashboard</a>
+        <a href="portfolio.html" class="active"><i class="fas fa-briefcase"></i> Portfolio</a>
+        <a href="profile_page.html"><i class="fas fa-user"></i> Profile</a>
+        <div class="profile-icon"><svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg></div>
     </div>
-
-    <script>
-        // Simple animation on scroll
-        document.addEventListener('DOMContentLoaded', function() {
-            const cards = document.querySelectorAll('.project-card, .skill-card, .timeline-item');
-            
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.style.opacity = '1';
-                        entry.target.style.transform = 'translateY(0)';
-                    }
-                });
-            }, {
-                threshold: 0.1
-            });
-
-            cards.forEach(card => {
-                card.style.opacity = '0';
-                card.style.transform = 'translateY(20px)';
-                card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
-                observer.observe(card);
-            });
-
-            // Trigger for cards already visible
-            setTimeout(() => {
-                cards.forEach(card => {
-                    const rect = card.getBoundingClientRect();
-                    if (rect.top < window.innerHeight) {
-                        card.style.opacity = '1';
-                        card.style.transform = 'translateY(0)';
-                    }
-                });
-            }, 100);
+</header>
+<div class="container">
+    <section class="hero">
+        <div class="hero-content">
+            <span class="badge"><i class="fas fa-rocket"></i> Available for Work</span>
+            <h1>Hi, I'm <span>Alex Rivera</span></h1>
+            <p>Full-stack developer specializing in building exceptional digital experiences. 5+ years of crafting beautiful, functional web applications.</p>
+            <div class="stats">
+                <div><span class="stat-number">5+</span><div class="stat-label">Years Experience</div></div>
+                <div><span class="stat-number">24</span><div class="stat-label">Projects Completed</div></div>
+                <div><span class="stat-number">12</span><div class="stat-label">Happy Clients</div></div>
+            </div>
+        </div>
+    </section>
+    <div class="section-title"><i class="fas fa-code"></i><span>Technical Skills</span></div>
+    <div class="skills">
+        <div class="skill"><i class="fab fa-html5"></i><div class="skill-name">HTML5</div></div>
+        <div class="skill"><i class="fab fa-css3-alt"></i><div class="skill-name">CSS3</div></div>
+        <div class="skill"><i class="fab fa-js"></i><div class="skill-name">JavaScript</div></div>
+        <div class="skill"><i class="fab fa-react"></i><div class="skill-name">React</div></div>
+        <div class="skill"><i class="fab fa-node"></i><div class="skill-name">Node.js</div></div>
+        <div class="skill"><i class="fab fa-python"></i><div class="skill-name">Python</div></div>
+        <div class="skill"><i class="fas fa-database"></i><div class="skill-name">SQL</div></div>
+        <div class="skill"><i class="fab fa-git-alt"></i><div class="skill-name">Git</div></div>
+    </div>
+    <div class="section-title"><i class="fas fa-folder-open"></i><span>Featured Projects</span></div>
+    <div class="projects">
+        <div class="project">
+            <div class="project-img"><i class="fas fa-cloud-upload-alt"></i></div>
+            <div class="project-body">
+                <span class="project-tag">Web App</span>
+                <h3>CloudHaux Dashboard</h3>
+                <p>Modern file management dashboard with drag-and-drop, search, and real-time organization.</p>
+                <div class="tech"><span>HTML5</span><span>CSS3</span><span>JavaScript</span></div>
+                <div class="links"><a href="#"><i class="fas fa-external-link-alt"></i> Demo</a><a href="#"><i class="fab fa-github"></i> Code</a></div>
+            </div>
+        </div>
+        <div class="project">
+            <div class="project-img"><i class="fas fa-chart-line"></i></div>
+            <div class="project-body">
+                <span class="project-tag">Analytics</span>
+                <h3>Sales Dashboard</h3>
+                <p>Interactive sales analytics with real-time data visualization and reporting tools.</p>
+                <div class="tech"><span>React</span><span>Chart.js</span><span>Node.js</span></div>
+                <div class="links"><a href="#"><i class="fas fa-external-link-alt"></i> Demo</a><a href="#"><i class="fab fa-github"></i> Code</a></div>
+            </div>
+        </div>
+        <div class="project">
+            <div class="project-img"><i class="fas fa-store"></i></div>
+            <div class="project-body">
+                <span class="project-tag">E-commerce</span>
+                <h3>UrbanStore</h3>
+                <p>Full-featured e-commerce platform with payments, authentication, and admin panel.</p>
+                <div class="tech"><span>React</span><span>Stripe</span><span>Firebase</span></div>
+                <div class="links"><a href="#"><i class="fas fa-external-link-alt"></i> Demo</a><a href="#"><i class="fab fa-github"></i> Code</a></div>
+            </div>
+        </div>
+    </div>
+    <div class="contact">
+        <h3><i class="fas fa-envelope" style="color:#7c3aed;"></i> Let's Work Together</h3>
+        <p>Open to new opportunities and collaborations. Feel free to reach out!</p>
+        <div class="btns">
+            <a href="#" class="btn-primary"><i class="fas fa-envelope"></i> Email Me</a>
+            <a href="#" class="btn-secondary"><i class="fab fa-linkedin"></i> LinkedIn</a>
+            <a href="#" class="btn-secondary"><i class="fab fa-github"></i> GitHub</a>
+            <a href="#" class="btn-secondary"><i class="fab fa-twitter"></i> Twitter</a>
+        </div>
+    </div>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+    document.querySelectorAll('.skill,.project').forEach(el=>{
+        el.style.opacity='0';el.style.transform='translateY(20px)';el.style.transition='opacity .5s ease, transform .5s ease';
+    });
+    setTimeout(()=>{
+        document.querySelectorAll('.skill,.project').forEach(el=>{
+            el.style.opacity='1';el.style.transform='translateY(0)';
         });
-    </script>
+    },100);
+});
+</script>
 </body>
 </html>
