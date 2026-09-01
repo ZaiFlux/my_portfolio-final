@@ -1,907 +1,692 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Portfolio</title>
-
-    <!-- Font Awesome -->
-    <link
-        rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
-    >
-    
-    <link 
-    rel="stylesheet" 
-    href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
-
-    <link rel="stylesheet" href="style.css">
-
+    <title>CloudHaux - Portfolio</title>
+    <link rel="stylesheet" href="../static/css/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
-        /* ==========================================
-           HIDE SCROLLBAR BUT KEEP SCROLLING
-        =========================================== */
-        
-        /* For Chrome, Safari, Edge */
-        html::-webkit-scrollbar {
-            width: 0px;
-            background: transparent;
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
-        
-        /* For Firefox */
-        html {
-            scrollbar-width: none;
-        }
-        
-        /* For IE and older Edge */
+
         body {
-            -ms-overflow-style: none;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f5f7fc;
+            min-height: 100vh;
+        }
+
+        /* Topbar */
+        .topbar {
+            background: white;
+            padding: 0 2rem;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #e5e7eb;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .topbar .logo {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #1f2a44;
+            letter-spacing: -0.5px;
+        }
+        .topbar .logo span {
+            color: #7c3aed;
+        }
+        .topbar .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+        .topbar .nav-links a {
+            color: #4a5a7a;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        .topbar .nav-links a:hover {
+            color: #7c3aed;
+        }
+        .topbar .nav-links a.active {
+            color: #7c3aed;
+        }
+        .topbar .profile-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, #dce6f5 0%, #c5d4eb 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .topbar .profile-icon:hover {
+            transform: scale(1.05);
+        }
+        .topbar .profile-icon svg {
+            width: 22px;
+            height: 22px;
+            fill: #1f2a44;
+        }
+
+        /* Main Layout */
+        .portfolio-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, #1f2a44 0%, #2d3b5e 100%);
+            border-radius: 20px;
+            padding: 4rem 3rem;
+            color: white;
+            margin-bottom: 2.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(124, 58, 237, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .hero-section .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+        .hero-section .badge {
+            display: inline-block;
+            background: rgba(124, 58, 237, 0.2);
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: #a78bfa;
+            border: 1px solid rgba(124, 58, 237, 0.3);
+            margin-bottom: 1rem;
+        }
+        .hero-section h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            line-height: 1.2;
+        }
+        .hero-section h1 span {
+            color: #a78bfa;
+        }
+        .hero-section p {
+            font-size: 1.1rem;
+            color: #c4d0e8;
+            max-width: 600px;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+        .hero-section .stats {
+            display: flex;
+            gap: 3rem;
+            margin-top: 1.5rem;
+        }
+        .hero-section .stats .stat-item {
+            display: flex;
+            flex-direction: column;
+        }
+        .hero-section .stats .stat-number {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+        }
+        .hero-section .stats .stat-label {
+            font-size: 0.85rem;
+            color: #9aaec9;
+        }
+
+        /* Section Titles */
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1f2a44;
+            margin-bottom: 1.5rem;
+        }
+        .section-title i {
+            color: #7c3aed;
+            background: #f0f4ff;
+            padding: 8px;
+            border-radius: 10px;
+            font-size: 1.1rem;
+        }
+
+        /* Skills Grid */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2.5rem;
+        }
+        .skill-card {
+            background: white;
+            padding: 1.2rem 1rem;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid #e5e7eb;
+            transition: all 0.3s ease;
+            cursor: default;
+        }
+        .skill-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(124, 58, 237, 0.1);
+            border-color: #7c3aed;
+        }
+        .skill-card i {
+            font-size: 2rem;
+            color: #7c3aed;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+        .skill-card .skill-name {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #1f2a44;
+        }
+        .skill-card .skill-level {
+            font-size: 0.7rem;
+            color: #9aa8b9;
+            margin-top: 4px;
+        }
+
+        /* Projects Grid */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+        .project-card {
+            background: white;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid #e5e7eb;
+            transition: all 0.3s ease;
+        }
+        .project-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.08);
+            border-color: #7c3aed;
+        }
+        .project-card .project-image {
+            height: 180px;
+            background: linear-gradient(135deg, #f0f4ff 0%, #e8edf8 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: #7c3aed;
+        }
+        .project-card .project-body {
+            padding: 1.2rem 1.5rem 1.5rem;
+        }
+        .project-card .project-body .project-tag {
+            display: inline-block;
+            background: #f0f4ff;
+            color: #7c3aed;
+            font-size: 0.7rem;
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        .project-card .project-body h3 {
+            font-size: 1.1rem;
+            color: #1f2a44;
+            margin-bottom: 0.3rem;
+        }
+        .project-card .project-body p {
+            font-size: 0.9rem;
+            color: #6b7a8f;
+            line-height: 1.5;
+            margin-bottom: 0.8rem;
+        }
+        .project-card .project-body .project-tech {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+        .project-card .project-body .project-tech span {
+            background: #f5f7fc;
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            color: #4a5a7a;
+            font-weight: 500;
+        }
+        .project-card .project-body .project-links {
+            margin-top: 1rem;
+            display: flex;
+            gap: 1rem;
+        }
+        .project-card .project-body .project-links a {
+            color: #7c3aed;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            transition: color 0.2s;
+        }
+        .project-card .project-body .project-links a:hover {
+            color: #5b21b6;
+        }
+
+        /* Experience / Timeline */
+        .timeline {
+            margin-bottom: 2.5rem;
+        }
+        .timeline-item {
+            display: flex;
+            gap: 1.5rem;
+            padding: 1.2rem 1.5rem;
+            background: white;
+            border-radius: 12px;
+            border: 1px solid #e5e7eb;
+            margin-bottom: 1rem;
+            transition: all 0.2s;
+        }
+        .timeline-item:hover {
+            border-color: #7c3aed;
+        }
+        .timeline-item .timeline-icon {
+            width: 44px;
+            height: 44px;
+            background: #f0f4ff;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #7c3aed;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        .timeline-item .timeline-content {
+            flex: 1;
+        }
+        .timeline-item .timeline-content h4 {
+            font-size: 1rem;
+            color: #1f2a44;
+            font-weight: 600;
+        }
+        .timeline-item .timeline-content .company {
+            color: #7c3aed;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+        .timeline-item .timeline-content .period {
+            font-size: 0.8rem;
+            color: #9aa8b9;
+        }
+        .timeline-item .timeline-content p {
+            font-size: 0.9rem;
+            color: #6b7a8f;
+            margin-top: 0.3rem;
+            line-height: 1.5;
+        }
+
+        /* Contact / CTA */
+        .contact-section {
+            background: white;
+            border-radius: 16px;
+            padding: 2.5rem 2rem;
+            border: 1px solid #e5e7eb;
+            text-align: center;
+            margin-top: 1rem;
+        }
+        .contact-section h3 {
+            font-size: 1.3rem;
+            color: #1f2a44;
+            margin-bottom: 0.5rem;
+        }
+        .contact-section p {
+            color: #6b7a8f;
+            margin-bottom: 1.2rem;
+        }
+        .contact-section .contact-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .contact-section .contact-buttons a {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0.6rem 1.5rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+        .contact-section .contact-buttons .btn-primary {
+            background: #7c3aed;
+            color: white;
+        }
+        .contact-section .contact-buttons .btn-primary:hover {
+            background: #5b21b6;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(124, 58, 237, 0.3);
+        }
+        .contact-section .contact-buttons .btn-secondary {
+            background: #f0f4ff;
+            color: #1f2a44;
+        }
+        .contact-section .contact-buttons .btn-secondary:hover {
+            background: #e5edff;
+            transform: translateY(-2px);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 2.5rem 1.5rem;
+            }
+            .hero-section h1 {
+                font-size: 2rem;
+            }
+            .hero-section .stats {
+                gap: 1.5rem;
+                flex-wrap: wrap;
+            }
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+            .topbar .nav-links {
+                gap: 1rem;
+            }
+            .topbar .nav-links a {
+                font-size: 0.8rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-section h1 {
+                font-size: 1.6rem;
+            }
+            .skills-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .contact-section .contact-buttons a {
+                width: 100%;
+                justify-content: center;
+            }
         }
     </style>
-    
 </head>
-
 <body>
-
-    <!-- ==========================================
-         HOME / HERO
-    =========================================== -->
-
-    <section id="home" class="hero">
-
-        <div class="image-frame"></div>
-
-        <header>
-            <nav class="navbar">
-                <ul class="nav-links">
-                    <li><a href="#home">Home</a></li>
-                    <li><a href="#about">About</a></li>
-                    <li><a href="#projects">Projects</a></li>
-                    <li><a href="#tech-stack">Tech Stack</a></li>
-                    <li><a href="#certificates">Certificates</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                </ul>
-            </nav>
-        </header>
-
-        <div class="name">
-            <p class="greeting">Hello, I'm</p>
-            <h1>Rodhel N. Condicion</h1>
-        </div>
-
-        <div class="my_job">
-            <h1>Aspiring Cloud Engineer</h1>
-        </div>
-
-        <div class="tagline">
-            <p>
-                Building secure, scalable, and automated cloud infrastructure
-                using AWS, Terraform, Docker, Kubernetes,
-                and modern DevOps practices.
-            </p>
-        </div>
-
-        <div class="stats">
-
-            <div class="stat-item">
-                <h2>15+</h2>
-                <p>Projects</p>
+    <!-- Topbar -->
+    <header class="topbar">
+        <div class="logo">Cloud<span>Haux</span></div>
+        <div class="nav-links">
+            <a href="dashboard.html"><i class="fas fa-th-large"></i> Dashboard</a>
+            <a href="portfolio.html" class="active"><i class="fas fa-briefcase"></i> Portfolio</a>
+            <a href="profile_page.html"><i class="fas fa-user"></i> Profile</a>
+            <div class="profile-icon">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                </svg>
             </div>
-
-            <div class="divider"></div>
-
-            <div class="stat-item">
-                <h2>20+</h2>
-                <p>AWS Services</p>
-            </div>
-
-            <div class="divider"></div>
-
-            <div class="stat-item">
-                <h2>30+</h2>
-                <p>Terraform Modules</p>
-            </div>
-
         </div>
+    </header>
 
-    </section>
-
-    <!-- ==========================================
-         ABOUT - SCROLLABLE SECTION
-    =========================================== -->
-
-    <section id="about" class="about">
-
-        <div class="section-container">
-
-            <!-- ==========================
-                LEFT SIDEBAR
-            ========================== -->
-
-            <aside class="about-sidebar">
-
-                <h1>Rodhel Condicion</h1>
-
-                <h2>Aspiring Cloud Engineer</h2>
-
-                <p>
-                    Building secure, scalable, and automated cloud
-                    infrastructure using AWS and modern DevOps practices.
-                </p>
-
-                <nav class="about-nav">
-
-                    <a href="#about-intro">About</a>
-
-                    <a href="#journey">Journey</a>
-
-                    <a href="#education">Education</a>
-
-                    <a href="#funfacts">Fun Facts</a>
-
-                </nav>
-
-            </aside>
-
-            <!-- ==========================
-                RIGHT CONTENT - SCROLLABLE BLACK AREA
-            ========================== -->
-
-            <main class="about-content">
-
-                <!-- ===== ABOUT ===== -->
-                <section id="about-intro">
-                    <p>
-                        <span class="highlight">Im Rodhel N. Condicion</span>, a second-year Computer Science
-                         student with a passion for Cloud Engineering. I am deeply interested in this field because it involves 
-                         managing, maintaining, deploying, scaling, and automating systems to ensure that they run smoothly. As a student, 
-                         I continuously expand my knowledge and explore Cloud Computing through personal and school projects. 
-                         Through consistency and determination, I aim to become a Cloud Engineer who can contribute effective 
-                         solutions to the modern cloud computing industry.
-                    </p>
-                </section>
-
-                <!-- ===== JOURNEY SECTION ===== -->
-                <section id="journey">
-                    <div class="journey-timeline">
-
-                        <!-- Item 1: START -->
-                        <div class="journey-item">
-                            <div class="journey-dot-wrapper">
-                                <div class="journey-dot"></div>
-                            </div>
-                            <div class="journey-content">
-                                <span class="journey-label">START</span>
-                                <h3 class="journey-title">Computer Science</h3>
-                                <p class="journey-subtitle">The Beginning of the Path</p>
-                                <div class="journey-text">
-                                    <p>My journey began when I started studying Computer Science. I initially chose this path because I was interested in becoming a Software Engineer, and I was fascinated by the idea of working across both the front end and back end of an application.</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Item 2: EXPLORATION -->
-                        <div class="journey-item">
-                            <div class="journey-dot-wrapper">
-                                <div class="journey-dot"></div>
-                            </div>
-                            <div class="journey-content">
-                                <span class="journey-label">EXPLORATION</span>
-                                <h3 class="journey-title">Finding My Direction</h3>
-                                <p class="journey-subtitle">Exploring Different Areas of IT</p>
-                                <div class="journey-text">
-                                    <p>However, as I explored the field further, I realized that this role did not align with the kind of work I wanted to pursue, so I continued exploring different areas of IT. I eventually discovered Backend Development because I enjoyed understanding how systems work behind the scenes.</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Item 3: PIVOT -->
-                        <div class="journey-item">
-                            <div class="journey-dot-wrapper">
-                                <div class="journey-dot"></div>
-                            </div>
-                            <div class="journey-content">
-                                <span class="journey-label">PIVOT</span>
-                                <h3 class="journey-title">From Backend to Cloud</h3>
-                                <p class="journey-subtitle">Discovering Cloud Engineering</p>
-                                <div class="journey-text">
-                                    <p>But as I went deeper into backend programming, I realized that I was not as interested in programming itself as I was in understanding and managing the systems that support applications. This led me to explore Cloud Computing and eventually discover Cloud Engineering.</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Item 4: PASSION -->
-                        <div class="journey-item">
-                            <div class="journey-dot-wrapper">
-                                <div class="journey-dot"></div>
-                            </div>
-                            <div class="journey-content">
-                                <span class="journey-label">PASSION</span>
-                                <h3 class="journey-title">Deepening Interest</h3>
-                                <p class="journey-subtitle">The Transformative Power of Cloud</p>
-                                <div class="journey-text">
-                                    <p>The more I learned about cloud technology, the more interested I became in how it is transforming the way businesses build, deploy, and manage their applications.</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Item 5: PRESENT -->
-                        <div class="journey-item">
-                            <div class="journey-dot-wrapper">
-                                <div class="journey-dot"></div>
-                            </div>
-                            <div class="journey-content">
-                                <span class="journey-label">2025 – PRESENT</span>
-                                <h3 class="journey-title">Building Skills</h3>
-                                <p class="journey-subtitle">Continuous Learning & Growth</p>
-                                <div class="journey-text">
-                                    <p>Today, as a college student, I am continuously strengthening my Cloud Engineering skills by learning about automation, deployment, provisioning, and infrastructure management while working with technologies such as Linux, Docker, Kubernetes, and Git/GitHub.</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Item 6: FUTURE -->
-                        <div class="journey-item journey-future">
-                            <div class="journey-dot-wrapper">
-                                <div class="journey-dot"></div>
-                            </div>
-                            <div class="journey-content">
-                                <span class="journey-label">FUTURE GOAL</span>
-                                <h3 class="journey-title">Cloud Engineer</h3>
-                                <p class="journey-subtitle">Contributing Real-World Solutions</p>
-                                <div class="journey-text">
-                                    <p>As I continue my studies, I aim to solidify my Cloud Engineering skills, gain deeper hands-on experience, and eventually contribute practical solutions to real-world problems in the cloud industry.</p>
-                                </div>
-                            </div>
-                        </div>
-
+    <!-- Portfolio Content -->
+    <div class="portfolio-container">
+        
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-content">
+                <span class="badge"><i class="fas fa-rocket"></i> Available for Work</span>
+                <h1>Hi, I'm <span>Alex Rivera</span></h1>
+                <p>Full-stack developer specializing in building exceptional digital experiences. 5+ years of crafting beautiful, functional web applications.</p>
+                <div class="stats">
+                    <div class="stat-item">
+                        <span class="stat-number">5+</span>
+                        <span class="stat-label">Years Experience</span>
                     </div>
-                </section>
-                
-                <!-- ===== EDUCATION ===== -->
-                <section id="education">
-                    <p><strong>Batangas State University - Alangilan</strong><br>
-                    Bachelor of Science in Computer Science<br>
-                    2025 - 2029</p>
-                </section>
-
-                <!-- ===== FUN FACTS ===== -->
-                <section id="funfacts">
-
-                    <div class="funfacts-container">
-
-                        <div class="funfact">
-                            <p>I can spend hours learning about cloud computing and exploring different cloud provider services.</p>
-                        </div>
-
-                        <div class="funfact">
-                            <p>I'm building CloudHoux, a cloud storage platform, to turn what I learn into something practical.</p>
-                        </div>
-
-                        <div class="funfact">
-                            <p>When something breaks, I keep working on it until I understand the problem and get it working reliably.</p>
-                        </div>
-
-                        <div class="funfact">
-                            <p>I enjoy provisioning and managing infrastructure through Infrastructure as Code.</p>
-                        </div>
-
-                        <div class="funfact">
-                            <p>I enjoy learning new things and continuously expanding my skills.</p>
-                        </div>
-
-                        <div class="funfact">
-                            <p>My goal is to become a Cloud Engineer and build reliable solutions for real-world problems.</p>
-                        </div>
-
+                    <div class="stat-item">
+                        <span class="stat-number">24</span>
+                        <span class="stat-label">Projects Completed</span>
                     </div>
-                </section>
+                    <div class="stat-item">
+                        <span class="stat-number">12</span>
+                        <span class="stat-label">Happy Clients</span>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-            </main>
-
+        <!-- Skills -->
+        <div class="section-title">
+            <i class="fas fa-code"></i>
+            <span>Technical Skills</span>
+        </div>
+        <div class="skills-grid">
+            <div class="skill-card">
+                <i class="fab fa-html5"></i>
+                <div class="skill-name">HTML5</div>
+                <div class="skill-level">Expert</div>
+            </div>
+            <div class="skill-card">
+                <i class="fab fa-css3-alt"></i>
+                <div class="skill-name">CSS3</div>
+                <div class="skill-level">Expert</div>
+            </div>
+            <div class="skill-card">
+                <i class="fab fa-js"></i>
+                <div class="skill-name">JavaScript</div>
+                <div class="skill-level">Advanced</div>
+            </div>
+            <div class="skill-card">
+                <i class="fab fa-react"></i>
+                <div class="skill-name">React</div>
+                <div class="skill-level">Advanced</div>
+            </div>
+            <div class="skill-card">
+                <i class="fab fa-node"></i>
+                <div class="skill-name">Node.js</div>
+                <div class="skill-level">Intermediate</div>
+            </div>
+            <div class="skill-card">
+                <i class="fab fa-python"></i>
+                <div class="skill-name">Python</div>
+                <div class="skill-level">Intermediate</div>
+            </div>
+            <div class="skill-card">
+                <i class="fas fa-database"></i>
+                <div class="skill-name">SQL</div>
+                <div class="skill-level">Advanced</div>
+            </div>
+            <div class="skill-card">
+                <i class="fab fa-git-alt"></i>
+                <div class="skill-name">Git</div>
+                <div class="skill-level">Advanced</div>
+            </div>
         </div>
 
-    </section>
-
-    <!-- ==========================================
-         PROJECTS
-    =========================================== -->
-
-    <section id="projects" class="projects">
-
-        <div class="section-container">
-
-            <h1 style="color: #111827; font-size: 2.5rem; margin-bottom: 1rem;">Projects</h1>
-            <p style="color: #5B6578; font-size: 1.1rem;">
-                Coming soon — real-world cloud infrastructure projects.
-            </p>
-
+        <!-- Projects -->
+        <div class="section-title">
+            <i class="fas fa-folder-open"></i>
+            <span>Featured Projects</span>
         </div>
-
-    </section>
-
-    <!-- ==========================================
-         TECH STACK
-    =========================================== -->
-
-    <section id="tech-stack" class="tech-stack">
-
-        <div class="section-container">
-
-            <div class="tech-header">
-                <h1>Technologies and Tools</h1>
+        <div class="projects-grid">
+            <div class="project-card">
+                <div class="project-image">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                </div>
+                <div class="project-body">
+                    <span class="project-tag">Web App</span>
+                    <h3>CloudHaux Dashboard</h3>
+                    <p>A modern file management dashboard with drag-and-drop, search, and real-time file organization.</p>
+                    <div class="project-tech">
+                        <span>HTML5</span>
+                        <span>CSS3</span>
+                        <span>JavaScript</span>
+                        <span>FontAwesome</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="#"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+                        <a href="#"><i class="fab fa-github"></i> Source Code</a>
+                    </div>
+                </div>
             </div>
 
-            <div class="tech-grid">
-                <div class="tech-card">
-                    <i class="devicon-amazonwebservices-plain-wordmark"></i>
-                    <span>AWS</span>
+            <div class="project-card">
+                <div class="project-image">
+                    <i class="fas fa-chart-line"></i>
                 </div>
-
-                <div class="tech-card">
-                    <i class="devicon-terraform-plain"></i>
-                    <span>Terraform</span>
+                <div class="project-body">
+                    <span class="project-tag">Analytics</span>
+                    <h3>Sales Dashboard</h3>
+                    <p>Interactive sales analytics dashboard with real-time data visualization and reporting tools.</p>
+                    <div class="project-tech">
+                        <span>React</span>
+                        <span>Chart.js</span>
+                        <span>Node.js</span>
+                        <span>MongoDB</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="#"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+                        <a href="#"><i class="fab fa-github"></i> Source Code</a>
+                    </div>
                 </div>
+            </div>
 
-                <div class="tech-card">
-                    <i class="devicon-docker-plain"></i>
-                    <span>Docker</span>
+            <div class="project-card">
+                <div class="project-image">
+                    <i class="fas fa-store"></i>
                 </div>
-
-                <div class="tech-card">
-                    <i class="devicon-linux-plain"></i>
-                    <span>Linux</span>
-                </div>
-
-                <div class="tech-card">
-                    <i class="devicon-git-plain"></i>
-                    <span>Git</span>
-                </div>
-
-                <div class="tech-card">
-                    <i class="devicon-github-original"></i>
-                    <span>GitHub Actions</span>
-                </div>
-
-                <div class="tech-card">
-                    <i class="devicon-github-original"></i>
-                    <span>GitHub</span>
-                </div>
-
-                <div class="tech-card">
-                    <i class="devicon-prometheus-original"></i>
-                    <span>Prometheus</span>
-                </div>
-
-                <div class="tech-card">
-                    <i class="devicon-grafana-original"></i>
-                    <span>Grafana</span>
-                </div>
-
-                <div class="tech-card">
-                    <i class="devicon-python-plain"></i>
-                    <span>Python</span>
+                <div class="project-body">
+                    <span class="project-tag">E-commerce</span>
+                    <h3>UrbanStore</h3>
+                    <p>Full-featured e-commerce platform with payment integration, user authentication, and admin panel.</p>
+                    <div class="project-tech">
+                        <span>React</span>
+                        <span>Stripe</span>
+                        <span>Firebase</span>
+                        <span>Tailwind</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="#"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+                        <a href="#"><i class="fab fa-github"></i> Source Code</a>
+                    </div>
                 </div>
             </div>
         </div>
 
-    </section>
-    
-    <!-- ==========================================
-         CERTIFICATES
-    ========================================== -->
-
-    <section id="certificates" class="certificates">
-
-        <div class="section-container">
-
-            <!-- Sidebar -->
-            <aside class="certificate-sidebar">
-
-                <h4>Categories</h4>
-
-                <ul class="certificate-categories">
-
-                    <li class="active" data-category="all">
-                        <span>All Certifications</span>
-                        <span class="count">8</span>
-                    </li>
-
-                    <li data-category="aws">
-                        <span>AWS</span>
-                        <span class="count">2</span>
-                    </li>
-
-                                    
-                    <li data-category="cloud-computing">  <!-- NEW CATEGORY -->
-                        <span>Cloud Computing</span>
-                        <span class="count">1</span>
-                    </li>
-
-                    <li data-category="terraform">
-                        <span>Terraform</span>
-                        <span class="count">0</span>
-                    </li>
-
-                    <li data-category="linux">
-                        <span>Linux</span>
-                        <span class="count">1</span>
-                    </li>
-
-                    <li data-category="kubernetes">
-                        <span>Kubernetes</span>
-                        <span class="count">1</span>
-                    </li>
-
-                    <li data-category="security">
-                        <span>Security</span>
-                        <span class="count">2</span>
-                    </li>
-
-                    <li data-category="programming">
-                        <span>Programming</span>
-                        <span class="count">1</span>
-                    </li>
-
-                </ul>
-
-            </aside>
-
-            <!-- Right Content -->
-            <div class="certificate-content">
-
-                
-
-                <div class="certificate-grid">
-
-                    <!-- Card 1 - AWS Certified Cloud Practitioner (COMPLETED) - CLICKABLE -->
-                    <div class="certificate-card completed" data-category="aws" onclick="window.location.href='aws_cert_1.html'" style="cursor: pointer;">
-                        <div class="certificate-card-inner">
-                            <div class="certificate-image">
-                                <img src="images/certcert.png" 
-                                    alt="AWS Certified Cloud Practitioner Badge"
-                                    onerror="this.onerror=null; this.src='https://d1.awsstatic.com/training-and-certification/certification-badges/AWS-Certified-Cloud-Practitioner_badge.634f8a21af2e0e956ed8905a72366146ba22b74c.png'">
-                            </div>
-                            <div class="certificate-text">
-                                <h3 class="cert-title">AWS Certified Cloud Practitioner</h3>
-                                <p class="cert-issuer">Amazon Web Services</p>
-                                <p class="cert-date">March 26, 2026</p>
-                                <!-- Optional: Add a click indicator -->
-                                <p style="color: #2563eb; font-size: 0.85rem; margin-top: 8px;">
-                                    <i class="fa-solid fa-arrow-right"></i> Click to view certificate
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-
-<!-- Card 2 - Cloud Computing Fundamentals (PLANNED) - CLICKABLE -->
-<div class="certificate-card clickable" data-category="cloud-computing" onclick="window.location.href='ibm_cert_2.html'" style="cursor: pointer; transition: transform 0.3s ease, box-shadow 0.3s ease;">
-    <div class="certificate-card-inner">
-        <div class="certificate-image">
-            <img src="images/cert6.png" 
-                 alt="Cloud Computing Fundamentals"
-                 onerror="this.onerror=null; this.src='https://d1.awsstatic.com/training-and-certification/certification-badges/AWS-Certified-DevOps-Engineer-Professional_badge.2e5f2b1627c13b7f9d58759073cdbdeaa59b580e.png'">
+        <!-- Experience -->
+        <div class="section-title">
+            <i class="fas fa-briefcase"></i>
+            <span>Work Experience</span>
         </div>
-        <div class="certificate-text">
-            <h3 class="cert-title">Cloud Computing Fundamentals</h3>
-            <p class="cert-issuer">Amazon Web Services</p>
-            <p class="cert-date">Coming Soon</p>
-            <!-- Click indicator -->
-            <div style="margin-top: 10px; display: flex; align-items: center; gap: 6px; color: #2563eb; font-size: 0.85rem; font-weight: 500;">
-                <span>View Certificate</span>
-                <i class="fa-solid fa-arrow-right" style="transition: transform 0.3s ease;"></i>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-icon">
+                    <i class="fas fa-building"></i>
+                </div>
+                <div class="timeline-content">
+                    <h4>Senior Frontend Developer</h4>
+                    <span class="company">TechVault Inc.</span>
+                    <span class="period">2022 - Present</span>
+                    <p>Leading the frontend team, building scalable React applications and mentoring junior developers.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-icon">
+                    <i class="fas fa-code"></i>
+                </div>
+                <div class="timeline-content">
+                    <h4>Full-Stack Developer</h4>
+                    <span class="company">CloudHaux</span>
+                    <span class="period">2020 - 2022</span>
+                    <p>Developed and maintained web applications using modern JavaScript frameworks and cloud services.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-icon">
+                    <i class="fas fa-laptop"></i>
+                </div>
+                <div class="timeline-content">
+                    <h4>Junior Developer</h4>
+                    <span class="company">StartupHub</span>
+                    <span class="period">2018 - 2020</span>
+                    <p>Built responsive websites and web applications for various clients across different industries.</p>
+                </div>
             </div>
         </div>
-    </div>
-</div>
 
-                  <!-- Card 3 - AWS Getting Started With DevOps (PLANNED) - CLICKABLE -->
-                    <div class="certificate-card clickable" data-category="aws" onclick="window.location.href='aws_cert_2.html'" style="cursor: pointer; transition: transform 0.3s ease, box-shadow 0.3s ease;">
-                        <div class="certificate-card-inner">
-                            <div class="certificate-image">
-                                <img src="images/cert1.png" 
-                                    alt="AWS Getting Started With DevOps Badge"
-                                    onerror="this.onerror=null; this.src='https://d1.awsstatic.com/training-and-certification/certification-badges/AWS-Certified-DevOps-Engineer-Professional_badge.2e5f2b1627c13b7f9d58759073cdbdeaa59b580e.png'">
-                            </div>
-                            <div class="certificate-text">
-                                <h3 class="cert-title">Getting Started With DevOps</h3>
-                                <p class="cert-issuer">AWS</p>
-                                <p class="cert-date">Coming Soon</p>
-                                <!-- Click indicator -->
-                                <div style="margin-top: 10px; display: flex; align-items: center; gap: 6px; color: #2563eb; font-size: 0.85rem; font-weight: 500;">
-                                    <span>View Certificate</span>
-                                    <i class="fa-solid fa-arrow-right" style="transition: transform 0.3s ease;"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Card 4 - Kubernetes Certification (PLANNED) - CLICKABLE -->
-                    <div class="certificate-card clickable" data-category="kubernetes" onclick="window.location.href='lf_2.html'" style="cursor: pointer; transition: transform 0.3s ease, box-shadow 0.3s ease;">
-                        <div class="certificate-card-inner">
-                            <div class="certificate-image">
-                                <img src="images/cert3.png" 
-                                    alt="Kubernetes Certification Badge"
-                                    onerror="this.onerror=null; this.src='https://via.placeholder.com/200x200/326ce5/fff?text=K8s'">
-                            </div>
-                            <div class="certificate-text">
-                                <h3 class="cert-title">Introduction to Kubernetes</h3>
-                                <p class="cert-issuer">Cloud Native Computing Foundation</p>
-                                <p class="cert-date">Coming Soon</p>
-                                <!-- Click indicator -->
-                                <div style="margin-top: 10px; display: flex; align-items: center; gap: 6px; color: #2563eb; font-size: 0.85rem; font-weight: 500;">
-                                    <span>View Certificate</span>
-                                    <i class="fa-solid fa-arrow-right" style="transition: transform 0.3s ease;"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Card 5 - Security Certification (PLANNED) - CLICKABLE -->
-                    <div class="certificate-card clickable" data-category="security" onclick="window.location.href='ibm_cert_1.html'" style="cursor: pointer; transition: transform 0.3s ease, box-shadow 0.3s ease;">
-                        <div class="certificate-card-inner">
-                            <div class="certificate-image">
-                                <img src="images/cert4.png" 
-                                    alt="Security Certification Badge"
-                                    onerror="this.onerror=null; this.src='https://via.placeholder.com/200x200/dc3545/fff?text=Security'">
-                            </div>
-                            <div class="certificate-text">
-                                <h3 class="cert-title">Cybersecurity Fundamentals</h3>
-                                <p class="cert-issuer">(ISC)² / CompTIA</p>
-                                <p class="cert-date">Coming Soon</p>
-                                <!-- Click indicator -->
-                                <div style="margin-top: 10px; display: flex; align-items: center; gap: 6px; color: #2563eb; font-size: 0.85rem; font-weight: 500;">
-                                    <span>View Certificate</span>
-                                    <i class="fa-solid fa-arrow-right" style="transition: transform 0.3s ease;"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                   
-                    <!-- Card 6 - Security Certification (PLANNED) - CLICKABLE -->
-                        <div class="certificate-card clickable" data-category="security" onclick="window.location.href='cisco_cert_1.html'" style="cursor: pointer; transition: transform 0.3s ease, box-shadow 0.3s ease;">
-                            <div class="certificate-card-inner">
-                                <div class="certificate-image">
-                                    <img src="images/cert5.png" 
-                                        alt="Security Certification Badge"
-                                        onerror="this.onerror=null; this.src='https://via.placeholder.com/200x200/dc3545/fff?text=Security'">
-                                </div>
-                                <div class="certificate-text">
-                                    <h3 class="cert-title">Cyber Threat Management</h3>
-                                    <p class="cert-issuer">(ISC)² / CompTIA</p>
-                                    <p class="cert-date">Coming Soon</p>
-                                    <!-- Click indicator -->
-                                    <div style="margin-top: 10px; display: flex; align-items: center; gap: 6px; color: #2563eb; font-size: 0.85rem; font-weight: 500;">
-                                        <span>View Certificate</span>
-                                        <i class="fa-solid fa-arrow-right" style="transition: transform 0.3s ease;"></i>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        
-             <!-- Card 7 - Programming Certification (PLANNED) - CLICKABLE -->
-                <div class="certificate-card clickable" data-category="programming" onclick="window.location.href='cisco_cert_2.html'" style="cursor: pointer; transition: transform 0.3s ease, box-shadow 0.3s ease;">
-                    <div class="certificate-card-inner">
-                        <div class="certificate-image">
-                            <img src="images/cert7.png" 
-                                alt="Programming Certification Badge"
-                                onerror="this.onerror=null; this.src='https://via.placeholder.com/200x200/ff6b6b/fff?text=Programming'">
-                        </div>
-                        <div class="certificate-text">
-                            <h3 class="cert-title">Python Essentials 1</h3>
-                            <p class="cert-issuer">Python Institute</p>
-                            <p class="cert-date">Coming Soon</p>
-                            <!-- Click indicator -->
-                            <div style="margin-top: 10px; display: flex; align-items: center; gap: 6px; color: #2563eb; font-size: 0.85rem; font-weight: 500;">
-                                <span>View Certificate</span>
-                                <i class="fa-solid fa-arrow-right" style="transition: transform 0.3s ease;"></i>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Card 8 - Introduction to Linux (PLANNED) - CLICKABLE -->
-                <div class="certificate-card clickable" data-category="linux" onclick="window.location.href='lf_1.html'" style="cursor: pointer; transition: transform 0.3s ease, box-shadow 0.3s ease;">
-                    <div class="certificate-card-inner">
-                        <div class="certificate-image">
-                            <img src="images/cert2.png" 
-                                alt="Introduction to Linux Badge"
-                                onerror="this.onerror=null; this.src='https://via.placeholder.com/200x200/00b894/fff?text=Linux'">
-                        </div>
-                        <div class="certificate-text">
-                            <h3 class="cert-title">Introduction to Linux</h3>
-                            <p class="cert-issuer">Linux Foundation</p>
-                            <p class="cert-date">Coming Soon</p>
-                            <!-- Click indicator -->
-                            <div style="margin-top: 10px; display: flex; align-items: center; gap: 6px; color: #2563eb; font-size: 0.85rem; font-weight: 500;">
-                                <span>View Certificate</span>
-                                <i class="fa-solid fa-arrow-right" style="transition: transform 0.3s ease;"></i>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                
-                    <!-- Empty state message (hidden when cards exist) -->
-                    <div class="empty-certificates" style="display:none;">
-                        <i class="fa-solid fa-cloud"></i>
-                        <h3>Building My Certification Journey</h3>
-                        <p>
-                            AWS, Terraform, Linux, Kubernetes, and Security
-                            certifications will appear here as I continue advancing
-                            my cloud engineering skills.
-                        </p>
-                    </div>
-
-                </div>
-
+        <!-- Contact -->
+        <div class="contact-section">
+            <h3><i class="fas fa-envelope" style="color: #7c3aed;"></i> Let's Work Together</h3>
+            <p>I'm always open to new opportunities and collaborations. Feel free to reach out!</p>
+            <div class="contact-buttons">
+                <a href="#" class="btn-primary"><i class="fas fa-envelope"></i> Email Me</a>
+                <a href="#" class="btn-secondary"><i class="fab fa-linkedin"></i> LinkedIn</a>
+                <a href="#" class="btn-secondary"><i class="fab fa-github"></i> GitHub</a>
+                <a href="#" class="btn-secondary"><i class="fab fa-twitter"></i> Twitter</a>
             </div>
-
         </div>
 
-    </section>
-    
-    <!-- ==========================================
-         CONTACT
-    ========================================== -->
-
-    <section id="contact" class="contact">
-
-        <div class="section-container">
-
-            <div class="cta">
-
-                <h1>Let's Build Something Great Together.</h1>
-
-                <p>
-                    Whether it's a cloud engineering opportunity, DevOps collaboration,
-                    internship, or AWS project, I'd love to hear from you.
-                </p>
-
-                <div class="contact-icons">
-
-                    <!-- Email -->
-                    <a href="mailto:rodhelcondicion@gmail.com" class="contact-card">
-                        <div class="icon">
-                            <i class="fa-solid fa-envelope"></i>
-                        </div>
-
-                        <div class="info">
-                            <h4>Email</h4>
-                            <p>rodhelcondicion@gmail.com</p>
-                        </div>
-                    </a>
-
-                    <!-- Facebook -->
-                    <a href="https://www.facebook.com/share/1TKjH5QuC3/" class="contact-card" target="_blank">
-                        <div class="icon">
-                            <i class="fa-brands fa-facebook-f"></i>
-                        </div>
-
-                        <div class="info">
-                            <h4>Facebook</h4>
-                            <p>Visit my profile</p>
-                        </div>
-                    </a>
-
-                    <!-- LinkedIn -->
-                    <a href="https://www.linkedin.com/in/rodhel-condicion-71061939b" class="contact-card" target="_blank">
-                        <div class="icon">
-                            <i class="fa-brands fa-linkedin-in"></i>
-                        </div>
-
-                        <div class="info">
-                            <h4>LinkedIn</h4>
-                            <p>Let's connect</p>
-                        </div>
-                    </a>
-
-                    <!-- Phone -->
-                    <a href="tel:+639658064587" class="contact-card">
-                        <div class="icon">
-                            <i class="fa-solid fa-phone"></i>
-                        </div>
-
-                        <div class="info">
-                            <h4>Phone</h4>
-                            <p>+63 965 806 4587</p>
-                        </div>
-                    </a>
-
-                </div>
-
-                <!-- GitHub Showcase -->
-                <div class="github-showcase">
-
-                    <div class="github-logo">
-                        <i class="fa-brands fa-github"></i>
-                    </div>
-
-                    <div class="github-content">
-
-                        <h2>Explore My Work on GitHub</h2>
-
-                        <p>
-                            I build secure cloud infrastructure, automate deployments,
-                            and create real-world AWS projects using Terraform,
-                            Docker, Kubernetes, and CI/CD.
-                        </p>
-
-                        <a href="https://github.com/ZaiFlux" class="github-btn" target="_blank">
-                            Visit My GitHub
-                            <i class="fa-solid fa-arrow-right"></i>
-                        </a>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-            <div class="contact-box">
-
-                <h2>Send Me a Message</h2>
-
-                <form>
-
-                    <div class="input-group">
-                        <label>Full Name</label>
-                        <input type="text" placeholder="John Doe">
-                    </div>
-
-                    <div class="input-group">
-                        <label>Email Address</label>
-                        <input type="email" placeholder="john@email.com">
-                    </div>
-
-                    <div class="input-group">
-                        <label>Subject</label>
-                        <input type="text" placeholder="Project Inquiry">
-                    </div>
-
-                    <div class="input-group">
-                        <label>Message</label>
-                        <textarea placeholder="Write your message here..."></textarea>
-                    </div>
-
-                    <button type="submit" class="send-btn">
-                        Send Message
-                    </button>
-
-                </form>
-
-            </div>
-
-        </div>
-
-    </section>
-
-    <script src="script.js"></script>
-
-     <div class="cert-container" style="padding:0; overflow:hidden; position:relative; display:flex; align-items:center; justify-content:center;">
-        <!-- PROFILE PICTURE - SHOWS ENTIRE IMAGE WITHOUT CROPPING -->
-        <img src="images/cert6.png" alt="Profile Picture" style="width:100%; height:100%; object-fit:contain; display:block;">
     </div>
 
-    <div class="details">
-        <h1 class="cert_title">
-            AWS Cloud Practitioner Essentials
-        </h1>
+    <script>
+        // Simple animation on scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.project-card, .skill-card, .timeline-item');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
 
-        <h2 class="provider">
-            Provider: Amazon Web Services
-        </h2>
+            cards.forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                observer.observe(card);
+            });
 
-        <h2 class="issuer_date">
-            Issued Date: January 2024
-        </h2>
-
-        <h2 class="credential_id">
-            Credential ID: AWS-12345-67890
-        </h2>
-
-        <h2 class="skills">
-            Skills: Cloud Concepts, AWS Services, Security, Pricing
-        </h2>
-
-        <h2 class="verification_link">
-            <a href="#">Verify this credential</a>
-        </h2>
-    </div>
-
-     <div class="cert-container" style="padding:0; overflow:hidden; position:relative; display:flex; align-items:center; justify-content:center;">
-        <!-- PROFILE PICTURE - SHOWS ENTIRE IMAGE WITHOUT CROPPING -->
-        <img src="images/cert6.png" alt="Profile Picture" style="width:100%; height:100%; object-fit:contain; display:block;">
-    </div>
-
-    <div class="details">
-        <h1 class="cert_title">
-            AWS Cloud Practitioner Essentials
-        </h1>
-
-        <h2 class="provider">
-            Provider: Amazon Web Services
-        </h2>
-
-        <h2 class="issuer_date">
-            Issued Date: January 2024
-        </h2>
-
-        <h2 class="credential_id">
-            Credential ID: AWS-12345-67890
-        </h2>
-
-        <h2 class="skills">
-            Skills: Cloud Concepts, AWS Services, Security, Pricing
-        </h2>
-
-        <h2 class="verification_link">
-            <a href="#">Verify this credential</a>
-        </h2>
-    </div>
-
-     <div class="cert-container" style="padding:0; overflow:hidden; position:relative; display:flex; align-items:center; justify-content:center;">
-        <!-- PROFILE PICTURE - SHOWS ENTIRE IMAGE WITHOUT CROPPING -->
-        <img src="images/cert6.png" alt="Profile Picture" style="width:100%; height:100%; object-fit:contain; display:block;">
-    </div>
-
-    <div class="details">
-        <h1 class="cert_title">
-            AWS Cloud Practitioner Essentials
-        </h1>
-
-        <h2 class="provider">
-            Provider: Amazon Web Services
-        </h2>
-
-        <h2 class="issuer_date">
-            Issued Date: January 2024
-        </h2>
-
-        <h2 class="credential_id">
-            Credential ID: AWS-12345-67890
-        </h2>
-
-        <h2 class="skills">
-            Skills: Cloud Concepts, AWS Services, Security, Pricing
-        </h2>
-
-        <h2 class="verification_link">
-            <a href="#">Verify this credential</a>
-        </h2>
-    </div>
-
-     <div class="cert-container" style="padding:0; overflow:hidden; position:relative; display:flex; align-items:center; justify-content:center;">
-        <!-- PROFILE PICTURE - SHOWS ENTIRE IMAGE WITHOUT CROPPING -->
-        <img src="images/cert6.png" alt="Profile Picture" style="width:100%; height:100%; object-fit:contain; display:block;">
-    </div>
-
-    <div class="details">
-        <h1 class="cert_title">
-            AWS Cloud Practitioner Essentials
-        </h1>
-
-        <h2 class="provider">
-            Provider: Amazon Web Services
-        </h2>
-
-        <h2 class="issuer_date">
-            Issued Date: January 2024
-        </h2>
-
-        <h2 class="credential_id">
-            Credential ID: AWS-12345-67890
-        </h2>
-
-        <h2 class="skills">
-            Skills: Cloud Concepts, AWS Services, Security, Pricing
-        </h2>
-
-        <h2 class="verification_link">
-            <a href="#">Verify this credential</a>
-        </h2>
-    </div>
-
+            // Trigger for cards already visible
+            setTimeout(() => {
+                cards.forEach(card => {
+                    const rect = card.getBoundingClientRect();
+                    if (rect.top < window.innerHeight) {
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0)';
+                    }
+                });
+            }, 100);
+        });
+    </script>
 </body>
-
 </html>
