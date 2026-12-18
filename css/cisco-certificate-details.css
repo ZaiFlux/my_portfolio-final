@@ -1,7 +1,6 @@
 /* ==========================
    BACKGROUND
-========================== */
-
+   ========================== */
 * {
     margin: 0;
     padding: 0;
@@ -11,9 +10,7 @@
 body {
     min-height: 100vh;
     overflow-x: hidden;
-
-    background:
-        radial-gradient(
+    background: radial-gradient(
             circle at 18% 20%,
             rgba(255,255,255,0.65) 0%,
             rgba(255,255,255,0) 35%
@@ -30,12 +27,10 @@ body {
             #c6d0da 70%,
             #bcc7d2 100%
         );
-
     background-color: #cfd7df;
     background-repeat: no-repeat;
     background-size: cover;
     background-attachment: fixed;
-
     font-family: Arial, Helvetica, sans-serif;
     display: flex;
     justify-content: center;
@@ -45,8 +40,7 @@ body {
 
 /* ==========================
    BADGE - SAME AS IBM
-========================== */
-
+   ========================== */
 .badge {
     width: 120px;
     height: 120px;
@@ -62,8 +56,7 @@ body {
 
 /* ==========================
    DETAILS SECTION - SAME AS IBM
-========================== */
-
+   ========================== */
 .details {
     display: flex;
     flex-direction: column;
@@ -75,7 +68,6 @@ body {
 }
 
 /* REMOVED: .cert_title i */
-
 .cert_title {
     font-size: 1.8rem;
     color: #1a2332;
@@ -126,21 +118,18 @@ body {
 
 /* ==========================
    RESPONSIVE - SAME AS IBM
-========================== */
-
+   ========================== */
 @media (max-width: 700px) {
     body {
         flex-direction: column;
         text-align: center;
         padding: 20px;
     }
-
     .badge {
         margin-left: 0;
         width: 120px;
         height: 120px;
     }
-
     .details {
         margin-right: 0;
         margin-left: 0;
@@ -154,20 +143,16 @@ body {
     body {
         padding: 15px;
     }
-
     .badge {
         width: 100px;
         height: 100px;
     }
-
     .details {
         gap: 15px;
     }
-
     .cert_title {
         font-size: 1.2rem;
     }
-
     .provider,
     .issuer_date,
     .credential_id,

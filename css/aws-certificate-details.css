@@ -1,7 +1,6 @@
 /* ==========================
    BACKGROUND
-========================== */
-
+   ========================== */
 * {
     margin: 0;
     padding: 0;
@@ -11,9 +10,7 @@
 body {
     min-height: 100vh;
     overflow-x: hidden;
-
-    background:
-        radial-gradient(
+    background: radial-gradient(
             circle at 18% 20%,
             rgba(255,255,255,0.65) 0%,
             rgba(255,255,255,0) 35%
@@ -30,32 +27,34 @@ body {
             #c6d0da 70%,
             #bcc7d2 100%
         );
-
     background-color: #cfd7df;
     background-repeat: no-repeat;
     background-size: cover;
     background-attachment: fixed;
-
     font-family: Arial, Helvetica, sans-serif;
     display: flex;
-    justify-content: center;  /* CHANGED from 'flex-start' to 'center' */
+    justify-content: flex-start;
+    /* Changed from 'center' to 'flex-start' */
     align-items: center;
     padding: 40px;
 }
 
 /* ==========================
-   BADGE - SAME PLACEMENT
-========================== */
-
-.badge {
-    width: 120px;
-    height: 120px;
-    border-radius: 12px;
-    object-fit: cover;
-    border: 3px solid rgba(255,255,255,0.8);
-    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+   RECTANGLE CONTAINER
+   ========================== */
+.cert-container {
+    width: 100%;
+    max-width: 770px;
+    min-height: 480px;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 0px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1);
+    padding: 35px;
     margin-left: 30px;
-    flex-shrink: 0;
+    margin-right: auto;
 }
 
 .details {
@@ -65,7 +64,6 @@ body {
     padding-bottom: 90px;
     margin-right: 70px;
     margin-bottom: -50px;
-    margin-left: 30px;
 }
 
 .cert_title i {

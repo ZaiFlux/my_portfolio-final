@@ -1,783 +1,509 @@
 <!DOCTYPE html>
 <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>My Portfolio</title>
+        <!-- Font Awesome -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+        <link rel="stylesheet" href="css/portfolio.css">
+        <style>
+            /* ==========================================
+               HIDE SCROLLBAR BUT KEEP SCROLLING
+               =========================================== */
+            /* For Chrome, Safari, Edge */
+            html::-webkit-scrollbar {
+                width: 0px;
+                background: transparent;
+            }
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Portfolio</title>
+            /* For Firefox */
+            html {
+                scrollbar-width: none;
+            }
 
-    <!-- Font Awesome -->
-    <link
-        rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
-    >
-    
-    <link 
-    rel="stylesheet" 
-    href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
-
-    <link rel="stylesheet" href="style.css">
-
-    <style>
-        /* ==========================================
-           HIDE SCROLLBAR BUT KEEP SCROLLING
-        =========================================== */
-        
-        /* For Chrome, Safari, Edge */
-        html::-webkit-scrollbar {
-            width: 0px;
-            background: transparent;
-        }
-        
-        /* For Firefox */
-        html {
-            scrollbar-width: none;
-        }
-        
-        /* For IE and older Edge */
-        body {
-            -ms-overflow-style: none;
-        }
-    </style>
-    
-</head>
-
-<body>
-
-    <!-- ==========================================
-         HOME / HERO
-    =========================================== -->
-
-    <section id="home" class="hero">
-
-        <div class="image-frame"></div>
-
-        <header>
-            <nav class="navbar">
-                <ul class="nav-links">
-                    <li><a href="#home">Home</a></li>
-                    <li><a href="#about">About</a></li>
-                    <li><a href="#projects">Projects</a></li>
-                    <li><a href="#tech-stack">Tech Stack</a></li>
-                    <li><a href="#certificates">Certificates</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                </ul>
-            </nav>
-        </header>
-
-        <div class="name">
-            <p class="greeting">Hello, I'm</p>
-            <h1>Rodhel N. Condicion</h1>
-        </div>
-
-        <div class="my_job">
-            <h1>Aspiring Cloud Engineer</h1>
-        </div>
-
-        <div class="tagline">
-            <p>
-                Building secure, scalable, and automated cloud infrastructure
-                using AWS, Terraform, Docker, Kubernetes,
-                and modern DevOps practices.
-            </p>
-        </div>
-
-        <div class="stats">
-
-            <div class="stat-item">
-                <h2>15+</h2>
-                <p>Projects</p>
-            </div>
-
-            <div class="divider"></div>
-
-            <div class="stat-item">
-                <h2>20+</h2>
-                <p>AWS Services</p>
-            </div>
-
-            <div class="divider"></div>
-
-            <div class="stat-item">
-                <h2>30+</h2>
-                <p>Terraform Modules</p>
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- ==========================================
-         ABOUT - SCROLLABLE SECTION
-    =========================================== -->
-
-    <section id="about" class="about">
-
-        <div class="section-container">
-
-            <!-- ==========================
-                LEFT SIDEBAR
-            ========================== -->
-
-            <aside class="about-sidebar">
-
-                <h1>Rodhel Condicion</h1>
-
-                <h2>Aspiring Cloud Engineer</h2>
-
-                <p>
-                    Building secure, scalable, and automated cloud
-                    infrastructure using AWS and modern DevOps practices.
-                </p>
-
-                <nav class="about-nav">
-
-                    <a href="#about-intro">About</a>
-
-                    <a href="#journey">Journey</a>
-
-                    <a href="#education">Education</a>
-
-                    <a href="#funfacts">Fun Facts</a>
-
+            /* For IE and older Edge */
+            body {
+                -ms-overflow-style: none;
+            }
+        </style>
+    </head>
+    <body>
+        <!-- ==========================================
+        HOME / HERO
+        =========================================== -->
+        <section id="home" class="hero">
+            <div class="image-frame"></div>
+            <header>
+                <nav class="navbar">
+                    <ul class="nav-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#projects">Projects</a></li>
+                        <li><a href="#tech-stack">Tech Stack</a></li>
+                        <li><a href="#certificates">Certificates</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
                 </nav>
-
-            </aside>
-
-            <!-- ==========================
-                RIGHT CONTENT - SCROLLABLE BLACK AREA
-            ========================== -->
-
-            <main class="about-content">
-
-                <!-- ===== ABOUT ===== -->
-                <section id="about-intro">
+            </header>
+            <div class="name">
+                <p class="greeting">Hello, I'm</p>
+                <h1>Rodhel N. Condicion</h1>
+            </div>
+            <div class="my_job">
+                <h1>Aspiring Cloud Engineer</h1>
+            </div>
+            <div class="tagline">
+                <p>
+                    Building secure, scalable, and automated cloud infrastructure using AWS,
+                    Terraform, Docker, Kubernetes, and modern DevOps practices.
+                </p>
+            </div>
+            <div class="stats">
+                <div class="stat-item">
+                    <h2>15+</h2>
+                    <p>Projects</p>
+                </div>
+                <div class="divider"></div>
+                <div class="stat-item">
+                    <h2>20+</h2>
+                    <p>AWS Services</p>
+                </div>
+                <div class="divider"></div>
+                <div class="stat-item">
+                    <h2>30+</h2>
+                    <p>Terraform Modules</p>
+                </div>
+            </div>
+        </section>
+        <!-- ==========================================
+        ABOUT - SCROLLABLE SECTION
+        =========================================== -->
+        <section id="about" class="about">
+            <div class="section-container">
+                <!-- ==========================
+                LEFT SIDEBAR
+                ========================== -->
+                <aside class="about-sidebar">
+                    <h1>Rodhel Condicion</h1>
+                    <h2>Aspiring Cloud Engineer</h2>
                     <p>
-                        <span class="highlight">Im Rodhel N. Condicion</span>, a second-year Computer Science
-                         student with a passion for Cloud Engineering. I am deeply interested in this field because it involves 
-                         managing, maintaining, deploying, scaling, and automating systems to ensure that they run smoothly. As a student, 
-                         I continuously expand my knowledge and explore Cloud Computing through personal and school projects. 
-                         Through consistency and determination, I aim to become a Cloud Engineer who can contribute effective 
-                         solutions to the modern cloud computing industry.
+                        Building secure, scalable, and automated cloud infrastructure using AWS and
+                        modern DevOps practices.
                     </p>
-                </section>
-
-                <!-- ===== JOURNEY SECTION ===== -->
-                <section id="journey">
-                    <div class="journey-timeline">
-
-                        <!-- Item 1: START -->
-                        <div class="journey-item">
-                            <div class="journey-dot-wrapper">
-                                <div class="journey-dot"></div>
+                    <nav class="about-nav">
+                        <a href="#about-intro">About</a> <a href="#journey">Journey</a> <a href="#education">Education</a> <a href="#funfacts">Fun Facts</a>
+                            </nav>
+                            </aside>
+                            <!-- ==========================
+                            RIGHT CONTENT - SCROLLABLE BLACK AREA
+                            ========================== -->
+                            <main class="about-content">
+                                <!-- ===== ABOUT ===== -->
+                                <section id="about-intro">
+                                    <p> <span class="highlight">Im Rodhel N. Condicion</span>, a second-year Computer Science student with a passion for Cloud Engineering. I am deeply interested in this field because it involves managing, maintaining, deploying, scaling, and automating systems to ensure that they run smoothly. As a student, I continuously expand my knowledge and explore Cloud Computing through personal and school projects. Through consistency and determination, I aim to become a Cloud Engineer who can contribute effective solutions to the modern cloud computing industry. </p>
+                                </section>
+                                <!-- ===== JOURNEY SECTION ===== -->
+                                <section id="journey">
+                                    <div class="journey-timeline">
+                                        <!-- Item 1: START -->
+                                        <div class="journey-item">
+                                            <div class="journey-dot-wrapper">
+                                                <div class="journey-dot"></div>
+                                            </div>
+                                            <div class="journey-content"> <span class="journey-label">START</span>
+                                                <h3 class="journey-title">Computer Science</h3>
+                                                <p class="journey-subtitle">The Beginning of the Path</p>
+                                                <div class="journey-text">
+                                                    <p>
+                                                        My journey began when I started studying Computer
+                                                        Science. I initially chose this path because I was
+                                                        interested in becoming a Software Engineer, and I
+                                                        was fascinated by the idea of working across both
+                                                        the front end and back end of an application.
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <!-- Item 2: EXPLORATION -->
+                                        <div class="journey-item">
+                                            <div class="journey-dot-wrapper">
+                                                <div class="journey-dot"></div>
+                                            </div>
+                                            <div class="journey-content"> <span class="journey-label">EXPLORATION</span>
+                                                <h3 class="journey-title">Finding My Direction</h3>
+                                                <p class="journey-subtitle">Exploring Different Areas of IT</p>
+                                                <div class="journey-text">
+                                                    <p>
+                                                        However, as I explored the field further, I
+                                                        realized that this role did not align with the
+                                                        kind of work I wanted to pursue, so I continued
+                                                        exploring different areas of IT. I eventually
+                                                        discovered Backend Development because I enjoyed
+                                                        understanding how systems work behind the scenes.
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <!-- Item 3: PIVOT -->
+                                        <div class="journey-item">
+                                            <div class="journey-dot-wrapper">
+                                                <div class="journey-dot"></div>
+                                            </div>
+                                            <div class="journey-content"> <span class="journey-label">PIVOT</span>
+                                                <h3 class="journey-title">From Backend to Cloud</h3>
+                                                <p class="journey-subtitle">Discovering Cloud Engineering</p>
+                                                <div class="journey-text">
+                                                    <p>
+                                                        But as I went deeper into backend programming, I
+                                                        realized that I was not as interested in
+                                                        programming itself as I was in understanding and
+                                                        managing the systems that support applications.
+                                                        This led me to explore Cloud Computing and
+                                                        eventually discover Cloud Engineering.
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <!-- Item 4: PASSION -->
+                                        <div class="journey-item">
+                                            <div class="journey-dot-wrapper">
+                                                <div class="journey-dot"></div>
+                                            </div>
+                                            <div class="journey-content"> <span class="journey-label">PASSION</span>
+                                                <h3 class="journey-title">Deepening Interest</h3>
+                                                <p class="journey-subtitle">The Transformative Power of Cloud</p>
+                                                <div class="journey-text">
+                                                    <p>
+                                                        The more I learned about cloud technology, the
+                                                        more interested I became in how it is transforming
+                                                        the way businesses build, deploy, and manage their
+                                                        applications.
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <!-- Item 5: PRESENT -->
+                                        <div class="journey-item">
+                                            <div class="journey-dot-wrapper">
+                                                <div class="journey-dot"></div>
+                                            </div>
+                                            <div class="journey-content"> <span class="journey-label">2025 – PRESENT</span>
+                                                <h3 class="journey-title">Building Skills</h3>
+                                                <p class="journey-subtitle">Continuous Learning & Growth</p>
+                                                <div class="journey-text">
+                                                    <p>
+                                                        Today, as a college student, I am continuously
+                                                        strengthening my Cloud Engineering skills by
+                                                        learning about automation, deployment,
+                                                        provisioning, and infrastructure management while
+                                                        working with technologies such as Linux, Docker,
+                                                        Kubernetes, and Git/GitHub.
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <!-- Item 6: FUTURE -->
+                                        <div class="journey-item journey-future">
+                                            <div class="journey-dot-wrapper">
+                                                <div class="journey-dot"></div>
+                                            </div>
+                                            <div class="journey-content"> <span class="journey-label">FUTURE GOAL</span>
+                                                <h3 class="journey-title">Cloud Engineer</h3>
+                                                <p class="journey-subtitle">Contributing Real-World Solutions</p>
+                                                <div class="journey-text">
+                                                    <p>
+                                                        As I continue my studies, I aim to solidify my
+                                                        Cloud Engineering skills, gain deeper hands-on
+                                                        experience, and eventually contribute practical
+                                                        solutions to real-world problems in the cloud
+                                                        industry.
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </section>
+                                <!-- ===== EDUCATION ===== -->
+                                <section id="education">
+                                    <p><strong>Batangas State University - Alangilan</strong><br> Bachelor of Science in Computer Science<br> 2025 - 2029</p>
+                                </section>
+                                <!-- ===== FUN FACTS ===== -->
+                                <section id="funfacts">
+                                    <div class="funfacts-container">
+                                        <div class="funfact">
+                                            <p>I can spend hours learning about cloud computing and exploring different cloud provider services.</p>
+                                        </div>
+                                        <div class="funfact">
+                                            <p>I'm building CloudHoux, a cloud storage platform, to turn what I learn into something practical.</p>
+                                        </div>
+                                        <div class="funfact">
+                                            <p>
+                                                When something breaks, I keep working on it until I
+                                                understand the problem and get it working reliably.
+                                            </p>
+                                        </div>
+                                        <div class="funfact">
+                                            <p>I enjoy provisioning and managing infrastructure through Infrastructure as Code.</p>
+                                        </div>
+                                        <div class="funfact">
+                                            <p>I enjoy learning new things and continuously expanding my skills.</p>
+                                        </div>
+                                        <div class="funfact">
+                                            <p>My goal is to become a Cloud Engineer and build reliable solutions for real-world problems.</p>
+                                        </div>
+                                    </div>
+                                </section>
+                            </main>
                             </div>
-                            <div class="journey-content">
-                                <span class="journey-label">START</span>
-                                <h3 class="journey-title">Computer Science</h3>
-                                <p class="journey-subtitle">The Beginning of the Path</p>
-                                <div class="journey-text">
-                                    <p>My journey began when I started studying Computer Science. I initially chose this path because I was interested in becoming a Software Engineer, and I was fascinated by the idea of working across both the front end and back end of an application.</p>
+                            </section>
+                            <!-- ==========================================
+                            PROJECTS
+                            =========================================== -->
+                            <section id="projects" class="projects">
+                                <div class="section-container">
+                                    <h1 style="color: #111827; font-size: 2.5rem; margin-bottom: 1rem;">Projects</h1>
+                                    <p style="color: #5B6578; font-size: 1.1rem;"> Coming soon — real-world cloud infrastructure projects. </p>
                                 </div>
-                            </div>
-                        </div>
-
-                        <!-- Item 2: EXPLORATION -->
-                        <div class="journey-item">
-                            <div class="journey-dot-wrapper">
-                                <div class="journey-dot"></div>
-                            </div>
-                            <div class="journey-content">
-                                <span class="journey-label">EXPLORATION</span>
-                                <h3 class="journey-title">Finding My Direction</h3>
-                                <p class="journey-subtitle">Exploring Different Areas of IT</p>
-                                <div class="journey-text">
-                                    <p>However, as I explored the field further, I realized that this role did not align with the kind of work I wanted to pursue, so I continued exploring different areas of IT. I eventually discovered Backend Development because I enjoyed understanding how systems work behind the scenes.</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Item 3: PIVOT -->
-                        <div class="journey-item">
-                            <div class="journey-dot-wrapper">
-                                <div class="journey-dot"></div>
-                            </div>
-                            <div class="journey-content">
-                                <span class="journey-label">PIVOT</span>
-                                <h3 class="journey-title">From Backend to Cloud</h3>
-                                <p class="journey-subtitle">Discovering Cloud Engineering</p>
-                                <div class="journey-text">
-                                    <p>But as I went deeper into backend programming, I realized that I was not as interested in programming itself as I was in understanding and managing the systems that support applications. This led me to explore Cloud Computing and eventually discover Cloud Engineering.</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Item 4: PASSION -->
-                        <div class="journey-item">
-                            <div class="journey-dot-wrapper">
-                                <div class="journey-dot"></div>
-                            </div>
-                            <div class="journey-content">
-                                <span class="journey-label">PASSION</span>
-                                <h3 class="journey-title">Deepening Interest</h3>
-                                <p class="journey-subtitle">The Transformative Power of Cloud</p>
-                                <div class="journey-text">
-                                    <p>The more I learned about cloud technology, the more interested I became in how it is transforming the way businesses build, deploy, and manage their applications.</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Item 5: PRESENT -->
-                        <div class="journey-item">
-                            <div class="journey-dot-wrapper">
-                                <div class="journey-dot"></div>
-                            </div>
-                            <div class="journey-content">
-                                <span class="journey-label">2025 – PRESENT</span>
-                                <h3 class="journey-title">Building Skills</h3>
-                                <p class="journey-subtitle">Continuous Learning & Growth</p>
-                                <div class="journey-text">
-                                    <p>Today, as a college student, I am continuously strengthening my Cloud Engineering skills by learning about automation, deployment, provisioning, and infrastructure management while working with technologies such as Linux, Docker, Kubernetes, and Git/GitHub.</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Item 6: FUTURE -->
-                        <div class="journey-item journey-future">
-                            <div class="journey-dot-wrapper">
-                                <div class="journey-dot"></div>
-                            </div>
-                            <div class="journey-content">
-                                <span class="journey-label">FUTURE GOAL</span>
-                                <h3 class="journey-title">Cloud Engineer</h3>
-                                <p class="journey-subtitle">Contributing Real-World Solutions</p>
-                                <div class="journey-text">
-                                    <p>As I continue my studies, I aim to solidify my Cloud Engineering skills, gain deeper hands-on experience, and eventually contribute practical solutions to real-world problems in the cloud industry.</p>
-                                </div>
-                            </div>
-                        </div>
-
-                    </div>
-                </section>
-                
-                <!-- ===== EDUCATION ===== -->
-                <section id="education">
-                    <p><strong>Batangas State University - Alangilan</strong><br>
-                    Bachelor of Science in Computer Science<br>
-                    2025 - 2029</p>
-                </section>
-
-                <!-- ===== FUN FACTS ===== -->
-                <section id="funfacts">
-
-                    <div class="funfacts-container">
-
-                        <div class="funfact">
-                            <p>I can spend hours learning about cloud computing and exploring different cloud provider services.</p>
-                        </div>
-
-                        <div class="funfact">
-                            <p>I'm building CloudHoux, a cloud storage platform, to turn what I learn into something practical.</p>
-                        </div>
-
-                        <div class="funfact">
-                            <p>When something breaks, I keep working on it until I understand the problem and get it working reliably.</p>
-                        </div>
-
-                        <div class="funfact">
-                            <p>I enjoy provisioning and managing infrastructure through Infrastructure as Code.</p>
-                        </div>
-
-                        <div class="funfact">
-                            <p>I enjoy learning new things and continuously expanding my skills.</p>
-                        </div>
-
-                        <div class="funfact">
-                            <p>My goal is to become a Cloud Engineer and build reliable solutions for real-world problems.</p>
-                        </div>
-
-                    </div>
-                </section>
-
-            </main>
-
-        </div>
-
-    </section>
-
-    <!-- ==========================================
-         PROJECTS
-    =========================================== -->
-
-    <section id="projects" class="projects">
-
-        <div class="section-container">
-
-            <h1 style="color: #111827; font-size: 2.5rem; margin-bottom: 1rem;">Projects</h1>
-            <p style="color: #5B6578; font-size: 1.1rem;">
-                Coming soon — real-world cloud infrastructure projects.
-            </p>
-
-        </div>
-
-    </section>
-
-    <!-- ==========================================
-         TECH STACK
-    =========================================== -->
-
-    <section id="tech-stack" class="tech-stack">
-
-        <div class="section-container">
-
-            <div class="tech-header">
-                <h1>Technologies and Tools</h1>
-            </div>
-
-            <div class="tech-grid">
-                <div class="tech-card">
-                    <i class="devicon-amazonwebservices-plain-wordmark"></i>
-                    <span>AWS</span>
-                </div>
-
-                <div class="tech-card">
-                    <i class="devicon-terraform-plain"></i>
-                    <span>Terraform</span>
-                </div>
-
-                <div class="tech-card">
-                    <i class="devicon-docker-plain"></i>
-                    <span>Docker</span>
-                </div>
-
-                <div class="tech-card">
-                    <i class="devicon-linux-plain"></i>
-                    <span>Linux</span>
-                </div>
-
-                <div class="tech-card">
-                    <i class="devicon-git-plain"></i>
-                    <span>Git</span>
-                </div>
-
-                <div class="tech-card">
-                    <i class="devicon-github-original"></i>
-                    <span>GitHub Actions</span>
-                </div>
-
-                <div class="tech-card">
-                    <i class="devicon-github-original"></i>
-                    <span>GitHub</span>
-                </div>
-
-                <div class="tech-card">
-                    <i class="devicon-prometheus-original"></i>
-                    <span>Prometheus</span>
-                </div>
-
-                <div class="tech-card">
-                    <i class="devicon-grafana-original"></i>
-                    <span>Grafana</span>
-                </div>
-
-                <div class="tech-card">
-                    <i class="devicon-python-plain"></i>
-                    <span>Python</span>
-                </div>
-            </div>
-        </div>
-
-    </section>
-    
-    <!-- ==========================================
-         CERTIFICATES
-    ========================================== -->
-
-    <section id="certificates" class="certificates">
-
-        <div class="section-container">
-
-            <!-- Sidebar -->
-            <aside class="certificate-sidebar">
-
-                <h4>Categories</h4>
-
-                <ul class="certificate-categories">
-
-                    <li class="active" data-category="all">
-                        <span>All Certifications</span>
-                        <span class="count">8</span>
-                    </li>
-
-                    <li data-category="aws">
-                        <span>AWS</span>
-                        <span class="count">2</span>
-                    </li>
-
-                                    
-                    <li data-category="cloud-computing">  <!-- NEW CATEGORY -->
-                        <span>Cloud Computing</span>
-                        <span class="count">1</span>
-                    </li>
-
-                    <li data-category="terraform">
-                        <span>Terraform</span>
-                        <span class="count">0</span>
-                    </li>
-
-                    <li data-category="linux">
-                        <span>Linux</span>
-                        <span class="count">1</span>
-                    </li>
-
-                    <li data-category="kubernetes">
-                        <span>Kubernetes</span>
-                        <span class="count">1</span>
-                    </li>
-
-                    <li data-category="security">
-                        <span>Security</span>
-                        <span class="count">2</span>
-                    </li>
-
-                    <li data-category="programming">
-                        <span>Programming</span>
-                        <span class="count">1</span>
-                    </li>
-
-                </ul>
-
-            </aside>
-
-            <!-- Right Content -->
-            <div class="certificate-content">
-
-                
-
-                <div class="certificate-grid">
-
-                    <!-- Card 1 - AWS Certified Cloud Practitioner (COMPLETED) - CLICKABLE -->
-                    <div class="certificate-card completed" data-category="aws" onclick="window.location.href='aws_cert_1.html'" style="cursor: pointer;">
-                        <div class="certificate-card-inner">
-                            <div class="certificate-image">
-                                <img src="images/certcert.png" 
-                                    alt="AWS Certified Cloud Practitioner Badge"
-                                    onerror="this.onerror=null; this.src='https://d1.awsstatic.com/training-and-certification/certification-badges/AWS-Certified-Cloud-Practitioner_badge.634f8a21af2e0e956ed8905a72366146ba22b74c.png'">
-                            </div>
-                            <div class="certificate-text">
-                                <h3 class="cert-title">AWS Certified Cloud Practitioner</h3>
-                                <p class="cert-issuer">Amazon Web Services</p>
-                                <p class="cert-date">March 26, 2026</p>
-                                <!-- Optional: Add a click indicator -->
-                                <p style="color: #2563eb; font-size: 0.85rem; margin-top: 8px;">
-                                    <i class="fa-solid fa-arrow-right"></i> Click to view certificate
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-
-<!-- Card 2 - Cloud Computing Fundamentals (PLANNED) - CLICKABLE -->
-<div class="certificate-card clickable" data-category="cloud-computing" onclick="window.location.href='ibm_cert_2.html'" style="cursor: pointer; transition: transform 0.3s ease, box-shadow 0.3s ease;">
-    <div class="certificate-card-inner">
-        <div class="certificate-image">
-            <img src="images/cert6.png" 
-                 alt="Cloud Computing Fundamentals"
-                 onerror="this.onerror=null; this.src='https://d1.awsstatic.com/training-and-certification/certification-badges/AWS-Certified-DevOps-Engineer-Professional_badge.2e5f2b1627c13b7f9d58759073cdbdeaa59b580e.png'">
-        </div>
-        <div class="certificate-text">
-            <h3 class="cert-title">Cloud Computing Fundamentals</h3>
-            <p class="cert-issuer">Amazon Web Services</p>
-            <p class="cert-date">Coming Soon</p>
-            <!-- Click indicator -->
-            <div style="margin-top: 10px; display: flex; align-items: center; gap: 6px; color: #2563eb; font-size: 0.85rem; font-weight: 500;">
-                <span>View Certificate</span>
-                <i class="fa-solid fa-arrow-right" style="transition: transform 0.3s ease;"></i>
-            </div>
-        </div>
-    </div>
-</div>
-
-                  <!-- Card 3 - AWS Getting Started With DevOps (PLANNED) - CLICKABLE -->
-                    <div class="certificate-card clickable" data-category="aws" onclick="window.location.href='aws_cert_2.html'" style="cursor: pointer; transition: transform 0.3s ease, box-shadow 0.3s ease;">
-                        <div class="certificate-card-inner">
-                            <div class="certificate-image">
-                                <img src="images/cert1.png" 
-                                    alt="AWS Getting Started With DevOps Badge"
-                                    onerror="this.onerror=null; this.src='https://d1.awsstatic.com/training-and-certification/certification-badges/AWS-Certified-DevOps-Engineer-Professional_badge.2e5f2b1627c13b7f9d58759073cdbdeaa59b580e.png'">
-                            </div>
-                            <div class="certificate-text">
-                                <h3 class="cert-title">Getting Started With DevOps</h3>
-                                <p class="cert-issuer">AWS</p>
-                                <p class="cert-date">Coming Soon</p>
-                                <!-- Click indicator -->
-                                <div style="margin-top: 10px; display: flex; align-items: center; gap: 6px; color: #2563eb; font-size: 0.85rem; font-weight: 500;">
-                                    <span>View Certificate</span>
-                                    <i class="fa-solid fa-arrow-right" style="transition: transform 0.3s ease;"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Card 4 - Kubernetes Certification (PLANNED) - CLICKABLE -->
-                    <div class="certificate-card clickable" data-category="kubernetes" onclick="window.location.href='lf_2.html'" style="cursor: pointer; transition: transform 0.3s ease, box-shadow 0.3s ease;">
-                        <div class="certificate-card-inner">
-                            <div class="certificate-image">
-                                <img src="images/cert3.png" 
-                                    alt="Kubernetes Certification Badge"
-                                    onerror="this.onerror=null; this.src='https://via.placeholder.com/200x200/326ce5/fff?text=K8s'">
-                            </div>
-                            <div class="certificate-text">
-                                <h3 class="cert-title">Introduction to Kubernetes</h3>
-                                <p class="cert-issuer">Cloud Native Computing Foundation</p>
-                                <p class="cert-date">Coming Soon</p>
-                                <!-- Click indicator -->
-                                <div style="margin-top: 10px; display: flex; align-items: center; gap: 6px; color: #2563eb; font-size: 0.85rem; font-weight: 500;">
-                                    <span>View Certificate</span>
-                                    <i class="fa-solid fa-arrow-right" style="transition: transform 0.3s ease;"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Card 5 - Security Certification (PLANNED) - CLICKABLE -->
-                    <div class="certificate-card clickable" data-category="security" onclick="window.location.href='ibm_cert_1.html'" style="cursor: pointer; transition: transform 0.3s ease, box-shadow 0.3s ease;">
-                        <div class="certificate-card-inner">
-                            <div class="certificate-image">
-                                <img src="images/cert4.png" 
-                                    alt="Security Certification Badge"
-                                    onerror="this.onerror=null; this.src='https://via.placeholder.com/200x200/dc3545/fff?text=Security'">
-                            </div>
-                            <div class="certificate-text">
-                                <h3 class="cert-title">Cybersecurity Fundamentals</h3>
-                                <p class="cert-issuer">(ISC)² / CompTIA</p>
-                                <p class="cert-date">Coming Soon</p>
-                                <!-- Click indicator -->
-                                <div style="margin-top: 10px; display: flex; align-items: center; gap: 6px; color: #2563eb; font-size: 0.85rem; font-weight: 500;">
-                                    <span>View Certificate</span>
-                                    <i class="fa-solid fa-arrow-right" style="transition: transform 0.3s ease;"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                   
-                    <!-- Card 6 - Security Certification (PLANNED) - CLICKABLE -->
-                        <div class="certificate-card clickable" data-category="security" onclick="window.location.href='cisco_cert_1.html'" style="cursor: pointer; transition: transform 0.3s ease, box-shadow 0.3s ease;">
-                            <div class="certificate-card-inner">
-                                <div class="certificate-image">
-                                    <img src="images/cert5.png" 
-                                        alt="Security Certification Badge"
-                                        onerror="this.onerror=null; this.src='https://via.placeholder.com/200x200/dc3545/fff?text=Security'">
-                                </div>
-                                <div class="certificate-text">
-                                    <h3 class="cert-title">Cyber Threat Management</h3>
-                                    <p class="cert-issuer">(ISC)² / CompTIA</p>
-                                    <p class="cert-date">Coming Soon</p>
-                                    <!-- Click indicator -->
-                                    <div style="margin-top: 10px; display: flex; align-items: center; gap: 6px; color: #2563eb; font-size: 0.85rem; font-weight: 500;">
-                                        <span>View Certificate</span>
-                                        <i class="fa-solid fa-arrow-right" style="transition: transform 0.3s ease;"></i>
+                            </section>
+                            <!-- ==========================================
+                            TECH STACK
+                            =========================================== -->
+                            <section id="tech-stack" class="tech-stack">
+                                <div class="section-container">
+                                    <div class="tech-header">
+                                        <h1>Technologies and Tools</h1>
+                                    </div>
+                                    <div class="tech-grid">
+                                        <div class="tech-card"> <i class="devicon-amazonwebservices-plain-wordmark"></i> <span>AWS</span> </div>
+                                        <div class="tech-card"> <i class="devicon-terraform-plain"></i> <span>Terraform</span> </div>
+                                        <div class="tech-card"> <i class="devicon-docker-plain"></i> <span>Docker</span> </div>
+                                        <div class="tech-card"> <i class="devicon-linux-plain"></i> <span>Linux</span> </div>
+                                        <div class="tech-card"> <i class="devicon-git-plain"></i> <span>Git</span> </div>
+                                        <div class="tech-card"> <i class="devicon-github-original"></i> <span>GitHub Actions</span> </div>
+                                        <div class="tech-card"> <i class="devicon-github-original"></i> <span>GitHub</span> </div>
+                                        <div class="tech-card"> <i class="devicon-prometheus-original"></i> <span>Prometheus</span> </div>
+                                        <div class="tech-card"> <i class="devicon-grafana-original"></i> <span>Grafana</span> </div>
+                                        <div class="tech-card"> <i class="devicon-python-plain"></i> <span>Python</span> </div>
                                     </div>
                                 </div>
-                            </div>
-                        </div>
-                        
-             <!-- Card 7 - Programming Certification (PLANNED) - CLICKABLE -->
-                <div class="certificate-card clickable" data-category="programming" onclick="window.location.href='cisco_cert_2.html'" style="cursor: pointer; transition: transform 0.3s ease, box-shadow 0.3s ease;">
-                    <div class="certificate-card-inner">
-                        <div class="certificate-image">
-                            <img src="images/cert7.png" 
-                                alt="Programming Certification Badge"
-                                onerror="this.onerror=null; this.src='https://via.placeholder.com/200x200/ff6b6b/fff?text=Programming'">
-                        </div>
-                        <div class="certificate-text">
-                            <h3 class="cert-title">Python Essentials 1</h3>
-                            <p class="cert-issuer">Python Institute</p>
-                            <p class="cert-date">Coming Soon</p>
-                            <!-- Click indicator -->
-                            <div style="margin-top: 10px; display: flex; align-items: center; gap: 6px; color: #2563eb; font-size: 0.85rem; font-weight: 500;">
-                                <span>View Certificate</span>
-                                <i class="fa-solid fa-arrow-right" style="transition: transform 0.3s ease;"></i>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Card 8 - Introduction to Linux (PLANNED) - CLICKABLE -->
-                <div class="certificate-card clickable" data-category="linux" onclick="window.location.href='lf_1.html'" style="cursor: pointer; transition: transform 0.3s ease, box-shadow 0.3s ease;">
-                    <div class="certificate-card-inner">
-                        <div class="certificate-image">
-                            <img src="images/cert2.png" 
-                                alt="Introduction to Linux Badge"
-                                onerror="this.onerror=null; this.src='https://via.placeholder.com/200x200/00b894/fff?text=Linux'">
-                        </div>
-                        <div class="certificate-text">
-                            <h3 class="cert-title">Introduction to Linux</h3>
-                            <p class="cert-issuer">Linux Foundation</p>
-                            <p class="cert-date">Coming Soon</p>
-                            <!-- Click indicator -->
-                            <div style="margin-top: 10px; display: flex; align-items: center; gap: 6px; color: #2563eb; font-size: 0.85rem; font-weight: 500;">
-                                <span>View Certificate</span>
-                                <i class="fa-solid fa-arrow-right" style="transition: transform 0.3s ease;"></i>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                
-                    <!-- Empty state message (hidden when cards exist) -->
-                    <div class="empty-certificates" style="display:none;">
-                        <i class="fa-solid fa-cloud"></i>
-                        <h3>Building My Certification Journey</h3>
-                        <p>
-                            AWS, Terraform, Linux, Kubernetes, and Security
-                            certifications will appear here as I continue advancing
-                            my cloud engineering skills.
-                        </p>
-                    </div>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </section>
-    
-    <!-- ==========================================
-         CONTACT
-    ========================================== -->
-
-    <section id="contact" class="contact">
-
-        <div class="section-container">
-
-            <div class="cta">
-
-                <h1>Let's Build Something Great Together.</h1>
-
-                <p>
-                    Whether it's a cloud engineering opportunity, DevOps collaboration,
-                    internship, or AWS project, I'd love to hear from you.
-                </p>
-
-                <div class="contact-icons">
-
-                    <!-- Email -->
-                    <a href="mailto:rodhelcondicion@gmail.com" class="contact-card">
-                        <div class="icon">
-                            <i class="fa-solid fa-envelope"></i>
-                        </div>
-
-                        <div class="info">
-                            <h4>Email</h4>
-                            <p>rodhelcondicion@gmail.com</p>
-                        </div>
-                    </a>
-
-                    <!-- Facebook -->
-                    <a href="https://www.facebook.com/share/1TKjH5QuC3/" class="contact-card" target="_blank">
-                        <div class="icon">
-                            <i class="fa-brands fa-facebook-f"></i>
-                        </div>
-
-                        <div class="info">
-                            <h4>Facebook</h4>
-                            <p>Visit my profile</p>
-                        </div>
-                    </a>
-
-                    <!-- LinkedIn -->
-                    <a href="https://www.linkedin.com/in/rodhel-condicion-71061939b" class="contact-card" target="_blank">
-                        <div class="icon">
-                            <i class="fa-brands fa-linkedin-in"></i>
-                        </div>
-
-                        <div class="info">
-                            <h4>LinkedIn</h4>
-                            <p>Let's connect</p>
-                        </div>
-                    </a>
-
-                    <!-- Phone -->
-                    <a href="tel:+639658064587" class="contact-card">
-                        <div class="icon">
-                            <i class="fa-solid fa-phone"></i>
-                        </div>
-
-                        <div class="info">
-                            <h4>Phone</h4>
-                            <p>+63 965 806 4587</p>
-                        </div>
-                    </a>
-
-                </div>
-
-                <!-- GitHub Showcase -->
-                <div class="github-showcase">
-
-                    <div class="github-logo">
-                        <i class="fa-brands fa-github"></i>
-                    </div>
-
-                    <div class="github-content">
-
-                        <h2>Explore My Work on GitHub</h2>
-
-                        <p>
-                            I build secure cloud infrastructure, automate deployments,
-                            and create real-world AWS projects using Terraform,
-                            Docker, Kubernetes, and CI/CD.
-                        </p>
-
-                        <a href="https://github.com/ZaiFlux" class="github-btn" target="_blank">
-                            Visit My GitHub
-                            <i class="fa-solid fa-arrow-right"></i>
-                        </a>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-            <div class="contact-box">
-
-                <h2>Send Me a Message</h2>
-
-                <form>
-
-                    <div class="input-group">
-                        <label>Full Name</label>
-                        <input type="text" placeholder="John Doe">
-                    </div>
-
-                    <div class="input-group">
-                        <label>Email Address</label>
-                        <input type="email" placeholder="john@email.com">
-                    </div>
-
-                    <div class="input-group">
-                        <label>Subject</label>
-                        <input type="text" placeholder="Project Inquiry">
-                    </div>
-
-                    <div class="input-group">
-                        <label>Message</label>
-                        <textarea placeholder="Write your message here..."></textarea>
-                    </div>
-
-                    <button type="submit" class="send-btn">
-                        Send Message
-                    </button>
-
-                </form>
-
-            </div>
-
-        </div>
-
-    </section>
-
-    <script src="script.js"></script>
-
-</body>
-
-</html>
+                            </section>
+                            <!-- ==========================================
+                            CERTIFICATES
+                            ========================================== -->
+                            <section id="certificates" class="certificates">
+                                <div class="section-container">
+                                    <!-- Sidebar -->
+                                    <aside class="certificate-sidebar">
+                                        <h4>Categories</h4>
+                                        <ul class="certificate-categories">
+                                            <li class="active" data-category="all"> <span>All Certifications</span> <span class="count">8</span> </li>
+                                            <li data-category="aws"> <span>AWS</span> <span class="count">2</span> </li>
+                                            <li data-category="cloud-computing">
+                                                <!-- NEW CATEGORY -->
+                                                <span>Cloud Computing</span> <span class="count">1</span>
+                                            </li>
+                                            <li data-category="terraform"> <span>Terraform</span> <span class="count">0</span> </li>
+                                            <li data-category="linux"> <span>Linux</span> <span class="count">1</span> </li>
+                                            <li data-category="kubernetes"> <span>Kubernetes</span> <span class="count">1</span> </li>
+                                            <li data-category="security"> <span>Security</span> <span class="count">2</span> </li>
+                                            <li data-category="programming"> <span>Programming</span> <span class="count">1</span> </li>
+                                        </ul>
+                                    </aside>
+                                    <!-- Right Content -->
+                                    <div class="certificate-content">
+                                        <div class="certificate-grid">
+                                            <!-- Card 1 - AWS Certified Cloud Practitioner (COMPLETED) - CLICKABLE -->
+                                            <div class="certificate-card completed" data-category="aws" onclick="window.location.href='pages/certificates/aws-cloud-practitioner-essentials.html'" style="cursor: pointer;">
+                                                <div class="certificate-card-inner">
+                                                    <div class="certificate-image"> <img src="assets/images/aws-cloud-practitioner-badge.png" alt="AWS Certified Cloud Practitioner Badge" onerror="this.onerror=null; this.src='https://d1.awsstatic.com/training-and-certification/certification-badges/AWS-Certified-Cloud-Practitioner_badge.634f8a21af2e0e956ed8905a72366146ba22b74c.png'"> </div>
+                                                    <div class="certificate-text">
+                                                        <h3 class="cert-title">AWS Certified Cloud Practitioner</h3>
+                                                        <p class="cert-issuer">Amazon Web Services</p>
+                                                        <p class="cert-date">March 26, 2026</p>
+                                                        <!-- Optional: Add a click indicator -->
+                                                        <p style="color: #2563eb; font-size: 0.85rem; margin-top: 8px;"> <i class="fa-solid fa-arrow-right"></i> Click to view certificate </p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- Card 2 - Cloud Computing Fundamentals (PLANNED) - CLICKABLE -->
+                                            <div class="certificate-card clickable" data-category="cloud-computing" onclick="window.location.href='pages/certificates/cloud-computing-fundamentals.html'" style="cursor: pointer; transition: transform 0.3s ease, box-shadow 0.3s ease;">
+                                                <div class="certificate-card-inner">
+                                                    <div class="certificate-image"> <img src="assets/images/cloud-computing-fundamentals-badge.png" alt="Cloud Computing Fundamentals" onerror="this.onerror=null; this.src='https://d1.awsstatic.com/training-and-certification/certification-badges/AWS-Certified-DevOps-Engineer-Professional_badge.2e5f2b1627c13b7f9d58759073cdbdeaa59b580e.png'"> </div>
+                                                    <div class="certificate-text">
+                                                        <h3 class="cert-title">Cloud Computing Fundamentals</h3>
+                                                        <p class="cert-issuer">Amazon Web Services</p>
+                                                        <p class="cert-date">Coming Soon</p>
+                                                        <!-- Click indicator -->
+                                                        <div style="margin-top: 10px; display: flex; align-items: center; gap: 6px; color: #2563eb; font-size: 0.85rem; font-weight: 500;"> <span>View Certificate</span> <i class="fa-solid fa-arrow-right" style="transition: transform 0.3s ease;"></i> </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- Card 3 - AWS Getting Started With DevOps (PLANNED) - CLICKABLE -->
+                                            <div class="certificate-card clickable" data-category="aws" onclick="window.location.href='pages/certificates/aws-getting-started-with-devops.html'" style="cursor: pointer; transition: transform 0.3s ease, box-shadow 0.3s ease;">
+                                                <div class="certificate-card-inner">
+                                                    <div class="certificate-image"> <img src="assets/images/aws-devops-badge.png" alt="AWS Getting Started With DevOps Badge" onerror="this.onerror=null; this.src='https://d1.awsstatic.com/training-and-certification/certification-badges/AWS-Certified-DevOps-Engineer-Professional_badge.2e5f2b1627c13b7f9d58759073cdbdeaa59b580e.png'"> </div>
+                                                    <div class="certificate-text">
+                                                        <h3 class="cert-title">Getting Started With DevOps</h3>
+                                                        <p class="cert-issuer">AWS</p>
+                                                        <p class="cert-date">Coming Soon</p>
+                                                        <!-- Click indicator -->
+                                                        <div style="margin-top: 10px; display: flex; align-items: center; gap: 6px; color: #2563eb; font-size: 0.85rem; font-weight: 500;"> <span>View Certificate</span> <i class="fa-solid fa-arrow-right" style="transition: transform 0.3s ease;"></i> </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- Card 4 - Kubernetes Certification (PLANNED) - CLICKABLE -->
+                                            <div class="certificate-card clickable" data-category="kubernetes" onclick="window.location.href='pages/certificates/introduction-to-kubernetes.html'" style="cursor: pointer; transition: transform 0.3s ease, box-shadow 0.3s ease;">
+                                                <div class="certificate-card-inner">
+                                                    <div class="certificate-image"> <img src="assets/images/kubernetes-introduction-badge.png" alt="Kubernetes Certification Badge" onerror="this.onerror=null; this.src='https://via.placeholder.com/200x200/326ce5/fff?text=K8s'"> </div>
+                                                    <div class="certificate-text">
+                                                        <h3 class="cert-title">Introduction to Kubernetes</h3>
+                                                        <p class="cert-issuer">Cloud Native Computing Foundation</p>
+                                                        <p class="cert-date">Coming Soon</p>
+                                                        <!-- Click indicator -->
+                                                        <div style="margin-top: 10px; display: flex; align-items: center; gap: 6px; color: #2563eb; font-size: 0.85rem; font-weight: 500;"> <span>View Certificate</span> <i class="fa-solid fa-arrow-right" style="transition: transform 0.3s ease;"></i> </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- Card 5 - Security Certification (PLANNED) - CLICKABLE -->
+                                            <div class="certificate-card clickable" data-category="security" onclick="window.location.href='pages/certificates/cybersecurity-fundamentals.html'" style="cursor: pointer; transition: transform 0.3s ease, box-shadow 0.3s ease;">
+                                                <div class="certificate-card-inner">
+                                                    <div class="certificate-image"> <img src="assets/images/cybersecurity-fundamentals-badge.png" alt="Security Certification Badge" onerror="this.onerror=null; this.src='https://via.placeholder.com/200x200/dc3545/fff?text=Security'"> </div>
+                                                    <div class="certificate-text">
+                                                        <h3 class="cert-title">Cybersecurity Fundamentals</h3>
+                                                        <p class="cert-issuer">(ISC)² / CompTIA</p>
+                                                        <p class="cert-date">Coming Soon</p>
+                                                        <!-- Click indicator -->
+                                                        <div style="margin-top: 10px; display: flex; align-items: center; gap: 6px; color: #2563eb; font-size: 0.85rem; font-weight: 500;"> <span>View Certificate</span> <i class="fa-solid fa-arrow-right" style="transition: transform 0.3s ease;"></i> </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- Card 6 - Security Certification (PLANNED) - CLICKABLE -->
+                                            <div class="certificate-card clickable" data-category="security" onclick="window.location.href='pages/certificates/cisco-cyber-threat-management.html'" style="cursor: pointer; transition: transform 0.3s ease, box-shadow 0.3s ease;">
+                                                <div class="certificate-card-inner">
+                                                    <div class="certificate-image"> <img src="assets/images/cisco-cyber-threat-management-badge.png" alt="Security Certification Badge" onerror="this.onerror=null; this.src='https://via.placeholder.com/200x200/dc3545/fff?text=Security'"> </div>
+                                                    <div class="certificate-text">
+                                                        <h3 class="cert-title">Cyber Threat Management</h3>
+                                                        <p class="cert-issuer">(ISC)² / CompTIA</p>
+                                                        <p class="cert-date">Coming Soon</p>
+                                                        <!-- Click indicator -->
+                                                        <div style="margin-top: 10px; display: flex; align-items: center; gap: 6px; color: #2563eb; font-size: 0.85rem; font-weight: 500;"> <span>View Certificate</span> <i class="fa-solid fa-arrow-right" style="transition: transform 0.3s ease;"></i> </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- Card 7 - Programming Certification (PLANNED) - CLICKABLE -->
+                                            <div class="certificate-card clickable" data-category="programming" onclick="window.location.href='pages/certificates/python-essentials-1.html'" style="cursor: pointer; transition: transform 0.3s ease, box-shadow 0.3s ease;">
+                                                <div class="certificate-card-inner">
+                                                    <div class="certificate-image"> <img src="assets/images/python-essentials-1-badge.png" alt="Programming Certification Badge" onerror="this.onerror=null; this.src='https://via.placeholder.com/200x200/ff6b6b/fff?text=Programming'"> </div>
+                                                    <div class="certificate-text">
+                                                        <h3 class="cert-title">Python Essentials 1</h3>
+                                                        <p class="cert-issuer">Python Institute</p>
+                                                        <p class="cert-date">Coming Soon</p>
+                                                        <!-- Click indicator -->
+                                                        <div style="margin-top: 10px; display: flex; align-items: center; gap: 6px; color: #2563eb; font-size: 0.85rem; font-weight: 500;"> <span>View Certificate</span> <i class="fa-solid fa-arrow-right" style="transition: transform 0.3s ease;"></i> </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- Card 8 - Introduction to Linux (PLANNED) - CLICKABLE -->
+                                            <div class="certificate-card clickable" data-category="linux" onclick="window.location.href='pages/certificates/introduction-to-linux.html'" style="cursor: pointer; transition: transform 0.3s ease, box-shadow 0.3s ease;">
+                                                <div class="certificate-card-inner">
+                                                    <div class="certificate-image"> <img src="assets/images/linux-introduction-badge.png" alt="Introduction to Linux Badge" onerror="this.onerror=null; this.src='https://via.placeholder.com/200x200/00b894/fff?text=Linux'"> </div>
+                                                    <div class="certificate-text">
+                                                        <h3 class="cert-title">Introduction to Linux</h3>
+                                                        <p class="cert-issuer">Linux Foundation</p>
+                                                        <p class="cert-date">Coming Soon</p>
+                                                        <!-- Click indicator -->
+                                                        <div style="margin-top: 10px; display: flex; align-items: center; gap: 6px; color: #2563eb; font-size: 0.85rem; font-weight: 500;"> <span>View Certificate</span> <i class="fa-solid fa-arrow-right" style="transition: transform 0.3s ease;"></i> </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- Empty state message (hidden when cards exist) -->
+                                            <div class="empty-certificates" style="display:none;"> <i class="fa-solid fa-cloud"></i>
+                                                <h3>Building My Certification Journey</h3>
+                                                <p>
+                                                    AWS, Terraform, Linux, Kubernetes, and Security
+                                                    certifications will appear here as I continue
+                                                    advancing my cloud engineering skills.
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+                            <!-- ==========================================
+                            CONTACT
+                            ========================================== -->
+                            <section id="contact" class="contact">
+                                <div class="section-container">
+                                    <div class="cta">
+                                        <h1>Let's Build Something Great Together.</h1>
+                                        <p>
+                                            Whether it's a cloud engineering opportunity, DevOps
+                                            collaboration, internship, or AWS project, I'd love to
+                                            hear from you.
+                                        </p>
+                                        <div class="contact-icons">
+                                            <!-- Email -->
+                                            <a href="mailto:rodhelcondicion@gmail.com" class="contact-card">
+                                            <div class="icon"> <i class="fa-solid fa-envelope"></i> </div>
+                                            <div class="info">
+                                                <h4>Email</h4>
+                                                <p>rodhelcondicion@gmail.com</p>
+                                            </div>
+                                            </a>
+                                            <!-- Facebook -->
+                                            <a href="https://www.facebook.com/share/1TKjH5QuC3/" class="contact-card" target="_blank">
+                                            <div class="icon"> <i class="fa-brands fa-facebook-f"></i> </div>
+                                            <div class="info">
+                                                <h4>Facebook</h4>
+                                                <p>Visit my profile</p>
+                                            </div>
+                                            </a>
+                                            <!-- LinkedIn -->
+                                            <a href="https://www.linkedin.com/in/rodhel-condicion-71061939b" class="contact-card" target="_blank">
+                                            <div class="icon"> <i class="fa-brands fa-linkedin-in"></i> </div>
+                                            <div class="info">
+                                                <h4>LinkedIn</h4>
+                                                <p>Let's connect</p>
+                                            </div>
+                                            </a>
+                                            <!-- Phone -->
+                                            <a href="tel:+639658064587" class="contact-card">
+                                            <div class="icon"> <i class="fa-solid fa-phone"></i> </div>
+                                            <div class="info">
+                                                <h4>Phone</h4>
+                                                <p>+63 965 806 4587</p>
+                                            </div>
+                                            </a>
+                                        </div>
+                                        <!-- GitHub Showcase -->
+                                        <div class="github-showcase">
+                                            <div class="github-logo"> <i class="fa-brands fa-github"></i> </div>
+                                            <div class="github-content">
+                                                <h2>Explore My Work on GitHub</h2>
+                                                <p>
+                                                    I build secure cloud infrastructure, automate
+                                                    deployments, and create real-world AWS projects
+                                                    using Terraform, Docker, Kubernetes, and CI/CD.
+                                                </p>
+                                                <a href="https://github.com/ZaiFlux" class="github-btn" target="_blank"> Visit My GitHub <i class="fa-solid fa-arrow-right"></i> </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="contact-box">
+                                        <h2>Send Me a Message</h2>
+                                        <form>
+                                            <div class="input-group"> <label>Full Name</label> <input type="text" placeholder="John Doe"> </div>
+                                            <div class="input-group"> <label>Email Address</label> <input type="email" placeholder="john@email.com"> </div>
+                                            <div class="input-group"> <label>Subject</label> <input type="text" placeholder="Project Inquiry"> </div>
+                                            <div class="input-group"> <label>Message</label> <textarea placeholder="Write your message here..."></textarea> </div>
+                                            <button type="submit" class="send-btn"> Send Message </button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </section>
+                            <script src="js/portfolio.js">
+                            </script>
+                            </body>
+                            </html>
