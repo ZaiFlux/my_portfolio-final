@@ -3,6 +3,27 @@
 // ==========================================
 
 document.addEventListener("DOMContentLoaded", function () {
+  // Replay the two-column entrance when About returns into view.
+  const aboutSection = document.querySelector("#about");
+  const aboutReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  if (aboutSection && "IntersectionObserver" in window) {
+    const aboutObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting || aboutReducedMotion.matches) {
+          aboutSection.classList.remove("about-sides-in");
+        } else if (entry.intersectionRatio >= 0.2) {
+          aboutSection.classList.add("about-sides-in");
+        }
+      });
+    }, { threshold: [0, 0.2] });
+
+    aboutObserver.observe(aboutSection);
+    aboutReducedMotion.addEventListener?.("change", () => {
+      if (aboutReducedMotion.matches) aboutSection.classList.remove("about-sides-in");
+    });
+  }
+
   // Get all about navigation links
   const aboutNavLinks = document.querySelectorAll(".about-nav a");
   const aboutContent = document.querySelector(".about-content");
