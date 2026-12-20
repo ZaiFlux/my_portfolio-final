@@ -263,8 +263,42 @@
                             =========================================== -->
                             <section id="projects" class="projects">
                                 <div class="section-container">
-                                    <h1 style="color: #111827; font-size: 2.5rem; margin-bottom: 1rem;">Projects</h1>
-                                    <p style="color: #5B6578; font-size: 1.1rem;"> Coming soon — real-world cloud infrastructure projects. </p>
+                                    <div class="project-orbit-stage" aria-label="Project carousel">
+                                        <!-- Add your portrait inside this frame later. -->
+                                        <div class="project-portrait-frame" aria-label="Portrait placeholder"></div>
+                                        <button type="button" class="project-orbit-card project-card-thumbnail" data-project-template="cloud-api-details" aria-label="Open Cloud API Monitoring System">
+    <img src="assets/images/cloud-api-monitoring-thumbnail.png" alt="">
+</button>
+                                        <button type="button" class="project-orbit-card" aria-label="Open project 2"></button>
+                                        <button type="button" class="project-orbit-card" aria-label="Open project 3"></button>
+                                        <button type="button" class="project-orbit-card" aria-label="Open project 4"></button>
+                                    </div>
+                                    <dialog class="project-preview" aria-label="Project preview">
+                                        <div class="project-preview-content">
+                                            <!-- Add project details here later. -->
+                                        </div>
+                                    </dialog>
+                                    <template id="cloud-api-details">
+                                        <article class="project-details">
+                                            <h2 id="cloud-api-title">Cloud API Monitoring System</h2>
+                                            <p>A hands-on <strong>cloud engineering practice project</strong> exploring how modern applications are built, deployed, and monitored. Using FastAPI, Prometheus, Grafana, and Docker, I brought together multiple technologies to create a containerized API monitoring environment.</p>
+                                            <h3>What I Explored &amp; Practiced</h3>
+                                            <ul>
+                                                <li><strong>Backend Development</strong> — Building REST APIs with FastAPI and CRUD operations.</li>
+                                                <li><strong>Containerization</strong> — Packaging and running services using Docker and Docker Compose.</li>
+                                                <li><strong>Observability</strong> — Collecting and visualizing application metrics through Prometheus and Grafana.</li>
+                                                <li><strong>System Monitoring</strong> — Tracking API requests, error rates, and response latency.</li>
+                                                <li><strong>Structured Logging</strong> — Recording application events for better visibility and debugging.</li>
+                                                <li><strong>Service Orchestration</strong> — Connecting multiple services into one environment.</li>
+                                            </ul>
+                                            <footer class="project-repository">
+                                                <a href="https://github.com/ZaiFlux/Cloud_API-Logging_System.git" target="_blank" rel="noopener noreferrer">
+                                                    <i class="fa-brands fa-github" aria-hidden="true"></i>
+                                                    <span>Cloud_API-Logging_System</span>
+                                                </a>
+                                            </footer>
+                                        </article>
+                                    </template>
                                 </div>
                             </section>
                             <!-- ==========================================
@@ -456,6 +490,7 @@
                                     </div>
                                 </div>
                             </section>
+                            <script src="js/project-orbit.js" defer></script>
                             <script src="js/portfolio.js">
                             </script>
                             </body>

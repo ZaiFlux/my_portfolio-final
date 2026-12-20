@@ -3,25 +3,35 @@
 // ==========================================
 
 document.addEventListener("DOMContentLoaded", function () {
-  // Replay the two-column entrance when About returns into view.
+  // Replay the entrance whenever About re-enters the middle of the viewport.
   const aboutSection = document.querySelector("#about");
   const aboutReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  if (aboutSection && "IntersectionObserver" in window) {
-    const aboutObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting || aboutReducedMotion.matches) {
-          aboutSection.classList.remove("about-sides-in");
-        } else if (entry.intersectionRatio >= 0.2) {
-          aboutSection.classList.add("about-sides-in");
-        }
-      });
-    }, { threshold: [0, 0.2] });
+  if (aboutSection) {
+    let aboutFramePending = false;
 
-    aboutObserver.observe(aboutSection);
-    aboutReducedMotion.addEventListener?.("change", () => {
-      if (aboutReducedMotion.matches) aboutSection.classList.remove("about-sides-in");
-    });
+    function updateAboutEntrance() {
+      aboutFramePending = false;
+      const bounds = aboutSection.getBoundingClientRect();
+      const viewportHeight = window.innerHeight;
+      const inView = bounds.top < viewportHeight * 0.7 &&
+                     bounds.bottom > viewportHeight * 0.3;
+
+      aboutSection.classList.toggle("about-sides-in", inView && !aboutReducedMotion.matches);
+    }
+
+    function scheduleAboutEntrance() {
+      if (!aboutFramePending) {
+        aboutFramePending = true;
+        window.requestAnimationFrame(updateAboutEntrance);
+      }
+    }
+
+    window.addEventListener("scroll", scheduleAboutEntrance, { passive: true });
+    window.addEventListener("resize", scheduleAboutEntrance);
+    window.addEventListener("pageshow", scheduleAboutEntrance);
+    aboutReducedMotion.addEventListener?.("change", scheduleAboutEntrance);
+    updateAboutEntrance();
   }
 
   // Get all about navigation links
