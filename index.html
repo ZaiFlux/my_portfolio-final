@@ -3,7 +3,8 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>My Portfolio</title>
+        <title>Rodhel Condicion</title>
+        <link rel="icon" type="image/svg+xml" href="assets/images/cloud-favicon.svg">
         <!-- Font Awesome -->
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
@@ -34,7 +35,7 @@
         HOME / HERO
         =========================================== -->
         <section id="home" class="hero">
-            <div class="image-frame"></div>
+            <div class="image-frame"><img src="assets/images/home-portrait.png" alt="Rodhel N. Condicion"></div>
             <header>
                 <nav class="navbar">
                     <ul class="nav-links">
@@ -60,20 +61,11 @@
                     Terraform, Docker, Kubernetes, and modern DevOps practices.
                 </p>
             </div>
-            <div class="stats">
-                <div class="stat-item">
-                    <h2>15+</h2>
-                    <p>Projects</p>
-                </div>
-                <div class="divider"></div>
-                <div class="stat-item">
-                    <h2>20+</h2>
-                    <p>AWS Services</p>
-                </div>
-                <div class="divider"></div>
-                <div class="stat-item">
-                    <h2>30+</h2>
-                    <p>Terraform Modules</p>
+            <div class="cloud-terminal" aria-label="Cloud engineering terminal example">
+                <div class="terminal-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+                <div class="terminal-output">
+                    <p><span class="terminal-prompt">$</span> terraform apply</p>
+                    <p class="terminal-success">Apply complete! You're now entering the cloud domain. <span class="terminal-cursor" aria-hidden="true"></span></p>
                 </div>
             </div>
         </section>
@@ -264,14 +256,14 @@
                             <section id="projects" class="projects">
                                 <div class="section-container">
                                     <div class="project-orbit-stage" aria-label="Project carousel">
-                                        <!-- Add your portrait inside this frame later. -->
-                                        <div class="project-portrait-frame" aria-label="Portrait placeholder"></div>
+                                        <!-- Floating cloud at the center of the project orbit. -->
+                                        <div class="project-cloud-frame"><img class="project-cloud" src="assets/images/project-cloud.svg" alt="Cloud"></div>
                                         <button type="button" class="project-orbit-card project-card-thumbnail" data-project-template="cloud-api-details" aria-label="Open Cloud API Monitoring System">
     <img src="assets/images/cloud-api-monitoring-thumbnail.png" alt="">
 </button>
-                                        <button type="button" class="project-orbit-card" aria-label="Open project 2"></button>
-                                        <button type="button" class="project-orbit-card" aria-label="Open project 3"></button>
-                                        <button type="button" class="project-orbit-card" aria-label="Open project 4"></button>
+                                        <button type="button" class="project-orbit-card" aria-label="Open project 2" hidden></button>
+                                        <button type="button" class="project-orbit-card" aria-label="Open project 3" hidden></button>
+                                        <button type="button" class="project-orbit-card" aria-label="Open project 4" hidden></button>
                                     </div>
                                     <dialog class="project-preview" aria-label="Project preview">
                                         <div class="project-preview-content">
@@ -470,12 +462,18 @@
                             ========================================== -->
                             <section id="contact" class="contact">
                                 <div class="section-container">
-                                    <div class="contact-circle-frame" aria-hidden="true">
+                                    <div class="contact-circle-frame" tabindex="0" aria-label="Move from the left edge toward the center to clear the left half of the portrait.">
+                                        <div class="contact-portrait-clip">
+                                            <img class="contact-portrait" src="assets/images/contact-portrait-default.png" alt="Rodhel Condicion">
+                                            <div class="contact-manga-reveal" aria-hidden="true">
+                                                <img src="assets/images/contact-manga-half-trimmed.webp" alt="">
+                                            </div>
+                                        </div>
                                         <div class="contact-circle-orbit">
-                                            <span></span>
-                                            <span></span>
-                                            <span></span>
-                                            <span></span>
+                                            <a href="https://www.facebook.com/zFcld.eng" aria-label="Facebook" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
+                                            <a href="https://www.linkedin.com/in/rodhel-condicion-71061939b" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+                                            <a href="mailto:rodhelconicion@gmail.com" aria-label="Email"><img class="gmail-logo" src="assets/images/gmail-icon.svg" alt=""></a>
+                                            <a href="tel:+639658064587" aria-label="Call +63 965 806 4587"><i class="fa-solid fa-phone" aria-hidden="true"></i></a>
                                         </div>
                                     </div>
                                     <div class="contact-box">

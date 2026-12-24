@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220">
+  <defs>
+    <linearGradient id="cloud" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#ffffff"/>
+      <stop offset=".32" stop-color="#f4f7fc"/>
+      <stop offset=".66" stop-color="#e8edf7"/>
+      <stop offset="1" stop-color="#f6f2f9"/>
+    </linearGradient>
+    <radialGradient id="shine" cx=".38" cy=".22" r=".8">
+      <stop stop-color="#fff" stop-opacity=".86"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2=".8" y2="1">
+      <stop stop-color="#fff" stop-opacity=".95"/>
+      <stop offset="1" stop-color="#cdd8ed" stop-opacity=".7"/>
+    </linearGradient>
+  </defs>
+  <path d="M65 177C28 177 20 128 48 108c10-8 22-10 34-7 5-34 31-58 65-58 37 0 63 23 73 54 28-10 61 8 64 37 3 25-17 43-45 43Z" fill="url(#cloud)"/>
+  <ellipse cx="146" cy="89" rx="53" ry="38" fill="url(#shine)"/>
+</svg>

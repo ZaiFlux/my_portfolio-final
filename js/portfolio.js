@@ -3,6 +3,51 @@
 // ==========================================
 
 document.addEventListener("DOMContentLoaded", function () {
+  // Replace the left side with the manga crop as the pointer moves toward center.
+  const contactPortraitFrame = document.querySelector(".contact-circle-frame");
+  const contactPortrait = contactPortraitFrame?.querySelector(".contact-portrait");
+  const contactManga = contactPortraitFrame?.querySelector(".contact-manga-reveal img");
+
+  if (contactPortraitFrame && contactPortrait && contactManga) {
+    function setContactSplit(progress) {
+      const leftHalfClearance = progress * (487 / 960) * 100;
+      contactPortrait.style.clipPath = `inset(0 0 0 ${leftHalfClearance}%)`;
+      contactManga.style.clipPath = `inset(0 ${(1 - progress) * 100}% 0 0)`;
+    }
+
+    let revealArmed = false;
+
+    function pointerRatio(event) {
+      const bounds = contactPortraitFrame.getBoundingClientRect();
+      return (event.clientX - bounds.left) / bounds.width;
+    }
+
+    function overOrbit(event) {
+      return event.target instanceof Element && event.target.closest(".contact-circle-orbit");
+    }
+
+    // Arm the reveal only when the pointer enters from the left edge / left half.
+    contactPortraitFrame.addEventListener("pointerenter", (event) => {
+      const x = pointerRatio(event);
+      revealArmed = event.pointerType !== "touch" && !overOrbit(event) && x <= 0.5;
+      if (revealArmed) setContactSplit(Math.max(0, Math.min(1, x / 0.5)));
+    });
+
+    // Slide from the left edge toward the middle to reveal; right-side entry does nothing.
+    contactPortraitFrame.addEventListener("pointermove", (event) => {
+      if (!revealArmed || event.pointerType === "touch" || overOrbit(event)) return;
+      const progress = Math.max(0, Math.min(1, pointerRatio(event) / 0.5));
+      setContactSplit(progress);
+    });
+
+    contactPortraitFrame.addEventListener("pointerleave", () => {
+      revealArmed = false;
+      setContactSplit(0);
+    });
+    contactPortraitFrame.addEventListener("focus", () => setContactSplit(1));
+    contactPortraitFrame.addEventListener("blur", () => setContactSplit(0));
+  }
+
   // Replay the entrance whenever About re-enters the middle of the viewport.
   const aboutSection = document.querySelector("#about");
   const aboutReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");

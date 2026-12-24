@@ -3,7 +3,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const stage = document.querySelector(".project-orbit-stage");
   if (!stage) return;
 
-  const cards = [...stage.querySelectorAll(".project-orbit-card")];
+  const cards = [...stage.querySelectorAll(".project-orbit-card")].filter((card) => !card.hidden);
   const preview = document.querySelector(".project-preview");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   let angle = 0;
@@ -27,7 +27,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const scale = .82 + depth * .18;
       const tilt = -Math.sin(position) * 24;
       card.style.transform = `translate(-50%, -50%) translate3d(${x}px, ${y}px, 0) perspective(700px) rotateY(var(--card-tilt, ${tilt}deg)) scale(${scale})`;
-      card.style.zIndex = depth > .75 ? "5" : depth > 0 ? "3" : "1";
+      card.style.zIndex = depth > 0 ? "5" : "1";
     });
   }
 
