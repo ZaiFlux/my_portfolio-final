@@ -47,10 +47,26 @@ body {
         radial-gradient(ellipse at 0% 100%, #ecd6f7 0%, transparent 39%),
         radial-gradient(ellipse at 100% 100%, #a6d1fa 0%, transparent 43%),
         linear-gradient(135deg, #e1e8f8, #e9e9f7 55%, #dfebf9);
+    --vw-unit: 1vw;
+    --vh-unit: 1vh;
+}
+
+/* Render at the 80% scale the site was designed for when viewed at 100% browser zoom. */
+@supports (zoom: 0.8) {
+    @media (min-width: 1025px) {
+        html {
+            zoom: 0.8;
+        }
+        :root {
+            /* 80% browser zoom gives a layout viewport 1.25x larger than the screen. */
+            --vw-unit: 1.25vw;
+            --vh-unit: 1.25vh;
+        }
+    }
 }
 
 body {
-    min-height: 100vh;
+    min-height: calc(100 * var(--vh-unit));
     overflow-x: hidden;
     background: var(--portfolio-background);
     background-color: var(--portfolio-background-color);
@@ -84,7 +100,7 @@ body {
 .hero {
     position: relative;
     width: 100%;
-    min-height: 100vh;
+    min-height: calc(100 * var(--vh-unit));
     overflow: hidden;
 }
 
@@ -93,10 +109,10 @@ body {
    ========================================================== */
 .image-frame {
     position: absolute;
-    right: clamp(60px, 11vw, 200px);
+    right: clamp(60px, calc(11 * var(--vw-unit)), 200px);
     bottom: -140px;
-    width: clamp(300px, 29vw, 420px);
-    height: clamp(500px, 45vw, 665px);
+    width: clamp(300px, calc(29 * var(--vw-unit)), 420px);
+    height: clamp(500px, calc(45 * var(--vw-unit)), 665px);
     background: #f7f7f7;
     border-radius: 35px;
     overflow: visible;
@@ -110,7 +126,7 @@ body {
     position: absolute;
     left: 50%;
     bottom: 140px;
-    width: clamp(420px, 37.5vw, 540px);
+    width: clamp(420px, calc(37.5 * var(--vw-unit)), 540px);
     height: auto;
     max-width: none;
     transform: translateX(-50%);
@@ -301,14 +317,14 @@ header {
 .contact {
     position: relative;
     width: 100%;
-    min-height: 100vh;
+    min-height: calc(100 * var(--vh-unit));
     overflow: hidden;
     padding-top: 120px;
 }
 
 .section-container {
     width: 100%;
-    min-height: 100vh;
+    min-height: calc(100 * var(--vh-unit));
     position: relative;
     padding: 0 54px;
 }
@@ -614,7 +630,7 @@ header {
    CERTIFICATES
    ========================================== */
 .certificates {
-    min-height: 100vh;
+    min-height: calc(100 * var(--vh-unit));
     height: auto;
     padding-top: 125px;
     overflow: visible;
@@ -627,7 +643,7 @@ header {
     gap: 60px;
     padding-left: 54px;
     padding-right: 54px;
-    min-height: calc(100vh - 100px);
+    min-height: calc(100 * var(--vh-unit) - 100px);
     height: auto;
     overflow: visible;
 }
@@ -932,7 +948,7 @@ header {
 @media (max-width: 768px) {
     .certificates {
         height: auto;
-        min-height: 100vh;
+        min-height: calc(100 * var(--vh-unit));
         padding-top: 100px;
         overflow: visible;
     }
@@ -1050,7 +1066,7 @@ header {
    ========================================== */
 .about {
     width: 100%;
-    min-height: 100vh;
+    min-height: calc(100 * var(--vh-unit));
     padding-top: 0px;
 }
 
@@ -1305,7 +1321,7 @@ header {
    FIX TECH STACK POSITION
    ========================================== */
 .tech-stack {
-    min-height: 100vh;
+    min-height: calc(100 * var(--vh-unit));
     padding-top: 120px;
 }
 
@@ -1632,7 +1648,7 @@ header {
 @keyframes about-right-slide {
     from {
         opacity: 0;
-        transform: translateX(clamp(80px, 12vw, 200px));
+        transform: translateX(clamp(80px, calc(12 * var(--vw-unit)), 200px));
     }
     to {
         opacity: 1;
@@ -1663,7 +1679,7 @@ header {
     left: 25%;
     top: 290px;
     transform: translate(-50%, -50%);
-    width: clamp(145px, 21vw, 300px);
+    width: clamp(145px, calc(21 * var(--vw-unit)), 300px);
     aspect-ratio: 1;
     box-sizing: border-box;
     border: 0;
@@ -1844,7 +1860,7 @@ header {
 
 .projects-title {
     align-self: flex-start;
-    margin-left: clamp(0px, 5vw, 90px);
+    margin-left: clamp(0px, calc(5 * var(--vw-unit)), 90px);
     color: #111827;
     font-size: 2.5rem;
 }
@@ -1852,7 +1868,7 @@ header {
 .project-orbit-stage {
     position: relative;
     width: min(100%, 900px);
-    height: clamp(330px, 48vw, 500px);
+    height: clamp(330px, calc(48 * var(--vw-unit)), 500px);
     isolation: isolate;
 }
 
@@ -1868,7 +1884,7 @@ header {
 }
 
 .project-cloud-frame {
-    width: clamp(125px, 38vw, 350px);
+    width: clamp(125px, calc(38 * var(--vw-unit)), 350px);
     aspect-ratio: 4 / 5;
     transform: translate(-50%, -50%);
     border-radius: 24px;
@@ -1876,7 +1892,7 @@ header {
 }
 
 .project-orbit-card {
-    --project-card-width: clamp(90px, 22vw, 220px);
+    --project-card-width: clamp(90px, calc(22 * var(--vw-unit)), 220px);
     width: var(--project-card-width);
     aspect-ratio: 4 / 3;
     border-radius: 16px;
@@ -1946,8 +1962,8 @@ header {
     position: fixed;
     inset: 0;
     margin: auto;
-    width: min(900px, 90vw);
-    height: min(600px, 80vh);
+    width: min(900px, calc(90 * var(--vw-unit)));
+    height: min(600px, calc(80 * var(--vh-unit)));
     max-width: none;
     max-height: none;
     padding: 0;
@@ -1985,14 +2001,14 @@ body.project-preview-open {
 }
 
 .project-details {
-    padding: clamp(24px, 5vw, 56px);
+    padding: clamp(24px, calc(5 * var(--vw-unit)), 56px);
     color: #182338;
     line-height: 1.65;
 }
 
 .project-details h2 {
     margin: 0 0 18px;
-    font-size: clamp(1.65rem, 3vw, 2.4rem);
+    font-size: clamp(1.65rem, calc(3 * var(--vw-unit)), 2.4rem);
     line-height: 1.2;
 }
 

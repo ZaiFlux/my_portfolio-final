@@ -15,6 +15,10 @@ document.addEventListener("DOMContentLoaded", function () {
     let positioned = false;
     let frameId = null;
 
+    // Root zoom (used to render the 80%-scale layout at 100% browser zoom)
+    // scales fixed-position coordinates too, so convert pointer coords to zoomed space.
+    const getRootZoom = () => parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
+
     function renderCursor() {
       currentX += (targetX - currentX) * 0.25;
       currentY += (targetY - currentY) * 0.25;
@@ -28,8 +32,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
     document.addEventListener("pointermove", (event) => {
       if (event.pointerType === "touch") return;
-      targetX = event.clientX;
-      targetY = event.clientY;
+      const rootZoom = getRootZoom();
+      targetX = event.clientX / rootZoom;
+      targetY = event.clientY / rootZoom;
       if (!positioned) {
         currentX = targetX;
         currentY = targetY;
