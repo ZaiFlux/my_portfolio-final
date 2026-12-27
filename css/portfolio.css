@@ -1765,6 +1765,18 @@ header {
     outline-offset: 4px;
 }
 
+.contact .send-btn:disabled {
+    opacity: .55;
+    cursor: default;
+}
+
+.contact .form-status {
+    min-height: 1.2em;
+    margin-top: 12px;
+    font-size: .85rem;
+    color: #1d4ed8;
+}
+
 /* Four evenly spaced circles orbit the contact frame. */
 .contact-circle-orbit {
     position: absolute;
@@ -2214,4 +2226,73 @@ body.project-preview-open {
 
 @media (prefers-reduced-motion: reduce) {
     .terminal-cursor { animation: none; }
+}
+
+/* ==========================================
+   CUSTOM CURSOR
+   ========================================== */
+@media (hover: hover) and (pointer: fine) {
+    .has-custom-cursor,
+    .has-custom-cursor * {
+        cursor: none !important;
+    }
+
+    .custom-cursor {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 2147483647;
+        opacity: 0;
+        translate: -50% -50%;
+        scale: 0.6;
+        transition: opacity .2s ease, width .2s ease, height .2s ease, scale .2s ease;
+        will-change: transform;
+    }
+
+    /* Gradient ring: conic gradient masked to a transparent-centered circle. */
+    .custom-cursor::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        padding: 2px;
+        background: conic-gradient(from 0deg, #ff6b9d, #ec4899, #c084fc, #a5cff9, #ff6b9d);
+        -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+        mask-composite: exclude;
+        animation: cursor-gradient-spin 4s linear infinite;
+    }
+
+    .custom-cursor.is-visible {
+        opacity: 1;
+        scale: 1;
+    }
+
+    .custom-cursor.is-active {
+        width: 32px;
+        height: 32px;
+    }
+
+    .custom-cursor.is-active::before {
+        padding: 1.5px;
+        animation-duration: 2.5s;
+    }
+
+    @keyframes cursor-gradient-spin {
+        to { transform: rotate(360deg); }
+    }
+}
+
+@media (hover: none), (pointer: coarse) {
+    .custom-cursor { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .custom-cursor { transition: none; }
+    .custom-cursor::before { animation: none; }
 }

@@ -31,6 +31,7 @@
         </style>
     </head>
     <body>
+        <div class="custom-cursor" aria-hidden="true"></div>
         <!-- ==========================================
         HOME / HERO
         =========================================== -->
@@ -302,16 +303,16 @@
                                         <h1>Technologies and Tools</h1>
                                     </div>
                                     <div class="tech-grid">
-                                        <div class="tech-card"> <i class="devicon-amazonwebservices-plain-wordmark"></i> <span>AWS</span> </div>
-                                        <div class="tech-card"> <i class="devicon-terraform-plain"></i> <span>Terraform</span> </div>
-                                        <div class="tech-card"> <i class="devicon-docker-plain"></i> <span>Docker</span> </div>
-                                        <div class="tech-card"> <i class="devicon-linux-plain"></i> <span>Linux</span> </div>
-                                        <div class="tech-card"> <i class="devicon-git-plain"></i> <span>Git</span> </div>
-                                        <div class="tech-card"> <i class="devicon-github-original"></i> <span>GitHub Actions</span> </div>
-                                        <div class="tech-card"> <i class="devicon-github-original"></i> <span>GitHub</span> </div>
-                                        <div class="tech-card"> <i class="devicon-prometheus-original"></i> <span>Prometheus</span> </div>
-                                        <div class="tech-card"> <i class="devicon-grafana-original"></i> <span>Grafana</span> </div>
-                                        <div class="tech-card"> <i class="devicon-python-plain"></i> <span>Python</span> </div>
+                                        <div class="tech-card"> <i class="devicon-amazonwebservices-plain-wordmark colored"></i> <span>AWS</span> </div>
+                                        <div class="tech-card"> <i class="devicon-terraform-plain colored"></i> <span>Terraform</span> </div>
+                                        <div class="tech-card"> <i class="devicon-docker-plain colored"></i> <span>Docker</span> </div>
+                                        <div class="tech-card"> <i class="devicon-linux-plain colored"></i> <span>Linux</span> </div>
+                                        <div class="tech-card"> <i class="devicon-git-plain colored"></i> <span>Git</span> </div>
+                                        <div class="tech-card"> <i class="devicon-githubactions-plain colored"></i> <span>GitHub Actions</span> </div>
+                                        <div class="tech-card"> <i class="devicon-github-original colored"></i> <span>GitHub</span> </div>
+                                        <div class="tech-card"> <i class="devicon-prometheus-original colored"></i> <span>Prometheus</span> </div>
+                                        <div class="tech-card"> <i class="devicon-grafana-plain colored"></i> <span>Grafana</span> </div>
+                                        <div class="tech-card"> <i class="devicon-python-plain colored"></i> <span>Python</span> </div>
                                     </div>
                                 </div>
                             </section>
@@ -472,18 +473,21 @@
                                         <div class="contact-circle-orbit">
                                             <a href="https://www.facebook.com/zFcld.eng" aria-label="Facebook" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
                                             <a href="https://www.linkedin.com/in/rodhel-condicion-71061939b" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
-                                            <a href="mailto:rodhelconicion@gmail.com" aria-label="Email"><img class="gmail-logo" src="assets/images/gmail-icon.svg" alt=""></a>
+                                            <a href="mailto:rodhelcondicion@gmail.com" aria-label="Email"><img class="gmail-logo" src="assets/images/gmail-icon.svg" alt=""></a>
                                             <a href="tel:+639658064587" aria-label="Call +63 965 806 4587"><i class="fa-solid fa-phone" aria-hidden="true"></i></a>
                                         </div>
                                     </div>
                                     <div class="contact-box">
                                         <h2>Send Me a Message</h2>
-                                        <form>
-                                            <div class="input-group"> <label>Full Name</label> <input type="text" placeholder="John Doe"> </div>
-                                            <div class="input-group"> <label>Email Address</label> <input type="email" placeholder="john@email.com"> </div>
-                                            <div class="input-group"> <label>Subject</label> <input type="text" placeholder="Project Inquiry"> </div>
-                                            <div class="input-group"> <label>Message</label> <textarea placeholder="Write your message here..."></textarea> </div>
+                                        <form action="https://formsubmit.co/rodhelcondicion@gmail.com" method="POST">
+                                            <input type="hidden" name="_captcha" value="false">
+                                            <input type="hidden" name="_template" value="table">
+                                            <div class="input-group"> <label for="contact-name">Full Name</label> <input id="contact-name" name="name" type="text" placeholder="John Doe" required> </div>
+                                            <div class="input-group"> <label for="contact-email">Email Address</label> <input id="contact-email" name="email" type="email" placeholder="john@email.com" required> </div>
+                                            <div class="input-group"> <label for="contact-subject">Subject</label> <input id="contact-subject" name="subject" type="text" placeholder="Project Inquiry"> </div>
+                                            <div class="input-group"> <label for="contact-message">Message</label> <textarea id="contact-message" name="message" placeholder="Write your message here..." required></textarea> </div>
                                             <button type="submit" class="send-btn"> Send Message </button>
+                                            <p class="form-status" role="status" aria-live="polite"></p>
                                         </form>
                                     </div>
                                 </div>

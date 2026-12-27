@@ -3,6 +3,65 @@
 // ==========================================
 
 document.addEventListener("DOMContentLoaded", function () {
+  // Small circular custom cursor that appears when the pointer enters the portfolio.
+  const customCursor = document.querySelector(".custom-cursor");
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+  const cursorReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  if (customCursor && finePointer.matches) {
+    document.documentElement.classList.add("has-custom-cursor");
+
+    let targetX = 0, targetY = 0, currentX = 0, currentY = 0;
+    let positioned = false;
+    let frameId = null;
+
+    function renderCursor() {
+      currentX += (targetX - currentX) * 0.25;
+      currentY += (targetY - currentY) * 0.25;
+      customCursor.style.transform = `translate3d(${currentX}px, ${currentY}px, 0)`;
+      if (Math.abs(targetX - currentX) > 0.1 || Math.abs(targetY - currentY) > 0.1) {
+        frameId = requestAnimationFrame(renderCursor);
+      } else {
+        frameId = null;
+      }
+    }
+
+    document.addEventListener("pointermove", (event) => {
+      if (event.pointerType === "touch") return;
+      targetX = event.clientX;
+      targetY = event.clientY;
+      if (!positioned) {
+        currentX = targetX;
+        currentY = targetY;
+        positioned = true;
+      }
+      customCursor.classList.add("is-visible");
+      if (cursorReducedMotion.matches) {
+        currentX = targetX;
+        currentY = targetY;
+        customCursor.style.transform = `translate3d(${currentX}px, ${currentY}px, 0)`;
+      } else if (frameId === null) {
+        frameId = requestAnimationFrame(renderCursor);
+      }
+    }, { passive: true });
+
+    document.addEventListener("pointerover", (event) => {
+      const interactive = event.target instanceof Element && event.target.closest(
+        "a, button, input, textarea, label, .certificate-card, .contact-circle-frame"
+      );
+      customCursor.classList.toggle("is-active", Boolean(interactive));
+    }, { passive: true });
+
+    document.documentElement.addEventListener("pointerleave", () => {
+      customCursor.classList.remove("is-visible", "is-active");
+      positioned = false;
+    });
+
+    window.addEventListener("blur", () => {
+      customCursor.classList.remove("is-visible", "is-active");
+    });
+  }
+
   // Replace the left side with the manga crop as the pointer moves toward center.
   const contactPortraitFrame = document.querySelector(".contact-circle-frame");
   const contactPortrait = contactPortraitFrame?.querySelector(".contact-portrait");
@@ -214,6 +273,38 @@ document.addEventListener("DOMContentLoaded", function () {
 
   // Initialize - show all certificates
   filterCertificates("all");
+
+  // Send contact form messages to Gmail via FormSubmit without leaving the page.
+  const contactForm = document.querySelector(".contact-box form");
+  if (contactForm) {
+    const formStatus = contactForm.querySelector(".form-status");
+    const sendButton = contactForm.querySelector(".send-btn");
+
+    contactForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (sendButton) sendButton.disabled = true;
+      if (formStatus) formStatus.textContent = "Sending...";
+
+      try {
+        const response = await fetch(contactForm.action, {
+          method: "POST",
+          body: new FormData(contactForm),
+          headers: { Accept: "application/json" },
+        });
+
+        if (response.ok) {
+          contactForm.reset();
+          if (formStatus) formStatus.textContent = "Message sent! Thank you for reaching out.";
+        } else {
+          if (formStatus) formStatus.textContent = "Could not send. Please email rodhelcondicion@gmail.com directly.";
+        }
+      } catch {
+        if (formStatus) formStatus.textContent = "Could not send. Please email rodhelcondicion@gmail.com directly.";
+      } finally {
+        if (sendButton) sendButton.disabled = false;
+      }
+    });
+  }
 });
 
 // Make filterCertificates globally accessible for onclick attributes
