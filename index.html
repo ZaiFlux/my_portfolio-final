@@ -39,7 +39,7 @@
             }
 
             /* ==========================================
-               CINEMATIC 3D INTRO (once per tab session)
+               CINEMATIC 3D INTRO (every page load)
                A minimal preload fades into a full-page 3D
                camera orbit: the entire site tilts inward in
                perspective toward the portrait, with the
@@ -717,21 +717,15 @@
         <script src="js/portfolio.js">
         </script>
         <script>
-            // Cinematic 3D intro - once per tab session, skippable on click/key.
+            // Cinematic 3D intro - plays on every page load/refresh, skippable on click/key.
             // Keyframes are calibrated to the actual element positions so the 3D
             // camera lands dead-center on each focus point at any viewport/zoom.
             (() => {
-                const seenKey = 'portfolioIntroSeen';
-                let seen = false;
-                try { seen = sessionStorage.getItem(seenKey) === '1'; } catch (e) {}
                 const preloader = document.querySelector('.intro-preloader');
-                const skip = seen || location.hash || window.scrollY > 4 ||
-                    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-                if (skip) {
+                if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
                     if (preloader) preloader.remove();
                     return;
                 }
-                try { sessionStorage.setItem(seenKey, '1'); } catch (e) {}
 
                 const stage = document.getElementById('page-stage');
                 if (!stage) { if (preloader) preloader.remove(); return; }
