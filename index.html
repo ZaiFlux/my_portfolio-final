@@ -1020,7 +1020,7 @@
                 const schedule = (delay) => {
                     clearTimeout(timer);
                     if (document.hidden || !started) return;
-                    timer = setTimeout(() => { shine(); schedule(5000); }, delay);
+                    timer = setTimeout(() => { shine(); schedule(3500); }, delay);
                 };
 
                 const begin = () => {
@@ -1029,7 +1029,7 @@
                     // Preloader is gone and the homepage is back to normal size:
                     // start the first shine immediately, then keep a 5s cycle.
                     shine();
-                    schedule(5000);
+                    schedule(3500);
                 };
 
                 // Start only after the preloader element is removed (finish or skip).
