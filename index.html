@@ -1001,10 +1001,12 @@
                     'cubic-bezier(.42, .04, .3, 1)'
                 ];
                 const GAP = 250; // brief calm breath between sweeps
-                let timer = null, shineTimer = null, started = false;
+                const LEAD = 1500; // start the first shine 1.5s before preload ends
+                let timer = null, shineTimer = null, leadTimer = null, started = false, introSeen = false;
 
                 const shine = () => {
                     if (document.hidden) return;
+                    started = true;
                     heading.classList.remove('is-shining');
                     void heading.offsetWidth; // cleanly restart the CSS beam
                     const ms = Math.round((2.5 + Math.random() * 0.7) * 1000);
@@ -1022,22 +1024,28 @@
                 };
 
                 const begin = () => {
+                    clearTimeout(leadTimer);
                     if (started) return;
-                    started = true;
-                    // Preloader is gone and the homepage is back to normal size:
-                    // shine immediately, then repeat shortly after each sweep ends.
+                    // Shine immediately, then repeat shortly after each sweep ends.
                     shine();
                 };
 
-                // Start only after the preloader element is removed (finish or skip).
+                // Schedule the first shine 1.5s before the intro/preloader ends;
+                // if the intro is skipped early, start as soon as the preloader is gone.
                 const preloader = document.querySelector('.intro-preloader');
+                const stage = document.getElementById('page-stage');
                 if (!preloader || !document.body.contains(preloader)) {
                     begin();
                 } else {
                     const obs = new MutationObserver(() => {
+                        if (!introSeen && document.body.classList.contains('intro-playing')) {
+                            introSeen = true;
+                            const dur = (stage && parseFloat(getComputedStyle(stage).animationDuration) * 1000) || 3800;
+                            leadTimer = setTimeout(begin, Math.max(0, dur - LEAD));
+                        }
                         if (!document.body.contains(preloader)) { obs.disconnect(); begin(); }
                     });
-                    obs.observe(document.body, { childList: true });
+                    obs.observe(document.body, { childList: true, attributes: true, attributeFilter: ['class'] });
                 }
 
                 document.addEventListener('visibilitychange', () => {
@@ -1045,8 +1053,8 @@
                         clearTimeout(timer);
                         clearTimeout(shineTimer);
                         heading.classList.remove('is-shining');
-                    } else if (started) {
-                        shine();
+                    } else if (started || !document.querySelector('.intro-preloader')) {
+                        begin();
                     }
                 });
 
