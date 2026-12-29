@@ -59,7 +59,7 @@
                 transform-origin: 50% 50vh 0;
                 transform-style: preserve-3d;
                 will-change: transform;
-                animation: intro-page-orbit-calibrated 3.8s cubic-bezier(.35, 0, .25, 1) both;
+                animation: intro-page-orbit-calibrated 3.8s linear both;
             }
 
             body.intro-playing .page-stage > section,
@@ -83,7 +83,7 @@
                 background-color: var(--portfolio-background-color, #e7e9f7);
                 background-repeat: no-repeat;
                 background-size: 140% 140%;
-                animation: intro-backdrop-parallax 3.8s cubic-bezier(.22, .61, .36, 1) both;
+                animation: intro-backdrop-parallax 3.8s ease-in-out both;
             }
 
             /* Minimal, elegant preloader. */
@@ -133,32 +133,13 @@
                 animation: intro-copy-reveal .7s cubic-bezier(.16, 1, .3, 1) forwards;
             }
 
-            body.intro-playing .hero .greeting { animation-delay: .65s; }
+            body.intro-playing .hero .greeting { animation-delay: .55s; }
             body.intro-playing .hero .name h1 { animation-delay: 1.25s; }
-            body.intro-playing .hero .my_job h1 { animation-delay: 1.95s; }
+            body.intro-playing .hero .my_job h1 { animation-delay: 1.8s; }
 
             body.intro-playing .hero .tagline,
             body.intro-playing .hero .cloud-terminal {
-                animation: intro-content-settle .85s cubic-bezier(.16, 1, .3, 1) 2.85s both;
-            }
-
-            /* Portrait depth, soft lighting, and focus during the camera hold. */
-            body.intro-playing .hero .image-frame {
-                animation: intro-frame-depth 3.8s cubic-bezier(.22, .61, .36, 1) both;
-            }
-
-            body.intro-playing .hero .image-frame::after {
-                content: "";
-                position: absolute;
-                inset: 0;
-                border-radius: inherit;
-                pointer-events: none;
-                background: radial-gradient(ellipse at 45% 25%, rgba(255, 255, 255, .3), transparent 62%);
-                animation: intro-frame-light 3.8s ease both;
-            }
-
-            body.intro-playing .hero .image-frame img {
-                animation: intro-portrait-focus 3.8s cubic-bezier(.22, .61, .36, 1) both;
+                animation: intro-content-settle .85s cubic-bezier(.16, 1, .3, 1) 2.7s both;
             }
 
             @keyframes intro-mark-in {
@@ -184,31 +165,9 @@
             }
 
             @keyframes intro-backdrop-parallax {
-                0%   { transform: translateZ(-160px) scale(1.15) translate3d(0, 0, 0); }
-                18%  { transform: translateZ(-160px) scale(1.15) translate3d(10%, 0, 0); }
-                50%  { transform: translateZ(-160px) scale(1.15) translate3d(6%, -3%, 0); }
-                72%  { transform: translateZ(-160px) scale(1.15) translate3d(-5%, -2%, 0); }
-                82%  { transform: translateZ(-160px) scale(1.15) translate3d(-4%, -2%, 0); }
-                100% { transform: translateZ(-160px) scale(1.15) translate3d(0, 0, 0); }
-            }
-
-            @keyframes intro-frame-depth {
-                0%, 55%  { transform: translate3d(0, 0, 0) scale(1); }
-                72%      { transform: translate3d(0, -4px, 40px) scale(1.035); }
-                84%      { transform: translate3d(0, -2px, 30px) scale(1.02); }
-                100%     { transform: none; }
-            }
-
-            @keyframes intro-frame-light {
-                0%, 55%  { opacity: 0; }
-                72%, 82% { opacity: .85; }
-                100%     { opacity: 0; }
-            }
-
-            @keyframes intro-portrait-focus {
-                0%, 55%  { filter: brightness(1) drop-shadow(0 0 0 transparent); }
-                72%, 82% { filter: brightness(1.03) drop-shadow(0 22px 34px rgba(31, 41, 55, .18)); }
-                100%     { filter: none; }
+                0%   { transform: translateZ(-150px) scale(1.12) translate3d(0, 0, 0); }
+                50%  { transform: translateZ(-150px) scale(1.12) translate3d(5%, -2%, 0); }
+                100% { transform: translateZ(-150px) scale(1.12) translate3d(0, 0, 0); }
             }
 
             /* Gentler perspective on narrow screens. */
@@ -220,9 +179,6 @@
             @media (prefers-reduced-motion: reduce) {
                 body.intro-playing .page-stage,
                 body.intro-playing .page-backdrop,
-                body.intro-playing .hero .image-frame,
-                body.intro-playing .hero .image-frame::after,
-                body.intro-playing .hero .image-frame img,
                 body.intro-playing .hero .greeting,
                 body.intro-playing .hero .name h1,
                 body.intro-playing .hero .my_job h1,
@@ -747,81 +703,127 @@
 
                 const ox = window.innerWidth / 2;
                 const oy = window.innerHeight / 2;
+                const rootZoom = parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
                 const rad = Math.PI / 180;
                 document.body.style.perspectiveOrigin = `${ox}px ${oy}px`;
                 stage.style.transformOrigin = `${ox}px ${oy}px 0px`;
                 document.body.classList.add('intro-calibrating');
 
-                // Analytic first guess, then refine against the real projected position
-                // so root zoom, perspective and 3D rotation all land dead-center.
-                const guess = (target, rx, ry, tz) => {
-                    const x = target.x - ox;
-                    const y = target.y - oy;
-                    const a = rx * rad;
-                    const b = ry * rad;
-                    return {
-                        tx: -(x * Math.cos(b)),
-                        ty: -(y * Math.cos(a) + x * Math.sin(b) * Math.sin(a)),
-                        rx, ry, tz, el: target.el
-                    };
-                };
-                const selectorFor = (pct) => pct <= 18 ? '.hero .greeting' :
-                    pct === 36 ? '.hero .name h1' :
-                    pct === 54 ? '.hero .my_job h1' : '.hero .image-frame img';
-                const apply = (s) => {
-                    stage.style.transform =
-                        `translate3d(${s.tx.toFixed(2)}px, ${s.ty.toFixed(2)}px, ${s.tz}px) ` +
-                        `rotateX(${s.rx}deg) rotateY(${s.ry}deg)`;
-                    void stage.offsetWidth;
-                    const r = s.el.getBoundingClientRect();
-                    return { x: r.left + r.width / 2 - ox, y: r.top + r.height / 2 - oy };
-                };
-
+                // One continuous camera path: monotone cubic Hermite interpolation
+                // through waypoints (no overshoot) plus a sine ease-in-out speed
+                // profile. Dense linear keyframes keep velocity perfectly smooth.
+                const rest = { x: ox, y: oy };
                 const mobile = window.innerWidth <= 768;
-                const stops = mobile
+                const waypoints = mobile
                     ? [
-                        [0,   greeting, 2,  4, 340],
-                        [8,   greeting, 3,  5, 380],
-                        [18,  greeting, 4,  6, 420],
-                        [36,  name,     6,  7, 400],
-                        [54,  job,      8,  5, 340],
-                        [72,  portrait, 10, -9, 240],
-                        [84,  portrait, 7, -5, 180]
+                        { u: 0.00, p: greeting, rx: 2, ry: 3,  tz: 200 },
+                        { u: 0.14, p: greeting, rx: 3, ry: 4,  tz: 240 },
+                        { u: 0.34, p: name,     rx: 5, ry: 5,  tz: 220 },
+                        { u: 0.52, p: job,      rx: 6, ry: 3,  tz: 190 },
+                        { u: 0.74, p: portrait, rx: 8, ry: -6, tz: 150 },
+                        { u: 0.85, p: portrait, rx: 6, ry: -4, tz: 120 },
+                        { u: 1.00, p: rest,     rx: 0, ry: 0,  tz: 0 }
                       ]
                     : [
-                        [0,   greeting, 3,  6, 560],
-                        [8,   greeting, 4,  7, 620],
-                        [18,  greeting, 6,  9, 680],
-                        [36,  name,     9, 11, 640],
-                        [54,  job,     12,  8, 560],
-                        [72,  portrait, 16, -14, 420],
-                        [84,  portrait, 10, -7, 320]
+                        { u: 0.00, p: greeting, rx: 2,  ry: 5,   tz: 300 },
+                        { u: 0.14, p: greeting, rx: 4,  ry: 7,   tz: 360 },
+                        { u: 0.34, p: name,     rx: 7,  ry: 9,   tz: 340 },
+                        { u: 0.52, p: job,      rx: 9,  ry: 5,   tz: 300 },
+                        { u: 0.74, p: portrait, rx: 13, ry: -10, tz: 240 },
+                        { u: 0.85, p: portrait, rx: 10, ry: -6,  tz: 200 },
+                        { u: 1.00, p: rest,     rx: 0,  ry: 0,   tz: 0 }
                       ];
 
-                const keyframes = stops.map(([pct, target, rx, ry, tz]) => {
-                    const s = guess({ ...target, el: document.querySelector(selectorFor(pct)) }, rx, ry, tz);
-                    let err;
-                    for (let i = 0; i < 3; i++) {
-                        err = apply(s);
-                        if (Math.abs(err.x) < 0.5 && Math.abs(err.y) < 0.5) break;
-                        s.tx -= err.x;
-                        s.ty -= err.y;
+                const channel = (key) => waypoints.map(w => ({
+                    u: w.u,
+                    y: key === 'x' ? w.p.x : key === 'y' ? w.p.y : w[key]
+                }));
+                const makeSpline = (pts) => {
+                    const n = pts.length;
+                    const h = [], d = [], m = new Array(n);
+                    for (let i = 0; i < n - 1; i++) {
+                        h.push(pts[i + 1].u - pts[i].u);
+                        d.push((pts[i + 1].y - pts[i].y) / h[i]);
                     }
-                    let css = `  ${pct}% { transform: translate3d(${s.tx.toFixed(2)}px, ${s.ty.toFixed(2)}px, ${s.tz}px) rotateX(${rx}deg) rotateY(${ry}deg);`;
-                    if (pct === 0) css += ' opacity: 0;';
-                    if (pct === 8) css += ' opacity: 1;';
-                    if (pct === 18 || pct === 36 || pct === 54 || pct === 72) {
-                        css += ' animation-timing-function: cubic-bezier(.45, .05, .25, 1);';
+                    m[0] = d[0];
+                    m[n - 1] = d[n - 2];
+                    for (let i = 1; i < n - 1; i++) {
+                        if (d[i - 1] * d[i] <= 0) { m[i] = 0; continue; }
+                        const w1 = 2 * h[i] + h[i - 1];
+                        const w2 = h[i] + 2 * h[i - 1];
+                        m[i] = (w1 + w2) / (w1 / d[i - 1] + w2 / d[i]);
+                        const lim = 3 * Math.min(Math.abs(d[i - 1]), Math.abs(d[i]));
+                        if (Math.abs(m[i]) > lim) m[i] = Math.sign(d[i]) * lim;
                     }
-                    if (pct === 84) {
-                        css += ' animation-timing-function: cubic-bezier(.16, 1, .3, 1);';
-                    }
-                    return css + ' }';
-                }).join('\n') +
-                '\n  100% { transform: translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg); opacity: 1; }';
+                    return { pts, h, m };
+                };
+                const sample = (sp, u) => {
+                    const { pts, h, m } = sp;
+                    let i = 0;
+                    while (i < pts.length - 2 && u > pts[i + 1].u) i++;
+                    const s = Math.min(1, Math.max(0, (u - pts[i].u) / h[i]));
+                    const s2 = s * s, s3 = s2 * s;
+                    return (2 * s3 - 3 * s2 + 1) * pts[i].y +
+                           (s3 - 2 * s2 + s) * h[i] * m[i] +
+                           (-2 * s3 + 3 * s2) * pts[i + 1].y +
+                           (s3 - s2) * h[i] * m[i + 1];
+                };
+                const sp = {
+                    x: makeSpline(channel('x')),
+                    y: makeSpline(channel('y')),
+                    rx: makeSpline(channel('rx')),
+                    ry: makeSpline(channel('ry')),
+                    tz: makeSpline(channel('tz'))
+                };
 
+                // Zero-size marker at the exact camera focus point lets us verify
+                // the projected position at every sample, regardless of root zoom.
+                const marker = document.createElement('div');
+                marker.style.cssText = 'position:absolute;width:0;height:0;pointer-events:none;';
+                stage.appendChild(marker);
+                let corrX = 0, corrY = 0;
+                const N = 48;
+                const frames = [];
+                for (let k = 0; k <= N; k++) {
+                    const t = k / N;
+                    const u = 0.5 - 0.5 * Math.cos(Math.PI * t);
+                    const fx = sample(sp.x, u);
+                    const fy = sample(sp.y, u);
+                    const rx = sample(sp.rx, u);
+                    const ry = sample(sp.ry, u);
+                    const tz = sample(sp.tz, u);
+                    const a = rx * rad, b = ry * rad;
+                    const dx = fx - ox, dy = fy - oy;
+                    const analyticX = -(dx * Math.cos(b));
+                    const analyticY = -(dy * Math.cos(a) + dx * Math.sin(b) * Math.sin(a));
+                    let tx = analyticX + corrX;
+                    let ty = analyticY + corrY;
+                    marker.style.left = `${(fx / rootZoom).toFixed(2)}px`;
+                    marker.style.top = `${(fy / rootZoom).toFixed(2)}px`;
+                    for (let i = 0; i < 2; i++) {
+                        stage.style.transform =
+                            `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, ${tz.toFixed(2)}px) ` +
+                            `rotateX(${rx.toFixed(3)}deg) rotateY(${ry.toFixed(3)}deg)`;
+                        void stage.offsetWidth;
+                        const r = marker.getBoundingClientRect();
+                        const ex = r.left - ox, ey = r.top - oy;
+                        if (Math.abs(ex) < 0.5 && Math.abs(ey) < 0.5) break;
+                        tx -= ex;
+                        ty -= ey;
+                    }
+                    corrX = tx - analyticX;
+                    corrY = ty - analyticY;
+                    const pct = (t * 100).toFixed(2);
+                    let css = `  ${pct}% { transform: translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, ${tz.toFixed(2)}px) rotateX(${rx.toFixed(3)}deg) rotateY(${ry.toFixed(3)}deg);`;
+                    if (k === 0) css += ' opacity: 0;';
+                    if (k === 4) css += ' opacity: 1;';
+                    frames.push(css + ' }');
+                }
+                marker.remove();
                 stage.style.transform = '';
                 document.body.classList.remove('intro-calibrating');
+
+                const keyframes = frames.join('\n');
 
                 const style = document.createElement('style');
                 style.id = 'intro-calibrated-keyframes';
