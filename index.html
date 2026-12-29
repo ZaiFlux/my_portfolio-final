@@ -1027,8 +1027,9 @@
                     if (started) return;
                     started = true;
                     // Preloader is gone and the homepage is back to normal size:
-                    // trigger the first shine quickly, then keep a 5s cycle with a calm gap.
-                    setTimeout(() => { shine(); schedule(5000); }, 100);
+                    // start the first shine immediately, then keep a 5s cycle.
+                    shine();
+                    schedule(5000);
                 };
 
                 // Start only after the preloader element is removed (finish or skip).
