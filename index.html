@@ -1000,36 +1000,33 @@
                     'cubic-bezier(.35, 0, .25, 1)',
                     'cubic-bezier(.42, .04, .3, 1)'
                 ];
+                const GAP = 250; // brief calm breath between sweeps
                 let timer = null, shineTimer = null, started = false;
 
                 const shine = () => {
                     if (document.hidden) return;
                     heading.classList.remove('is-shining');
                     void heading.offsetWidth; // cleanly restart the CSS beam
+                    const ms = Math.round((2.5 + Math.random() * 0.7) * 1000);
                     heading.style.setProperty('--shine-angle', (96 + Math.random() * 18).toFixed(1) + 'deg');
-                    heading.style.setProperty('--shine-duration', (2.5 + Math.random() * 0.7).toFixed(2) + 's');
+                    heading.style.setProperty('--shine-duration', (ms / 1000).toFixed(2) + 's');
                     heading.style.setProperty('--shine-ease', eases[Math.floor(Math.random() * eases.length)]);
                     heading.style.setProperty('--shine-peak', (0.76 + Math.random() * 0.22).toFixed(2));
                     heading.style.setProperty('--shine-secondary',
                         Math.random() < 0.38 ? (0.28 + Math.random() * 0.25).toFixed(2) : '0');
                     heading.classList.add('is-shining');
                     clearTimeout(shineTimer);
-                    shineTimer = setTimeout(() => heading.classList.remove('is-shining'), 4300);
-                };
-
-                const schedule = (delay) => {
+                    shineTimer = setTimeout(() => heading.classList.remove('is-shining'), ms + 600);
                     clearTimeout(timer);
-                    if (document.hidden || !started) return;
-                    timer = setTimeout(() => { shine(); schedule(3500); }, delay);
+                    timer = setTimeout(shine, ms + GAP);
                 };
 
                 const begin = () => {
                     if (started) return;
                     started = true;
                     // Preloader is gone and the homepage is back to normal size:
-                    // start the first shine immediately, then keep a 5s cycle.
+                    // shine immediately, then repeat shortly after each sweep ends.
                     shine();
-                    schedule(3500);
                 };
 
                 // Start only after the preloader element is removed (finish or skip).
@@ -1049,7 +1046,7 @@
                         clearTimeout(shineTimer);
                         heading.classList.remove('is-shining');
                     } else if (started) {
-                        schedule(1200);
+                        shine();
                     }
                 });
 
