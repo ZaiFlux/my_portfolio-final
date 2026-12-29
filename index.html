@@ -58,7 +58,6 @@
                 z-index: 1;
                 transform-origin: 50% 50vh 0;
                 transform-style: preserve-3d;
-                will-change: transform;
                 animation: intro-page-orbit-calibrated 3.8s linear both;
             }
 
@@ -83,7 +82,7 @@
                 background-color: var(--portfolio-background-color, #e7e9f7);
                 background-repeat: no-repeat;
                 background-size: 140% 140%;
-                animation: intro-backdrop-parallax 3.8s ease-in-out both;
+                transform: translateZ(-150px) scale(1.12);
             }
 
             /* Minimal, elegant preloader. */
@@ -162,12 +161,6 @@
             @keyframes intro-content-settle {
                 from { opacity: 0; transform: translate3d(0, 18px, 0); }
                 to { opacity: 1; transform: none; }
-            }
-
-            @keyframes intro-backdrop-parallax {
-                0%   { transform: translateZ(-150px) scale(1.12) translate3d(0, 0, 0); }
-                50%  { transform: translateZ(-150px) scale(1.12) translate3d(5%, -2%, 0); }
-                100% { transform: translateZ(-150px) scale(1.12) translate3d(0, 0, 0); }
             }
 
             /* Gentler perspective on narrow screens. */
@@ -686,6 +679,19 @@
                 const stage = document.getElementById('page-stage');
                 if (!stage) { if (preloader) preloader.remove(); return; }
 
+                let cancelled = false;
+                let cleanup = () => {};
+                const cancel = () => {
+                    cancelled = true;
+                    cleanup();
+                    if (preloader) preloader.remove();
+                };
+                document.addEventListener('pointerdown', cancel);
+                window.addEventListener('keydown', cancel);
+
+                const start = () => {
+                    if (cancelled) return;
+
                 const centerOf = (selector) => {
                     const el = document.querySelector(selector);
                     if (!el) return null;
@@ -697,7 +703,7 @@
                 const job = centerOf('.hero .my_job h1');
                 const portrait = centerOf('.hero .image-frame img');
                 if (!greeting || !name || !job || !portrait) {
-                    if (preloader) preloader.remove();
+                    cancel();
                     return;
                 }
 
@@ -782,7 +788,7 @@
                 marker.style.cssText = 'position:absolute;width:0;height:0;pointer-events:none;';
                 stage.appendChild(marker);
                 let corrX = 0, corrY = 0;
-                const N = 48;
+                const N = 24;
                 const frames = [];
                 for (let k = 0; k <= N; k++) {
                     const t = k / N;
@@ -816,7 +822,7 @@
                     const pct = (t * 100).toFixed(2);
                     let css = `  ${pct}% { transform: translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, ${tz.toFixed(2)}px) rotateX(${rx.toFixed(3)}deg) rotateY(${ry.toFixed(3)}deg);`;
                     if (k === 0) css += ' opacity: 0;';
-                    if (k === 4) css += ' opacity: 1;';
+                    if (k === 2) css += ' opacity: 1;';
                     frames.push(css + ' }');
                 }
                 marker.remove();
@@ -835,21 +841,31 @@
                 const finish = () => {
                     if (done) return;
                     done = true;
+                    cancelled = true;
                     document.body.classList.remove('intro-playing');
                     document.body.style.perspectiveOrigin = '';
                     stage.style.transformOrigin = '';
                     style.remove();
                     if (preloader) preloader.remove();
                     stage.removeEventListener('animationend', onEnd);
-                    document.removeEventListener('pointerdown', finish);
-                    window.removeEventListener('keydown', finish);
+                    document.removeEventListener('pointerdown', cancel);
+                    window.removeEventListener('keydown', cancel);
                 };
                 const onEnd = (e) => { if (e.target === stage) finish(); };
+                cleanup = finish;
 
                 stage.addEventListener('animationend', onEnd);
                 window.setTimeout(finish, 4100);
-                document.addEventListener('pointerdown', finish);
-                window.addEventListener('keydown', finish);
+                };
+
+                // Decode the portrait and settle fonts before promoting the 3D layer,
+                // so warm-cache refreshes are as smooth as the first load (max 700ms).
+                const portraitImg = document.querySelector('.hero .image-frame img');
+                const ready = Promise.all([
+                    portraitImg && portraitImg.decode ? portraitImg.decode().catch(() => {}) : Promise.resolve(),
+                    document.fonts ? document.fonts.ready.catch(() => {}) : Promise.resolve()
+                ]);
+                Promise.race([ready, new Promise(r => window.setTimeout(r, 700))]).then(start);
             })();
         </script>
         </body>
