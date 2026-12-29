@@ -148,7 +148,7 @@ html.cinematic-loading .cinematic-active .hero .my_job h1 { opacity: 1; }
     right: 0;
     background: linear-gradient(90deg, #548ddc, #987edc, #e69cbb);
     transform-origin: left;
-    animation: identity-underline .4s .1s ease-out both;
+    animation: identity-underline 1s .1s ease-out both;
 }
 html.cinematic-loading .intro-preloader__line { display: none; }
 @keyframes identity-underline {
