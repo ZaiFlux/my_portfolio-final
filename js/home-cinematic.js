@@ -24,12 +24,12 @@
         if (!heading || reduced.matches || document.hidden) return;
         stopShine();
         heading.style.setProperty('--shine-angle', (100 + Math.random() * 10).toFixed(1) + 'deg');
-        heading.style.setProperty('--shine-duration', '4s');
+        heading.style.setProperty('--shine-duration', '4.6s');
         heading.style.setProperty('--shine-ease', 'cubic-bezier(.38, 0, .24, 1)');
         heading.style.setProperty('--shine-peak', (0.68 + Math.random() * 0.16).toFixed(2));
         void heading.offsetWidth;
         heading.classList.add('is-shining');
-        shineEndTimer = setTimeout(() => heading.classList.remove('is-shining'), 4200);
+        shineEndTimer = setTimeout(() => heading.classList.remove('is-shining'), 4800);
         shineTimer = setTimeout(shine, 5000);
     }
 

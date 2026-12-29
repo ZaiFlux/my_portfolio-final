@@ -137,17 +137,20 @@
             @keyframes job-shine-sweep {
                 0%   { background-position: 115% 50%; opacity: 0; }
                 14%  { opacity: var(--shine-peak); }
-                65%  { opacity: var(--shine-peak); }
-                95%  { opacity: 0; }
+                38%  { opacity: var(--shine-peak); }
+                58%  { opacity: calc(var(--shine-peak) * .78); }
+                78%  { opacity: calc(var(--shine-peak) * .42); }
+                92%  { opacity: calc(var(--shine-peak) * .14); }
                 100% { background-position: -15% 50%; opacity: 0; }
             }
 
             @keyframes job-shine-trail {
                 0%   { background-position: 115% 50%; opacity: 0; }
                 12%  { opacity: .9; }
-                65%  { opacity: .9; }
-                82%  { opacity: .65; }
-                94%  { opacity: .28; }
+                35%  { opacity: .9; }
+                55%  { opacity: .72; }
+                75%  { opacity: .42; }
+                90%  { opacity: .16; }
                 100% { background-position: -15% 50%; opacity: 0; }
             }
             /* Cursor-following soft reflection (fine pointer devices only). */
