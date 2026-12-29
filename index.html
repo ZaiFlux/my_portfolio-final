@@ -173,7 +173,7 @@
             .hero .my_job h1 {
                 position: relative;
                 --shine-angle: 105deg;
-                --shine-duration: 1.7s;
+                --shine-duration: 2.8s;
                 --shine-ease: cubic-bezier(.42, 0, .2, 1);
                 --shine-peak: .9;
                 --shine-secondary: 0;
@@ -996,9 +996,9 @@
                 const cursorLayer = heading.querySelector('.shine-cursor');
                 const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
                 const eases = [
-                    'cubic-bezier(.42, 0, .2, 1)',
+                    'cubic-bezier(.38, 0, .28, 1)',
                     'cubic-bezier(.35, 0, .25, 1)',
-                    'cubic-bezier(.45, .05, .25, 1)'
+                    'cubic-bezier(.42, .04, .3, 1)'
                 ];
                 let timer = null, shineTimer = null, started = false;
 
@@ -1007,14 +1007,14 @@
                     heading.classList.remove('is-shining');
                     void heading.offsetWidth; // cleanly restart the CSS beam
                     heading.style.setProperty('--shine-angle', (96 + Math.random() * 18).toFixed(1) + 'deg');
-                    heading.style.setProperty('--shine-duration', (1.55 + Math.random() * 0.45).toFixed(2) + 's');
+                    heading.style.setProperty('--shine-duration', (2.5 + Math.random() * 0.7).toFixed(2) + 's');
                     heading.style.setProperty('--shine-ease', eases[Math.floor(Math.random() * eases.length)]);
                     heading.style.setProperty('--shine-peak', (0.76 + Math.random() * 0.22).toFixed(2));
                     heading.style.setProperty('--shine-secondary',
                         Math.random() < 0.38 ? (0.28 + Math.random() * 0.25).toFixed(2) : '0');
                     heading.classList.add('is-shining');
                     clearTimeout(shineTimer);
-                    shineTimer = setTimeout(() => heading.classList.remove('is-shining'), 2700);
+                    shineTimer = setTimeout(() => heading.classList.remove('is-shining'), 4300);
                 };
 
                 const schedule = (delay) => {
