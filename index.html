@@ -4,6 +4,19 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Rodhel Condicion</title>
+        <script>
+            // Only animate the homepage. Keep direct links and reduced motion immediate.
+            if ((!location.hash || location.hash === '#home') &&
+                !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.documentElement.classList.add('cinematic-loading');
+                setTimeout(() => {
+                    if (document.documentElement.classList.contains('cinematic-loading')) {
+                        document.dispatchEvent(new Event('cinematic:skip'));
+                        document.documentElement.classList.remove('cinematic-loading');
+                    }
+                }, 18000);
+            }
+        </script>
         <!-- Open Graph / LinkedIn link preview -->
         <meta property="og:type" content="website">
         <meta property="og:title" content="Cloud Portfolio Website">
@@ -17,7 +30,11 @@
         <!-- Font Awesome -->
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&display=swap">
         <link rel="stylesheet" href="css/portfolio.css">
+        <link rel="stylesheet" href="css/home-cinematic.css">
         <style>
             /* ==========================================
                HIDE SCROLLBAR BUT KEEP SCROLLING
@@ -39,131 +56,6 @@
             }
 
             /* ==========================================
-               CINEMATIC 3D INTRO (every page load)
-               A minimal preload fades into a full-page 3D
-               camera orbit: the entire site tilts inward in
-               perspective toward the portrait, with the
-               backdrop drifting at a different depth, then
-               settles gently back to its flat resting state.
-               ========================================== */
-            body.intro-playing,
-            body.intro-calibrating {
-                overflow: hidden;
-                perspective: 1500px;
-            }
-
-            body.intro-playing .page-stage,
-            body.intro-calibrating .page-stage {
-                position: relative;
-                z-index: 1;
-                transform-origin: 50% 50vh 0;
-                transform-style: preserve-3d;
-                animation: intro-page-orbit-calibrated 3.8s linear both;
-            }
-
-            body.intro-playing .page-stage > section,
-            body.intro-calibrating .page-stage > section {
-                position: relative;
-                z-index: 1;
-            }
-
-            /* Background plane recedes in Z so it parallaxes as the page tilts. */
-            .page-backdrop {
-                display: none;
-            }
-
-            body.intro-playing .page-backdrop {
-                display: block;
-                position: fixed;
-                inset: -60%;
-                z-index: 0;
-                pointer-events: none;
-                background: var(--portfolio-background, #e7e9f7);
-                background-color: var(--portfolio-background-color, #e7e9f7);
-                background-repeat: no-repeat;
-                background-size: 140% 140%;
-                transform: translateZ(-150px) scale(1.12);
-            }
-
-            /* Minimal, elegant preloader. */
-            .intro-preloader {
-                position: fixed;
-                inset: 0;
-                z-index: 2147483645;
-                display: flex;
-                flex-direction: column;
-                align-items: center;
-                justify-content: center;
-                gap: 22px;
-                pointer-events: none;
-                background: var(--portfolio-background, #e7e9f7);
-                background-color: var(--portfolio-background-color, #e7e9f7);
-                background-repeat: no-repeat;
-                background-size: 140% 140%;
-                animation: intro-preloader-out .75s cubic-bezier(.4, 0, .2, 1) .6s forwards;
-            }
-
-            .intro-preloader__mark {
-                font-family: Arial, Helvetica, sans-serif;
-                font-size: clamp(.85rem, 1.25vw, 1.15rem);
-                font-weight: 600;
-                letter-spacing: .28em;
-                text-transform: uppercase;
-                color: #111827;
-                opacity: 0;
-                transform: translateY(10px) scale(.985);
-                animation: intro-mark-in .55s cubic-bezier(.16, 1, .3, 1) .08s forwards;
-            }
-
-            .intro-preloader__line {
-                width: clamp(90px, 10vw, 140px);
-                height: 1px;
-                background: linear-gradient(90deg, transparent, #2563eb, transparent);
-                opacity: .75;
-                transform: scaleX(0);
-                animation: intro-line-load .7s cubic-bezier(.45, 0, .2, 1) .15s forwards;
-            }
-
-            /* Staggered copy reveal as the preloader dissolves. */
-            body.intro-playing .hero .greeting,
-            body.intro-playing .hero .name h1,
-            body.intro-playing .hero .my_job h1 {
-                opacity: 0;
-                animation: intro-copy-reveal .7s cubic-bezier(.16, 1, .3, 1) forwards;
-            }
-
-            body.intro-playing .hero .greeting { animation-delay: .55s; }
-            body.intro-playing .hero .name h1 { animation-delay: 1.25s; }
-            body.intro-playing .hero .my_job h1 { animation-delay: 1.8s; }
-
-            body.intro-playing .hero .tagline,
-            body.intro-playing .hero .cloud-terminal {
-                animation: intro-content-settle .85s cubic-bezier(.16, 1, .3, 1) 2.7s both;
-            }
-
-            @keyframes intro-mark-in {
-                to { opacity: 1; transform: none; }
-            }
-
-            @keyframes intro-line-load {
-                to { transform: scaleX(1); }
-            }
-
-            @keyframes intro-preloader-out {
-                to { opacity: 0; visibility: hidden; }
-            }
-
-            @keyframes intro-copy-reveal {
-                from { opacity: 0; transform: translate3d(0, 14px, 0); }
-                to { opacity: 1; transform: none; }
-            }
-
-            @keyframes intro-content-settle {
-                from { opacity: 0; transform: translate3d(0, 18px, 0); }
-                to { opacity: 1; transform: none; }
-            }
-
-            /* ==========================================
                PREMIUM TEXT SHINE - "Aspiring Cloud Engineer"
                Two text-clipped pseudo-layers carry the light
                beam; a third span follows the cursor. The
@@ -171,6 +63,9 @@
                exactly as defined in css/portfolio.css.
                ========================================== */
             .hero .my_job h1 {
+                font-family: 'Space Grotesk', sans-serif;
+                font-weight: 700;
+                letter-spacing: -0.04em;
                 position: relative;
                 --shine-angle: 105deg;
                 --shine-duration: 2.8s;
@@ -213,20 +108,22 @@
                 filter: drop-shadow(0 0 7px rgba(165, 207, 249, .48));
             }
 
-            /* Occasional softer secondary reflection. */
+            /* A soft trail stays on the letters behind the moving beam. */
             .hero .my_job h1::before {
                 background-image: linear-gradient(
-                    calc(var(--shine-angle) + 8deg),
-                    transparent 32%,
-                    rgba(240, 217, 247, .26) 44%,
-                    rgba(255, 255, 255, .58) 50%,
-                    rgba(165, 207, 249, .22) 56%,
-                    transparent 68%
+                    var(--shine-angle),
+                    transparent 0%,
+                    rgba(165, 207, 249, .05) 8%,
+                    rgba(165, 207, 249, .15) 17%,
+                    rgba(165, 207, 249, .32) 27%,
+                    rgba(240, 217, 247, .52) 38%,
+                    rgba(255, 255, 255, .42) 46%,
+                    transparent 51%
                 );
-                background-size: 280% 100%;
+                background-size: 250% 100%;
                 background-position: 115% 50%;
                 background-repeat: no-repeat;
-                filter: drop-shadow(0 0 9px rgba(240, 217, 247, .34));
+                filter: drop-shadow(0 0 5px rgba(165, 207, 249, .38));
             }
 
             .hero .my_job h1.is-shining::after {
@@ -234,26 +131,25 @@
             }
 
             .hero .my_job h1.is-shining::before {
-                animation: job-shine-secondary calc(var(--shine-duration) * 1.15)
-                    cubic-bezier(.35, 0, .25, 1) .18s both;
+                animation: job-shine-trail var(--shine-duration) var(--shine-ease) both;
             }
 
-            /* Light enters softly from the left, brightens, and fades to the right. */
             @keyframes job-shine-sweep {
                 0%   { background-position: 115% 50%; opacity: 0; }
                 14%  { opacity: var(--shine-peak); }
-                56%  { opacity: var(--shine-peak); }
-                88%  { opacity: 0; }
+                65%  { opacity: var(--shine-peak); }
+                95%  { opacity: 0; }
                 100% { background-position: -15% 50%; opacity: 0; }
             }
 
-            @keyframes job-shine-secondary {
+            @keyframes job-shine-trail {
                 0%   { background-position: 115% 50%; opacity: 0; }
-                25%  { opacity: var(--shine-secondary); }
-                68%  { opacity: var(--shine-secondary); }
+                12%  { opacity: .9; }
+                65%  { opacity: .9; }
+                82%  { opacity: .65; }
+                94%  { opacity: .28; }
                 100% { background-position: -15% 50%; opacity: 0; }
             }
-
             /* Cursor-following soft reflection (fine pointer devices only). */
             .hero .my_job h1 .shine-cursor {
                 background-image: radial-gradient(
@@ -314,11 +210,11 @@
     <body>
         <div class="custom-cursor" aria-hidden="true"></div>
         <div class="intro-preloader" aria-hidden="true">
-            <div class="intro-preloader__mark">Rodhel Condicion</div>
+            <div class="intro-preloader__mark"><span class="intro-preloader__greeting">Hello, I'm</span><span class="intro-preloader__name">Rodhel N. Condicion</span></div>
             <div class="intro-preloader__line"></div>
         </div>
+        <div class="page-backdrop" aria-hidden="true"></div>
         <div class="page-stage" id="page-stage">
-            <div class="page-backdrop" aria-hidden="true"></div>
         <!-- ==========================================
         HOME / HERO
         =========================================== -->
@@ -783,334 +679,6 @@
         <script src="js/project-orbit.js" defer></script>
         <script src="js/portfolio.js">
         </script>
-        <script>
-            // Cinematic 3D intro - plays on every page load/refresh, skippable on click/key.
-            // Keyframes are calibrated to the actual element positions so the 3D
-            // camera lands dead-center on each focus point at any viewport/zoom.
-            (() => {
-                const preloader = document.querySelector('.intro-preloader');
-                if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-                    if (preloader) preloader.remove();
-                    return;
-                }
-
-                const stage = document.getElementById('page-stage');
-                if (!stage) { if (preloader) preloader.remove(); return; }
-
-                let cancelled = false;
-                let cleanup = () => {};
-                const cancel = () => {
-                    cancelled = true;
-                    cleanup();
-                    if (preloader) preloader.remove();
-                };
-                document.addEventListener('pointerdown', cancel);
-                window.addEventListener('keydown', cancel);
-
-                const start = () => {
-                    if (cancelled) return;
-
-                const centerOf = (selector) => {
-                    const el = document.querySelector(selector);
-                    if (!el) return null;
-                    const r = el.getBoundingClientRect();
-                    return { el, x: r.left + r.width / 2, y: r.top + r.height / 2 };
-                };
-                const greeting = centerOf('.hero .greeting');
-                const name = centerOf('.hero .name h1');
-                const job = centerOf('.hero .my_job h1');
-                const portrait = centerOf('.hero .image-frame img');
-                if (!greeting || !name || !job || !portrait) {
-                    cancel();
-                    return;
-                }
-
-                const ox = window.innerWidth / 2;
-                const oy = window.innerHeight / 2;
-                const rootZoom = parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
-                const rad = Math.PI / 180;
-                document.body.style.perspectiveOrigin = `${ox}px ${oy}px`;
-                stage.style.transformOrigin = `${ox}px ${oy}px 0px`;
-                document.body.classList.add('intro-calibrating');
-
-                // One continuous camera path: monotone cubic Hermite interpolation
-                // through waypoints (no overshoot) plus a sine ease-in-out speed
-                // profile. Dense linear keyframes keep velocity perfectly smooth.
-                const rest = { x: ox, y: oy };
-                const mobile = window.innerWidth <= 768;
-                const waypoints = mobile
-                    ? [
-                        { u: 0.00, p: greeting, rx: 2, ry: 3,  tz: 200 },
-                        { u: 0.14, p: greeting, rx: 3, ry: 4,  tz: 240 },
-                        { u: 0.34, p: name,     rx: 5, ry: 5,  tz: 220 },
-                        { u: 0.52, p: job,      rx: 6, ry: 3,  tz: 190 },
-                        { u: 0.74, p: portrait, rx: 8, ry: -6, tz: 150 },
-                        { u: 0.85, p: portrait, rx: 6, ry: -4, tz: 120 },
-                        { u: 1.00, p: rest,     rx: 0, ry: 0,  tz: 0 }
-                      ]
-                    : [
-                        { u: 0.00, p: greeting, rx: 2,  ry: 5,   tz: 300 },
-                        { u: 0.14, p: greeting, rx: 4,  ry: 7,   tz: 360 },
-                        { u: 0.34, p: name,     rx: 7,  ry: 9,   tz: 340 },
-                        { u: 0.52, p: job,      rx: 9,  ry: 5,   tz: 300 },
-                        { u: 0.74, p: portrait, rx: 13, ry: -10, tz: 240 },
-                        { u: 0.85, p: portrait, rx: 10, ry: -6,  tz: 200 },
-                        { u: 1.00, p: rest,     rx: 0,  ry: 0,   tz: 0 }
-                      ];
-
-                const channel = (key) => waypoints.map(w => ({
-                    u: w.u,
-                    y: key === 'x' ? w.p.x : key === 'y' ? w.p.y : w[key]
-                }));
-                const makeSpline = (pts) => {
-                    const n = pts.length;
-                    const h = [], d = [], m = new Array(n);
-                    for (let i = 0; i < n - 1; i++) {
-                        h.push(pts[i + 1].u - pts[i].u);
-                        d.push((pts[i + 1].y - pts[i].y) / h[i]);
-                    }
-                    m[0] = d[0];
-                    m[n - 1] = d[n - 2];
-                    for (let i = 1; i < n - 1; i++) {
-                        if (d[i - 1] * d[i] <= 0) { m[i] = 0; continue; }
-                        const w1 = 2 * h[i] + h[i - 1];
-                        const w2 = h[i] + 2 * h[i - 1];
-                        m[i] = (w1 + w2) / (w1 / d[i - 1] + w2 / d[i]);
-                        const lim = 3 * Math.min(Math.abs(d[i - 1]), Math.abs(d[i]));
-                        if (Math.abs(m[i]) > lim) m[i] = Math.sign(d[i]) * lim;
-                    }
-                    return { pts, h, m };
-                };
-                const sample = (sp, u) => {
-                    const { pts, h, m } = sp;
-                    let i = 0;
-                    while (i < pts.length - 2 && u > pts[i + 1].u) i++;
-                    const s = Math.min(1, Math.max(0, (u - pts[i].u) / h[i]));
-                    const s2 = s * s, s3 = s2 * s;
-                    return (2 * s3 - 3 * s2 + 1) * pts[i].y +
-                           (s3 - 2 * s2 + s) * h[i] * m[i] +
-                           (-2 * s3 + 3 * s2) * pts[i + 1].y +
-                           (s3 - s2) * h[i] * m[i + 1];
-                };
-                const sp = {
-                    x: makeSpline(channel('x')),
-                    y: makeSpline(channel('y')),
-                    rx: makeSpline(channel('rx')),
-                    ry: makeSpline(channel('ry')),
-                    tz: makeSpline(channel('tz'))
-                };
-
-                // Zero-size marker at the exact camera focus point lets us verify
-                // the projected position at every sample, regardless of root zoom.
-                const marker = document.createElement('div');
-                marker.style.cssText = 'position:absolute;width:0;height:0;pointer-events:none;';
-                stage.appendChild(marker);
-                let corrX = 0, corrY = 0;
-                const N = 24;
-                const frames = [];
-                for (let k = 0; k <= N; k++) {
-                    const t = k / N;
-                    const u = 0.5 - 0.5 * Math.cos(Math.PI * t);
-                    const fx = sample(sp.x, u);
-                    const fy = sample(sp.y, u);
-                    const rx = sample(sp.rx, u);
-                    const ry = sample(sp.ry, u);
-                    const tz = sample(sp.tz, u);
-                    const a = rx * rad, b = ry * rad;
-                    const dx = fx - ox, dy = fy - oy;
-                    const analyticX = -(dx * Math.cos(b));
-                    const analyticY = -(dy * Math.cos(a) + dx * Math.sin(b) * Math.sin(a));
-                    let tx = analyticX + corrX;
-                    let ty = analyticY + corrY;
-                    marker.style.left = `${(fx / rootZoom).toFixed(2)}px`;
-                    marker.style.top = `${(fy / rootZoom).toFixed(2)}px`;
-                    for (let i = 0; i < 2; i++) {
-                        stage.style.transform =
-                            `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, ${tz.toFixed(2)}px) ` +
-                            `rotateX(${rx.toFixed(3)}deg) rotateY(${ry.toFixed(3)}deg)`;
-                        void stage.offsetWidth;
-                        const r = marker.getBoundingClientRect();
-                        const ex = r.left - ox, ey = r.top - oy;
-                        if (Math.abs(ex) < 0.5 && Math.abs(ey) < 0.5) break;
-                        tx -= ex;
-                        ty -= ey;
-                    }
-                    corrX = tx - analyticX;
-                    corrY = ty - analyticY;
-                    const pct = (t * 100).toFixed(2);
-                    let css = `  ${pct}% { transform: translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, ${tz.toFixed(2)}px) rotateX(${rx.toFixed(3)}deg) rotateY(${ry.toFixed(3)}deg);`;
-                    if (k === 0) css += ' opacity: 0;';
-                    if (k === 2) css += ' opacity: 1;';
-                    frames.push(css + ' }');
-                }
-                marker.remove();
-                stage.style.transform = '';
-                document.body.classList.remove('intro-calibrating');
-
-                const keyframes = frames.join('\n');
-
-                const style = document.createElement('style');
-                style.id = 'intro-calibrated-keyframes';
-                style.textContent = `@keyframes intro-page-orbit-calibrated {\n${keyframes}\n}`;
-                document.head.appendChild(style);
-                document.body.classList.add('intro-playing');
-
-                let done = false;
-                const finish = () => {
-                    if (done) return;
-                    done = true;
-                    cancelled = true;
-                    document.body.classList.remove('intro-playing');
-                    document.body.style.perspectiveOrigin = '';
-                    stage.style.transformOrigin = '';
-                    style.remove();
-                    if (preloader) preloader.remove();
-                    stage.removeEventListener('animationend', onEnd);
-                    document.removeEventListener('pointerdown', cancel);
-                    window.removeEventListener('keydown', cancel);
-                };
-                const onEnd = (e) => { if (e.target === stage) finish(); };
-                cleanup = finish;
-
-                stage.addEventListener('animationend', onEnd);
-                window.setTimeout(finish, 4100);
-                };
-
-                // Decode the portrait and settle fonts before promoting the 3D layer,
-                // so warm-cache refreshes are as smooth as the first load (max 700ms).
-                const portraitImg = document.querySelector('.hero .image-frame img');
-                const ready = Promise.all([
-                    portraitImg && portraitImg.decode ? portraitImg.decode().catch(() => {}) : Promise.resolve(),
-                    document.fonts ? document.fonts.ready.catch(() => {}) : Promise.resolve()
-                ]);
-                Promise.race([ready, new Promise(r => window.setTimeout(r, 700))]).then(start);
-            })();
-        </script>
-
-        <script>
-            // Premium recurring text shine + cursor reflection for "Aspiring Cloud Engineer".
-            (() => {
-                if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-                const heading = document.querySelector('.hero .my_job h1');
-                if (!heading) return;
-                const cursorLayer = heading.querySelector('.shine-cursor');
-                const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
-                const eases = [
-                    'cubic-bezier(.38, 0, .28, 1)',
-                    'cubic-bezier(.35, 0, .25, 1)',
-                    'cubic-bezier(.42, .04, .3, 1)'
-                ];
-                const GAP = 250; // brief calm breath between sweeps
-                const LEAD = 1000; // start the first shine 1s before preload ends
-                let timer = null, shineTimer = null, leadTimer = null, started = false, introSeen = false;
-
-                const shine = () => {
-                    if (document.hidden) return;
-                    started = true;
-                    heading.classList.remove('is-shining');
-                    void heading.offsetWidth; // cleanly restart the CSS beam
-                    const ms = Math.round((2.5 + Math.random() * 0.7) * 1000);
-                    heading.style.setProperty('--shine-angle', (96 + Math.random() * 18).toFixed(1) + 'deg');
-                    heading.style.setProperty('--shine-duration', (ms / 1000).toFixed(2) + 's');
-                    heading.style.setProperty('--shine-ease', eases[Math.floor(Math.random() * eases.length)]);
-                    heading.style.setProperty('--shine-peak', (0.76 + Math.random() * 0.22).toFixed(2));
-                    heading.style.setProperty('--shine-secondary',
-                        Math.random() < 0.38 ? (0.28 + Math.random() * 0.25).toFixed(2) : '0');
-                    heading.classList.add('is-shining');
-                    clearTimeout(shineTimer);
-                    shineTimer = setTimeout(() => heading.classList.remove('is-shining'), ms + 600);
-                    clearTimeout(timer);
-                    timer = setTimeout(shine, ms + GAP);
-                };
-
-                const begin = () => {
-                    clearTimeout(leadTimer);
-                    if (started) return;
-                    // Shine immediately, then repeat shortly after each sweep ends.
-                    shine();
-                };
-
-                // Schedule the first shine 1.5s before the intro/preloader ends;
-                // if the intro is skipped early, start as soon as the preloader is gone.
-                const preloader = document.querySelector('.intro-preloader');
-                const stage = document.getElementById('page-stage');
-                if (!preloader || !document.body.contains(preloader)) {
-                    begin();
-                } else {
-                    const obs = new MutationObserver(() => {
-                        if (!introSeen && document.body.classList.contains('intro-playing')) {
-                            introSeen = true;
-                            const dur = (stage && parseFloat(getComputedStyle(stage).animationDuration) * 1000) || 3800;
-                            leadTimer = setTimeout(begin, Math.max(0, dur - LEAD));
-                        }
-                        if (!document.body.contains(preloader)) { obs.disconnect(); begin(); }
-                    });
-                    obs.observe(document.body, { childList: true, attributes: true, attributeFilter: ['class'] });
-                }
-
-                document.addEventListener('visibilitychange', () => {
-                    if (document.hidden) {
-                        clearTimeout(timer);
-                        clearTimeout(shineTimer);
-                        heading.classList.remove('is-shining');
-                    } else if (started || !document.querySelector('.intro-preloader')) {
-                        begin();
-                    }
-                });
-
-                // Smooth cursor reflection with slight delay (mouse/pen only).
-                if (cursorLayer && finePointer.matches) {
-                    let targetX = -400, targetY = -400, curX = -400, curY = -400;
-                    let active = false, raf = null;
-                    const rootZoom = () => parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
-
-                    const render = () => {
-                        curX += (targetX - curX) * 0.14;
-                        curY += (targetY - curY) * 0.14;
-                        cursorLayer.style.backgroundPosition = `${curX.toFixed(1)}px ${curY.toFixed(1)}px`;
-                        const dx = (curX + 130 - heading.offsetWidth / 2) * 0.0035;
-                        const dy = (curY + 130 - heading.offsetHeight / 2) * 0.0035;
-                        cursorLayer.style.transform =
-                            `translate3d(${Math.max(-1.5, Math.min(1.5, dx)).toFixed(2)}px, ` +
-                            `${Math.max(-1.5, Math.min(1.5, dy)).toFixed(2)}px, 0)`;
-                        raf = (active || Math.abs(targetX - curX) + Math.abs(targetY - curY) > 1)
-                            ? requestAnimationFrame(render) : null;
-                    };
-                    const animate = () => { if (!raf) raf = requestAnimationFrame(render); };
-
-                    document.addEventListener('pointermove', (e) => {
-                        if (e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
-                        const r = heading.getBoundingClientRect();
-                        const pad = 90;
-                        const near = e.clientX >= r.left - pad && e.clientX <= r.right + pad &&
-                                     e.clientY >= r.top - pad && e.clientY <= r.bottom + pad;
-                        if (!near) {
-                            if (active) { active = false; cursorLayer.classList.remove('is-active'); animate(); }
-                            return;
-                        }
-                        const z = rootZoom();
-                        targetX = (e.clientX - r.left) / z - 130;
-                        targetY = (e.clientY - r.top) / z - 130;
-                        const dist = Math.hypot(
-                            Math.max(0, r.left - e.clientX, e.clientX - r.right),
-                            Math.max(0, r.top - e.clientY, e.clientY - r.bottom)
-                        );
-                        cursorLayer.style.setProperty('--cursor-opacity',
-                            Math.max(0.15, 0.85 * (1 - dist / (pad + 20))).toFixed(2));
-                        if (!active) {
-                            active = true;
-                            curX = targetX; curY = targetY;
-                            cursorLayer.classList.add('is-active');
-                        }
-                        animate();
-                    }, { passive: true });
-
-                    document.addEventListener('pointerleave', () => {
-                        active = false;
-                        cursorLayer.classList.remove('is-active');
-                    });
-                }
-            })();
-        </script>
+        <script src="js/home-cinematic.js" defer></script>
         </body>
                             </html>

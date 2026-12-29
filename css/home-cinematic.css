@@ -1,0 +1,162 @@
+/* Cinematic entrance. The normal portfolio layout is unchanged after landing. */
+.intro-preloader, .page-backdrop { display: none; }
+
+html.cinematic-loading,
+html.cinematic-loading body { overflow: hidden; }
+
+html.cinematic-loading .intro-preloader {
+    position: fixed;
+    inset: 0;
+    z-index: 2147483645;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    pointer-events: none;
+    background: var(--portfolio-background, #e7e9f7);
+    background-color: var(--portfolio-background-color, #e7e9f7);
+    background-size: 140% 140%;
+    will-change: opacity;
+}
+
+.intro-preloader__mark {
+    font: 600 clamp(.85rem, 1.25vw, 1.15rem) Arial, Helvetica, sans-serif;
+    letter-spacing: .28em;
+    text-transform: uppercase;
+    color: #111827;
+    animation: cinematic-mark-in .65s ease-out both;
+}
+
+.intro-preloader__line {
+    width: clamp(90px, 10vw, 140px);
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #5689d8, transparent);
+    transform-origin: center;
+    animation: cinematic-line-in .8s ease-out both;
+}
+
+@keyframes cinematic-mark-in {
+    from { opacity: 0; transform: translate3d(0, 8px, 0); }
+    to { opacity: 1; transform: none; }
+}
+@keyframes cinematic-line-in {
+    from { opacity: 0; transform: scaleX(.15); }
+    to { opacity: .8; transform: scaleX(1); }
+}
+
+html.cinematic-loading #page-stage > section:not(.hero) { display: none; }
+html.cinematic-loading .hero > :not(.my_job) { opacity: 0; }
+html.cinematic-loading .hero .my_job h1 { opacity: 0; }
+
+body.cinematic-active {
+    perspective: 1500px;
+    perspective-origin: 50% 50%;
+    overflow: hidden;
+}
+
+.cinematic-active .page-backdrop {
+    display: block;
+    position: fixed;
+    inset: -12%;
+    z-index: 0;
+    pointer-events: none;
+    background: var(--portfolio-background, #e7e9f7);
+    background-color: var(--portfolio-background-color, #e7e9f7);
+    background-size: 140% 140%;
+    will-change: transform;
+}
+
+.cinematic-active #page-stage {
+    position: relative;
+    z-index: 1;
+    transform-style: preserve-3d;
+    will-change: transform;
+}
+
+html.cinematic-loading .cinematic-active .hero > :not(.my_job) {
+    opacity: var(--hero-reveal, 0);
+    pointer-events: none;
+}
+
+html.cinematic-loading .cinematic-active .hero .my_job h1 { opacity: 1; }
+
+.cinematic-letter {
+    display: inline-block;
+    opacity: 0;
+    transform: translate3d(0, 3px, 0);
+    transform-origin: center;
+}
+
+.cinematic-word {
+    display: inline-block;
+    white-space: nowrap;
+}
+
+/* A narrow, soft reflection follows the camera along the letters. */
+.cinematic-beam {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: .8em;
+    height: 1.35em;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(ellipse, rgba(255, 255, 255, .9),
+        rgba(165, 207, 249, .5) 32%, rgba(240, 217, 247, .18) 58%, transparent 76%);
+    filter: blur(5px);
+    mix-blend-mode: screen;
+    will-change: transform, opacity;
+}
+
+@media (max-width: 768px) {
+    body.cinematic-active { perspective: 1100px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html.cinematic-loading, html.cinematic-loading body { overflow: auto; }
+    .intro-preloader, .page-backdrop { display: none !important; }
+}
+
+/* Opening identity card */
+.intro-preloader__mark {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .45rem;
+    text-transform: none;
+    letter-spacing: normal;
+}
+.intro-preloader__greeting {
+    font-size: clamp(.95rem, 1.5vw, 1.25rem);
+    font-weight: 400;
+    color: #46566a;
+}
+.intro-preloader__name {
+    position: relative;
+    font-size: clamp(1.6rem, 3.5vw, 3rem);
+    font-weight: 600;
+    color: #111827;
+    padding-bottom: .22em;
+}
+.intro-preloader__name::after {
+    content: "";
+    position: absolute;
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(90deg, #548ddc, #987edc, #e69cbb);
+    transform-origin: left;
+    animation: identity-underline .4s .1s ease-out both;
+}
+html.cinematic-loading .intro-preloader__line { display: none; }
+@keyframes identity-underline {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+}
+
+html.cinematic-loading .cinematic-active .hero > .image-frame {
+    opacity: var(--portrait-reveal, 0);
+}
+
