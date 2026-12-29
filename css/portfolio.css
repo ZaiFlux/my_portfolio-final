@@ -51,17 +51,29 @@ body {
     --vh-unit: 1vh;
 }
 
-/* Render at the 80% scale the site was designed for when viewed at 100% browser zoom. */
+/* Preserve the design's 150%-display-scale feel at 100% browser zoom.
+   Windows display scaling changes devicePixelRatio, so match the root zoom to it:
+   100% scale -> 1.2, 125% (recommended) -> 0.96, 150% -> 0.8, 175%+ -> 0.6857.
+   vw/vh are unaffected by root zoom in Chromium, so divide them by the zoom. */
 @supports (zoom: 0.8) {
     @media (min-width: 1025px) {
-        html {
-            zoom: 0.8;
-        }
         :root {
-            /* 80% browser zoom gives a layout viewport 1.25x larger than the screen. */
-            --vw-unit: 1.25vw;
-            --vh-unit: 1.25vh;
+            --target-zoom: 1.2;
+            --vw-unit: calc(1vw / var(--target-zoom));
+            --vh-unit: calc(1vh / var(--target-zoom));
         }
+        html {
+            zoom: var(--target-zoom);
+        }
+    }
+    @media (min-width: 1025px) and (min-resolution: 1.2dppx) and (max-resolution: 1.35dppx) {
+        :root { --target-zoom: 0.96; }
+    }
+    @media (min-width: 1025px) and (min-resolution: 1.45dppx) and (max-resolution: 1.6dppx) {
+        :root { --target-zoom: 0.8; }
+    }
+    @media (min-width: 1025px) and (min-resolution: 1.7dppx) {
+        :root { --target-zoom: 0.6857; }
     }
 }
 
