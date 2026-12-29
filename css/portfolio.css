@@ -51,18 +51,16 @@ body {
     --vh-unit: 1vh;
 }
 
-/* Render at the same layout the site was designed for (80% browser zoom on 150%
-   Windows display scaling) when viewed at 100% browser zoom on 125% (recommended)
-   Windows display scaling. 0.8 * (150/125) = 0.96 */
-@supports (zoom: 0.96) {
+/* Render at the 80% scale the site was designed for when viewed at 100% browser zoom. */
+@supports (zoom: 0.8) {
     @media (min-width: 1025px) {
         html {
-            zoom: 0.96;
+            zoom: 0.8;
         }
         :root {
-            /* 96% zoom gives a layout viewport 1/0.96x larger than the screen. */
-            --vw-unit: calc(100vw / 96);
-            --vh-unit: calc(100vh / 96);
+            /* 80% browser zoom gives a layout viewport 1.25x larger than the screen. */
+            --vw-unit: 1.25vw;
+            --vh-unit: 1.25vh;
         }
     }
 }
