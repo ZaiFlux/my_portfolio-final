@@ -163,6 +163,121 @@
                 to { opacity: 1; transform: none; }
             }
 
+            /* ==========================================
+               PREMIUM TEXT SHINE - "Aspiring Cloud Engineer"
+               Two text-clipped pseudo-layers carry the light
+               beam; a third span follows the cursor. The
+               heading's font, size, color and position stay
+               exactly as defined in css/portfolio.css.
+               ========================================== */
+            .hero .my_job h1 {
+                position: relative;
+                --shine-angle: 105deg;
+                --shine-duration: 1.7s;
+                --shine-ease: cubic-bezier(.42, 0, .2, 1);
+                --shine-peak: .9;
+                --shine-secondary: 0;
+            }
+
+            .hero .my_job h1::before,
+            .hero .my_job h1::after,
+            .hero .my_job h1 .shine-cursor {
+                position: absolute;
+                inset: 0;
+                pointer-events: none;
+                -webkit-user-select: none;
+                user-select: none;
+                color: transparent;
+                -webkit-background-clip: text;
+                background-clip: text;
+                opacity: 0;
+            }
+
+            .hero .my_job h1::before,
+            .hero .my_job h1::after { content: attr(data-text); }
+
+            /* Primary beam: theme sky blue through luminous white to soft lavender. */
+            .hero .my_job h1::after {
+                background-image: linear-gradient(
+                    var(--shine-angle),
+                    transparent 35%,
+                    rgba(165, 207, 249, .18) 42%,
+                    rgba(255, 255, 255, .96) 49%,
+                    rgba(240, 217, 247, .5) 54%,
+                    rgba(165, 207, 249, .12) 60%,
+                    transparent 66%
+                );
+                background-size: 250% 100%;
+                background-position: 115% 50%;
+                background-repeat: no-repeat;
+                filter: drop-shadow(0 0 7px rgba(165, 207, 249, .48));
+            }
+
+            /* Occasional softer secondary reflection. */
+            .hero .my_job h1::before {
+                background-image: linear-gradient(
+                    calc(var(--shine-angle) + 8deg),
+                    transparent 32%,
+                    rgba(240, 217, 247, .26) 44%,
+                    rgba(255, 255, 255, .58) 50%,
+                    rgba(165, 207, 249, .22) 56%,
+                    transparent 68%
+                );
+                background-size: 280% 100%;
+                background-position: 115% 50%;
+                background-repeat: no-repeat;
+                filter: drop-shadow(0 0 9px rgba(240, 217, 247, .34));
+            }
+
+            .hero .my_job h1.is-shining::after {
+                animation: job-shine-sweep var(--shine-duration) var(--shine-ease) both;
+            }
+
+            .hero .my_job h1.is-shining::before {
+                animation: job-shine-secondary calc(var(--shine-duration) * 1.15)
+                    cubic-bezier(.35, 0, .25, 1) .18s both;
+            }
+
+            /* Light enters softly from the left, brightens, and fades to the right. */
+            @keyframes job-shine-sweep {
+                0%   { background-position: 115% 50%; opacity: 0; }
+                14%  { opacity: var(--shine-peak); }
+                56%  { opacity: var(--shine-peak); }
+                88%  { opacity: 0; }
+                100% { background-position: -15% 50%; opacity: 0; }
+            }
+
+            @keyframes job-shine-secondary {
+                0%   { background-position: 115% 50%; opacity: 0; }
+                25%  { opacity: var(--shine-secondary); }
+                68%  { opacity: var(--shine-secondary); }
+                100% { background-position: -15% 50%; opacity: 0; }
+            }
+
+            /* Cursor-following soft reflection (fine pointer devices only). */
+            .hero .my_job h1 .shine-cursor {
+                background-image: radial-gradient(
+                    circle closest-side,
+                    rgba(255, 255, 255, .85) 0%,
+                    rgba(165, 207, 249, .42) 34%,
+                    rgba(240, 217, 247, .16) 62%,
+                    transparent 100%
+                );
+                background-size: 260px 260px;
+                background-position: -400px -400px;
+                background-repeat: no-repeat;
+                filter: drop-shadow(0 0 5px rgba(165, 207, 249, .3));
+                transition: opacity .38s ease;
+            }
+
+            .hero .my_job h1 .shine-cursor.is-active {
+                opacity: var(--cursor-opacity, .82);
+            }
+
+            @media (hover: none), (pointer: coarse) {
+                .hero .my_job h1 .shine-cursor { display: none; }
+            }
+
             /* Gentler perspective on narrow screens. */
             @media (max-width: 768px) {
                 body.intro-playing,
@@ -187,6 +302,9 @@
                 body.intro-playing .hero .greeting,
                 body.intro-playing .hero .name h1,
                 body.intro-playing .hero .my_job h1 { opacity: 1; }
+                .hero .my_job h1::before,
+                .hero .my_job h1::after,
+                .hero .my_job h1 .shine-cursor { display: none; }
             }
         </style>
 
@@ -223,7 +341,7 @@
                 <h1>Rodhel N. Condicion</h1>
             </div>
             <div class="my_job">
-                <h1>Aspiring Cloud Engineer</h1>
+                <h1 data-text="Aspiring Cloud Engineer">Aspiring Cloud Engineer<span class="shine-cursor" aria-hidden="true">Aspiring Cloud Engineer</span></h1>
             </div>
             <div class="tagline">
                 <p>
@@ -866,6 +984,125 @@
                     document.fonts ? document.fonts.ready.catch(() => {}) : Promise.resolve()
                 ]);
                 Promise.race([ready, new Promise(r => window.setTimeout(r, 700))]).then(start);
+            })();
+        </script>
+
+        <script>
+            // Premium recurring text shine + cursor reflection for "Aspiring Cloud Engineer".
+            (() => {
+                if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+                const heading = document.querySelector('.hero .my_job h1');
+                if (!heading) return;
+                const cursorLayer = heading.querySelector('.shine-cursor');
+                const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+                const eases = [
+                    'cubic-bezier(.42, 0, .2, 1)',
+                    'cubic-bezier(.35, 0, .25, 1)',
+                    'cubic-bezier(.45, .05, .25, 1)'
+                ];
+                let timer = null, shineTimer = null, started = false;
+
+                const shine = () => {
+                    if (document.hidden) return;
+                    heading.classList.remove('is-shining');
+                    void heading.offsetWidth; // cleanly restart the CSS beam
+                    heading.style.setProperty('--shine-angle', (96 + Math.random() * 18).toFixed(1) + 'deg');
+                    heading.style.setProperty('--shine-duration', (1.55 + Math.random() * 0.45).toFixed(2) + 's');
+                    heading.style.setProperty('--shine-ease', eases[Math.floor(Math.random() * eases.length)]);
+                    heading.style.setProperty('--shine-peak', (0.76 + Math.random() * 0.22).toFixed(2));
+                    heading.style.setProperty('--shine-secondary',
+                        Math.random() < 0.38 ? (0.28 + Math.random() * 0.25).toFixed(2) : '0');
+                    heading.classList.add('is-shining');
+                    clearTimeout(shineTimer);
+                    shineTimer = setTimeout(() => heading.classList.remove('is-shining'), 2700);
+                };
+
+                const schedule = (delay) => {
+                    clearTimeout(timer);
+                    if (document.hidden || !started) return;
+                    timer = setTimeout(() => { shine(); schedule(5000); }, delay);
+                };
+
+                const begin = () => {
+                    if (started) return;
+                    started = true;
+                    // Preloader is gone and the homepage is back to normal size; let it settle.
+                    setTimeout(() => { shine(); schedule(5000); }, 450);
+                };
+
+                // Start only after the preloader element is removed (finish or skip).
+                const preloader = document.querySelector('.intro-preloader');
+                if (!preloader || !document.body.contains(preloader)) {
+                    begin();
+                } else {
+                    const obs = new MutationObserver(() => {
+                        if (!document.body.contains(preloader)) { obs.disconnect(); begin(); }
+                    });
+                    obs.observe(document.body, { childList: true });
+                }
+
+                document.addEventListener('visibilitychange', () => {
+                    if (document.hidden) {
+                        clearTimeout(timer);
+                        clearTimeout(shineTimer);
+                        heading.classList.remove('is-shining');
+                    } else if (started) {
+                        schedule(1200);
+                    }
+                });
+
+                // Smooth cursor reflection with slight delay (mouse/pen only).
+                if (cursorLayer && finePointer.matches) {
+                    let targetX = -400, targetY = -400, curX = -400, curY = -400;
+                    let active = false, raf = null;
+                    const rootZoom = () => parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
+
+                    const render = () => {
+                        curX += (targetX - curX) * 0.14;
+                        curY += (targetY - curY) * 0.14;
+                        cursorLayer.style.backgroundPosition = `${curX.toFixed(1)}px ${curY.toFixed(1)}px`;
+                        const dx = (curX + 130 - heading.offsetWidth / 2) * 0.0035;
+                        const dy = (curY + 130 - heading.offsetHeight / 2) * 0.0035;
+                        cursorLayer.style.transform =
+                            `translate3d(${Math.max(-1.5, Math.min(1.5, dx)).toFixed(2)}px, ` +
+                            `${Math.max(-1.5, Math.min(1.5, dy)).toFixed(2)}px, 0)`;
+                        raf = (active || Math.abs(targetX - curX) + Math.abs(targetY - curY) > 1)
+                            ? requestAnimationFrame(render) : null;
+                    };
+                    const animate = () => { if (!raf) raf = requestAnimationFrame(render); };
+
+                    document.addEventListener('pointermove', (e) => {
+                        if (e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
+                        const r = heading.getBoundingClientRect();
+                        const pad = 90;
+                        const near = e.clientX >= r.left - pad && e.clientX <= r.right + pad &&
+                                     e.clientY >= r.top - pad && e.clientY <= r.bottom + pad;
+                        if (!near) {
+                            if (active) { active = false; cursorLayer.classList.remove('is-active'); animate(); }
+                            return;
+                        }
+                        const z = rootZoom();
+                        targetX = (e.clientX - r.left) / z - 130;
+                        targetY = (e.clientY - r.top) / z - 130;
+                        const dist = Math.hypot(
+                            Math.max(0, r.left - e.clientX, e.clientX - r.right),
+                            Math.max(0, r.top - e.clientY, e.clientY - r.bottom)
+                        );
+                        cursorLayer.style.setProperty('--cursor-opacity',
+                            Math.max(0.15, 0.85 * (1 - dist / (pad + 20))).toFixed(2));
+                        if (!active) {
+                            active = true;
+                            curX = targetX; curY = targetY;
+                            cursorLayer.classList.add('is-active');
+                        }
+                        animate();
+                    }, { passive: true });
+
+                    document.addEventListener('pointerleave', () => {
+                        active = false;
+                        cursorLayer.classList.remove('is-active');
+                    });
+                }
             })();
         </script>
         </body>
